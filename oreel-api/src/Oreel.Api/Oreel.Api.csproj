@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\BuildingBlocks\Oreel.SharedKernel\Oreel.SharedKernel.csproj" />
+    <ProjectReference Include="..\BuildingBlocks\Oreel.EventBus\Oreel.EventBus.csproj" />
+    <ProjectReference Include="..\BuildingBlocks\Oreel.Common\Oreel.Common.csproj" />
+    <ProjectReference Include="..\Modules\Oreel.Identity\Oreel.Identity.csproj" />
+    <ProjectReference Include="..\Modules\Oreel.Catalog\Oreel.Catalog.csproj" />
+    <ProjectReference Include="..\Modules\Oreel.Social\Oreel.Social.csproj" />
+    <ProjectReference Include="..\Modules\Oreel.Orders\Oreel.Orders.csproj" />
+    <ProjectReference Include="..\Modules\Oreel.Payments\Oreel.Payments.csproj" />
+    <ProjectReference Include="..\Modules\Oreel.Reviews\Oreel.Reviews.csproj" />
+    <ProjectReference Include="..\Modules\Oreel.Notifications\Oreel.Notifications.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

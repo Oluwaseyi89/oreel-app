@@ -1,0 +1,9 @@
+@use 'styles/tokens';
+@use 'styles/breakpoints';
+
+html, body {
+  margin: 0;
+  background: var(--color-pearl-white);
+  color: var(--color-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
