@@ -1,0 +1,13 @@
+/* Matches oreel-web's design-tokens.json exactly — keep both in sync by hand
+   until a shared token package exists. */
+:root {
+  --color-brand-neon-red: #FF1E3D;
+  --color-brand-neon-red-dark: #D4102C;
+  --color-pearl-white: #FAF7F3;
+  --color-pearl-white-alt: #F1ECE5;
+  --color-ink: #1A1A1A;
+  --color-ink-muted: #6B6660;
+  --color-hairline: #E4DED5;
+  --color-success: #1F8A5A;
+  --color-error: #C41E3A;
+}
