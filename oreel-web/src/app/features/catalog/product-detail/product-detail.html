@@ -5,12 +5,19 @@
       <div class="gallery" #gallery (scroll)="onGalleryScroll(gallery)">
         @for (a of angles; track $index) {
           <div class="slide">
-            <app-product-art [silhouette]="p.silhouette" [color]="color()!.hex" [angle]="a" [label]="p.name + ' in ' + color()!.name" />
+            <app-product-art
+              [silhouette]="p.silhouette"
+              [color]="color()!.hex"
+              [angle]="a"
+              [label]="p.name + ' in ' + color()!.name"
+            />
           </div>
         }
       </div>
       <div class="gallery-top">
-        <button type="button" class="glass-btn" aria-label="Back" (click)="back()"><app-icon name="back" [size]="20" /></button>
+        <button type="button" class="glass-btn" aria-label="Back" (click)="back()">
+          <app-icon name="back" [size]="20" />
+        </button>
         <button
           type="button"
           class="glass-btn"
@@ -37,7 +44,12 @@
           <h1 class="display">{{ p.name }}</h1>
         </div>
         @if (p.badge) {
-          <span class="badge" [class.badge-sale]="p.badge === 'Sale'" [class.badge-new]="p.badge === 'New'">{{ p.badge }}</span>
+          <span
+            class="badge"
+            [class.badge-sale]="p.badge === 'Sale'"
+            [class.badge-new]="p.badge === 'New'"
+            >{{ p.badge }}</span
+          >
         }
       </div>
 
@@ -47,54 +59,60 @@
         <span class="muted">· {{ p.reviewCount }} reviews</span>
       </div>
 
-      <!-- Colour -->
+      <!-- Colour / shade -->
       <div class="group">
         <div class="group-head">
-          <span class="label">Colour</span><span class="muted">{{ color()!.name }}</span>
+          <span class="label">{{ dept()?.colorLabel }}</span
+          ><span class="muted">{{ color()!.name }}</span>
         </div>
-        <div class="swatches" role="radiogroup" aria-label="Colour">
-          @for (c of p.colors; track c.name; let i = $index) {
-            <button
-              type="button"
-              role="radio"
-              class="swatch"
-              [class.on]="colorIndex() === i"
-              [attr.aria-checked]="colorIndex() === i"
-              [attr.aria-label]="c.name"
-              [style.--sw]="c.hex"
-              (click)="colorIndex.set(i)"
-            ></button>
-          }
-        </div>
+        @if (showColors()) {
+          <div class="swatches" role="radiogroup" [attr.aria-label]="dept()?.colorLabel">
+            @for (c of p.colors; track c.name; let i = $index) {
+              <button
+                type="button"
+                role="radio"
+                class="swatch"
+                [class.on]="colorIndex() === i"
+                [attr.aria-checked]="colorIndex() === i"
+                [attr.aria-label]="c.name"
+                [style.--sw]="c.hex"
+                (click)="colorIndex.set(i)"
+              ></button>
+            }
+          </div>
+        }
       </div>
 
-      <!-- Size -->
+      <!-- Size / length / volume -->
       <div class="group">
         <div class="group-head">
-          <span class="label">Size</span>
+          <span class="label">{{ dept()?.sizeLabel }}</span>
           <span class="muted">{{ size() ?? 'Select' }}</span>
         </div>
-        <div class="sizes" role="radiogroup" aria-label="Size">
-          @for (s of p.sizes; track s) {
-            <button
-              type="button"
-              role="radio"
-              class="size"
-              [class.on]="size() === s"
-              [attr.aria-checked]="size() === s"
-              (click)="size.set(s)"
-            >
-              {{ s }}
-            </button>
-          }
-        </div>
+        @if (showSizes()) {
+          <div class="sizes" role="radiogroup" [attr.aria-label]="dept()?.sizeLabel">
+            @for (s of p.sizes; track s) {
+              <button
+                type="button"
+                role="radio"
+                class="size"
+                [class.on]="size() === s"
+                [attr.aria-checked]="size() === s"
+                (click)="size.set(s)"
+              >
+                {{ s }}
+              </button>
+            }
+          </div>
+        }
       </div>
 
       <app-sticky-add-to-cart
-        [priceCents]="p.priceCents"
-        [compareAtCents]="p.compareAtCents"
+        [priceCents]="price()"
+        [compareAtCents]="compareAt()"
+        [from]="priceIsFrom()"
         [label]="ctaLabel()"
-        [hint]="size() ? color()!.name + ' · ' + size() : 'Free returns within 30 days'"
+        [hint]="size() ? color()!.name + ' · ' + size() : (dept()?.returnsNote ?? '')"
         (add)="addToBag()"
       />
 
@@ -102,8 +120,13 @@
 
       <!-- Accordions -->
       <div class="accordion">
-        <button type="button" class="acc-head" [attr.aria-expanded]="openDetail() === 'details'" (click)="toggleSection('details')">
-          Details & care <app-icon name="plus" [size]="18" class="acc-icon" />
+        <button
+          type="button"
+          class="acc-head"
+          [attr.aria-expanded]="openDetail() === 'details'"
+          (click)="toggleSection('details')"
+        >
+          {{ dept()?.detailsLabel }} <app-icon name="plus" [size]="18" class="acc-icon" />
         </button>
         @if (openDetail() === 'details') {
           <ul class="acc-body">
@@ -112,12 +135,18 @@
             }
           </ul>
         }
-        <button type="button" class="acc-head" [attr.aria-expanded]="openDetail() === 'delivery'" (click)="toggleSection('delivery')">
+        <button
+          type="button"
+          class="acc-head"
+          [attr.aria-expanded]="openDetail() === 'delivery'"
+          (click)="toggleSection('delivery')"
+        >
           Delivery & payment <app-icon name="plus" [size]="18" class="acc-icon" />
         </button>
         @if (openDetail() === 'delivery') {
           <div class="acc-body">
             <p><app-icon name="truck" [size]="16" /> Express, tracked delivery. Free over $500.</p>
+            <p><app-icon name="back" [size]="16" /> {{ dept()?.returnsNote }}.</p>
             <p><app-icon name="coin" [size]="16" /> Pay by card, or with crypto at checkout.</p>
             <p><app-icon name="shield" [size]="16" /> Authenticity verified before dispatch.</p>
           </div>
