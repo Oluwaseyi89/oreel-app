@@ -1,12 +1,24 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
+/**
+ * Data sources (ProductRepository, PickRepository, OrderRepository, KeyValueStorage)
+ * default to their mock/browser implementations via providedIn: 'root'. To switch to
+ * oreel-api, provide the HTTP implementations here, e.g.
+ *   { provide: ProductRepository, useClass: HttpProductRepository }
+ */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration(withEventReplay())
-  ]
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
+      withViewTransitions(),
+    ),
+    provideClientHydration(withEventReplay()),
+  ],
 };
