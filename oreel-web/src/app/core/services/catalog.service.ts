@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { ProductRepository } from '../data/repositories';
-import { CategorySlug, Product } from '../models/catalog.models';
+import { Category, CategorySlug, Department, DepartmentSlug, Product } from '../models/catalog.models';
+import { fromPriceCents } from '../models/pricing';
 
 export interface SortStrategy {
   label: string;
@@ -17,8 +18,8 @@ export const SORT_STRATEGIES = {
     label: 'New in',
     apply: (list) => [...list.filter((p) => p.badge === 'New'), ...list.filter((p) => p.badge !== 'New')],
   },
-  'price-asc': { label: 'Price: low to high', apply: (list) => [...list].sort((a, b) => a.priceCents - b.priceCents) },
-  'price-desc': { label: 'Price: high to low', apply: (list) => [...list].sort((a, b) => b.priceCents - a.priceCents) },
+  'price-asc': { label: 'Price: low to high', apply: (list) => [...list].sort((a, b) => fromPriceCents(a) - fromPriceCents(b)) },
+  'price-desc': { label: 'Price: high to low', apply: (list) => [...list].sort((a, b) => fromPriceCents(b) - fromPriceCents(a)) },
 } satisfies Record<string, SortStrategy>;
 
 export type SortKey = keyof typeof SORT_STRATEGIES;
@@ -27,6 +28,7 @@ export const isSortKey = (v: unknown): v is SortKey => typeof v === 'string' && 
 
 export interface ProductQuery {
   q?: string;
+  department?: DepartmentSlug | null;
   category?: CategorySlug | null;
   sort?: SortKey;
 }
@@ -39,8 +41,26 @@ export interface ProductQuery {
 export class CatalogService {
   private readonly products = inject(ProductRepository);
 
-  categories() {
-    return this.products.categories();
+  departments(): readonly Department[] {
+    return this.products.departments();
+  }
+
+  department(slug: string | null | undefined): Department | undefined {
+    return this.products.departments().find((d) => d.slug === slug);
+  }
+
+  categories(department?: DepartmentSlug | null): readonly Category[] {
+    const all = this.products.categories();
+    return department ? all.filter((c) => c.department === department) : all;
+  }
+
+  category(slug: string | null | undefined): Category | undefined {
+    return this.products.categories().find((c) => c.slug === slug);
+  }
+
+  /** The department a product belongs to — the source of its labels and returns policy. */
+  departmentOf(product: Product): Department | undefined {
+    return this.department(this.category(product.category)?.department);
   }
 
   product(id: string): Product | undefined {
@@ -51,27 +71,30 @@ export class CatalogService {
     return ids.map((id) => this.products.byId(id)).filter((p): p is Product => !!p);
   }
 
-  newArrivals(): Product[] {
-    return this.products.all().filter((p) => p.badge === 'New');
+  newArrivals(department?: DepartmentSlug): Product[] {
+    return this.search({ department, sort: 'recommended' }).filter((p) => p.badge === 'New');
   }
 
   related(product: Product, limit = 4): Product[] {
+    const dept = this.category(product.category)?.department;
     const rest = this.products.all().filter((p) => p.id !== product.id);
-    const same = rest.filter((p) => p.category === product.category);
-    const others = rest.filter((p) => p.category !== product.category);
-    return [...same, ...others].slice(0, limit);
+    const rank = (p: Product) =>
+      p.category === product.category ? 0 : this.category(p.category)?.department === dept ? 1 : 2;
+    return [...rest].sort((a, b) => rank(a) - rank(b)).slice(0, limit);
   }
 
-  search({ q = '', category = null, sort = 'recommended' }: ProductQuery): Product[] {
+  search({ q = '', department = null, category = null, sort = 'recommended' }: ProductQuery): Product[] {
     const term = q.trim().toLowerCase();
     const matches = this.products.all().filter((p) => {
+      const cat = this.category(p.category);
+      if (department && cat?.department !== department) return false;
       if (category && p.category !== category) return false;
-      return !term || searchableText(p).includes(term);
+      return !term || this.searchableText(p, cat).includes(term);
     });
     return SORT_STRATEGIES[sort].apply(matches);
   }
-}
 
-function searchableText(p: Product): string {
-  return `${p.name} ${p.brand} ${p.category} ${p.colors.map((c) => c.name).join(' ')}`.toLowerCase();
+  private searchableText(p: Product, cat: Category | undefined): string {
+    return [p.name, p.brand, cat?.label, cat?.department, ...p.colors.map((c) => c.name)].join(' ').toLowerCase();
+  }
 }
