@@ -6,7 +6,13 @@
 
     <nav class="desktop-nav" aria-label="Sections">
       @for (link of desktopLinks; track link.label) {
-        <a [routerLink]="link.path" [queryParams]="link.query" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: false }">{{ link.label }}</a>
+        <a
+          [routerLink]="link.path"
+          [queryParams]="link.query"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'exact', matrixParams: 'ignored', fragment: 'ignored' }"
+          >{{ link.label }}</a
+        >
       }
     </nav>
 
@@ -51,7 +57,7 @@
 <footer class="footer">
   <div class="container">
     <p class="display">oreel<span class="dot">.</span></p>
-    <p class="muted">Premium fashion, picked for you. Pay by card or crypto.</p>
+    <p class="muted">Fashion, hair, beauty and fragrance, picked for you. Pay by card or crypto.</p>
     <p class="fine">© 2026 Oreel</p>
   </div>
 </footer>
