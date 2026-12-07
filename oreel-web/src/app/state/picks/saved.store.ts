@@ -1,11 +1,20 @@
-import { Injectable, afterNextRender, computed, effect, signal } from '@angular/core';
-
-const STORAGE_KEY = 'oreel-saved';
+import { Injectable, computed } from '@angular/core';
+import { persistedSignal } from '../../core/storage/persisted-signal';
 
 interface SavedState {
   products: string[];
   picks: string[];
 }
+
+const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
+
+const parseSaved = (v: unknown): SavedState | null => {
+  const s = v as Partial<SavedState> | null;
+  return s && isStringArray(s.products) && isStringArray(s.picks) ? { products: s.products, picks: s.picks } : null;
+};
+
+const toggleIn = (list: string[], id: string): string[] =>
+  list.includes(id) ? list.filter((x) => x !== id) : [id, ...list];
 
 /**
  * Hearted products (wishlist) and saved Picks boards. Local-only until
@@ -13,30 +22,11 @@ interface SavedState {
  */
 @Injectable({ providedIn: 'root' })
 export class SavedStore {
-  private readonly state = signal<SavedState>({ products: [], picks: [] });
-  /** Stored state is loaded after hydration so the SSR markup and first client render match. */
-  private readonly loaded = signal(false);
+  private readonly state = persistedSignal<SavedState>('oreel-saved', { products: [], picks: [] }, parseSaved);
 
   readonly productIds = computed(() => this.state().products);
   readonly pickIds = computed(() => this.state().picks);
   readonly productCount = computed(() => this.state().products.length);
-
-  constructor() {
-    afterNextRender(() => {
-      this.state.set(this.readStored());
-      this.loaded.set(true);
-    });
-
-    effect(() => {
-      const s = this.state();
-      if (!this.loaded()) return;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-      } catch {
-        /* ignore */
-      }
-    });
-  }
 
   isProductSaved(id: string): boolean {
     return this.state().products.includes(id);
@@ -48,30 +38,13 @@ export class SavedStore {
 
   /** Returns true if the product is now saved. */
   toggleProduct(id: string): boolean {
-    const saved = !this.isProductSaved(id);
-    this.state.update((s) => ({
-      ...s,
-      products: saved ? [id, ...s.products] : s.products.filter((p) => p !== id),
-    }));
-    return saved;
+    this.state.update((s) => ({ ...s, products: toggleIn(s.products, id) }));
+    return this.isProductSaved(id);
   }
 
+  /** Returns true if the pick is now saved. */
   togglePick(id: string): boolean {
-    const saved = !this.isPickSaved(id);
-    this.state.update((s) => ({
-      ...s,
-      picks: saved ? [id, ...s.picks] : s.picks.filter((p) => p !== id),
-    }));
-    return saved;
-  }
-
-  private readStored(): SavedState {
-    const empty: SavedState = { products: [], picks: [] };
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-      return parsed && Array.isArray(parsed.products) && Array.isArray(parsed.picks) ? parsed : empty;
-    } catch {
-      return empty;
-    }
+    this.state.update((s) => ({ ...s, picks: toggleIn(s.picks, id) }));
+    return this.isPickSaved(id);
   }
 }
