@@ -1,0 +1,76 @@
+<section class="container head">
+  <p class="eyebrow">{{ department()?.tagline ?? 'Fashion, hair, beauty & fragrance' }} · {{ results().length }}</p>
+  <h1 class="display">{{ heading() }}</h1>
+
+  <div class="depts" role="tablist" aria-label="Departments">
+    <button type="button" role="tab" [class.on]="!department()" [attr.aria-selected]="!department()" (click)="setDepartment(null)">All</button>
+    @for (d of departments; track d.slug) {
+      <button
+        type="button"
+        role="tab"
+        [class.on]="department()?.slug === d.slug"
+        [attr.aria-selected]="department()?.slug === d.slug"
+        (click)="setDepartment(d.slug)"
+      >
+        {{ d.label }}
+      </button>
+    }
+  </div>
+
+  <label class="search">
+    <app-icon name="search" [size]="20" />
+    <span class="visually-hidden">Search products</span>
+    <input
+      type="search"
+      placeholder="Search satin, lace wig, oud, lipstick…"
+      [value]="q()"
+      (input)="setQuery($any($event.target).value)"
+      enterkeyhint="search"
+      autocomplete="off"
+    />
+    @if (q()) {
+      <button type="button" class="clear" aria-label="Clear search" (click)="setQuery('')">
+        <app-icon name="close" [size]="16" />
+      </button>
+    }
+  </label>
+</section>
+
+<div class="toolbar">
+  <div class="container toolbar-inner">
+    <div class="chips" aria-label="Categories">
+      <button type="button" class="chip" [class.is-active]="!category()" (click)="setCategory(null)">All</button>
+      @for (c of categories(); track c.slug) {
+        <button type="button" class="chip" [class.is-active]="category() === c.slug" (click)="setCategory(c.slug)">
+          {{ c.label }}
+        </button>
+      }
+    </div>
+    <label class="sort">
+      <app-icon name="sliders" [size]="18" />
+      <span class="visually-hidden">Sort by</span>
+      <select [value]="sort()" (change)="setSort($any($event.target).value)">
+        @for (o of sortOptions; track o.key) {
+          <option [value]="o.key" [selected]="o.key === sort()">{{ o.label }}</option>
+        }
+      </select>
+    </label>
+  </div>
+</div>
+
+<section class="container section">
+  @if (results().length) {
+    <div class="product-grid">
+      @for (p of results(); track p.id; let i = $index) {
+        <app-product-card [product]="p" class="rise" [style.animation-delay.ms]="(i % 8) * 50" />
+      }
+    </div>
+  } @else {
+    <div class="empty">
+      <span class="empty-icon"><app-icon name="search" [size]="28" /></span>
+      <h2 class="display">Nothing matches yet</h2>
+      <p class="muted">Try a different word or clear your filters.</p>
+      <button type="button" class="btn btn-primary" (click)="clear()">Clear filters</button>
+    </div>
+  }
+</section>

@@ -1,13 +1,102 @@
 // Generated from src/app/design-system/tokens/design-tokens.json — keep in sync by hand until
 // a build-time token pipeline is introduced.
+//
+// Light = neon red on pearl white, ink text. Dark = neon red on chocolate, pearl text.
+// Neon red (--brand) is an accent; red *text* uses --brand-text for AA contrast.
+// The theme is chosen by [data-theme] on <html> (set before first paint in index.html);
+// without JS, the OS preference decides.
+
+@mixin light {
+  color-scheme: light;
+  --bg: #FAF7F3;
+  --bg-elevated: #FFFFFF;
+  --surface: #F1ECE5;
+  --surface-2: #E9E2D9;
+  --text: #1A1A1A;
+  --text-muted: #6B6660;
+  --text-subtle: #736C66;
+  --hairline: #E4DED5;
+  --brand: #FF1E3D;
+  --brand-strong: #D4102C;
+  --brand-text: #D4102C;
+  --brand-soft: #FFEDEF;
+  --on-brand: #FFFFFF;
+  --accent: #3E6B4E;
+  --accent-soft: #E6EEE4;
+  --error: #C41E3A;
+
+  --glass: rgb(250 247 243 / 0.8);
+  --shadow-sm: 0 1px 2px rgb(26 26 26 / 0.06), 0 2px 8px rgb(26 26 26 / 0.04);
+  --shadow-md: 0 8px 24px rgb(255 30 61 / 0.14), 0 2px 6px rgb(26 26 26 / 0.06);
+  --shadow-lg: 0 24px 60px rgb(26 26 26 / 0.12);
+  --hero-glow-1: #FFD3D9;
+  --hero-glow-2: #F1E4D3;
+  --hero-glow-3: #E6EEE4;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #1C120E;
+  --bg-elevated: #261813;
+  --surface: #2E1E18;
+  --surface-2: #3A271F;
+  --text: #FAF7F3;
+  --text-muted: #CDBFB5;
+  --text-subtle: #A3948A;
+  --hairline: #45302A;
+  --brand: #FF1E3D;
+  --brand-strong: #FF4D63;
+  --brand-text: #FF4D63;
+  --brand-soft: #3A1517;
+  --on-brand: #FFFFFF;
+  --accent: #A8CDB0;
+  --accent-soft: #23332A;
+  --error: #FF8A80;
+
+  --glass: rgb(28 18 14 / 0.78);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30), 0 2px 8px rgb(0 0 0 / 0.20);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.25);
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.45);
+  --hero-glow-1: #4A1A1E;
+  --hero-glow-2: #4A2E1E;
+  --hero-glow-3: #2A3A2E;
+}
+
 :root {
-  --color-brand-neon-red: #FF1E3D;
-  --color-brand-neon-red-dark: #D4102C;
-  --color-pearl-white: #FAF7F3;
-  --color-pearl-white-alt: #F1ECE5;
-  --color-ink: #1A1A1A;
-  --color-ink-muted: #6B6660;
-  --color-hairline: #E4DED5;
-  --color-success: #1F8A5A;
-  --color-error: #C41E3A;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --header-h: 60px;
+  --tabbar-h: 68px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  @include light;
+}
+
+[data-theme='light'] {
+  @include light;
+}
+
+[data-theme='dark'] {
+  @include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark;
+  }
 }

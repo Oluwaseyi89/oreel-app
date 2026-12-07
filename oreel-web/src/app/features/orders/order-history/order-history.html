@@ -1,0 +1,50 @@
+<section class="container head">
+  <p class="eyebrow">Orders</p>
+  <h1 class="display">Your orders</h1>
+</section>
+
+<section class="container list">
+  @for (o of list(); track o.id) {
+    @let s = status[o.status];
+    <article class="order rise">
+      <header>
+        <div>
+          <strong>{{ o.id }}</strong>
+          <span class="muted">{{ o.placedAt | date: 'd MMM y' }}</span>
+        </div>
+        <span class="status" [attr.data-tone]="s.tone">{{ s.label }}</span>
+      </header>
+
+      <div class="thumbs">
+        @for (it of o.items; track $index) {
+          @if (it.product; as p) {
+            <a [routerLink]="['/product', p.id]" class="thumb" [attr.aria-label]="p.name">
+              <app-product-art [silhouette]="p.silhouette" [color]="p.colors[it.line.colorIndex].hex" />
+            </a>
+          }
+        }
+        <div class="sum">
+          <span class="muted">{{ o.items.length }} {{ o.items.length === 1 ? 'item' : 'items' }}</span>
+          <strong>{{ o.totalCents | money }}</strong>
+          <span class="pay"><app-icon [name]="o.payment === 'crypto' ? 'coin' : 'card'" [size]="14" /> {{ o.payment === 'crypto' ? 'Crypto' : 'Card' }}</span>
+        </div>
+      </div>
+
+      @if (s.step >= 0) {
+        <ol class="tracker" [attr.aria-label]="'Progress: ' + s.label">
+          @for (step of steps; track step; let i = $index) {
+            <li [class.done]="i <= s.step" [class.current]="i === s.step">
+              <span class="node"></span>
+              <span class="step-label">{{ step }}</span>
+            </li>
+          }
+        </ol>
+      }
+    </article>
+  } @empty {
+    <div class="empty">
+      <p class="muted">No orders yet.</p>
+      <a routerLink="/shop" class="btn btn-primary">Start shopping</a>
+    </div>
+  }
+</section>

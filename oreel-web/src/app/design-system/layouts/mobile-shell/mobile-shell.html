@@ -1,0 +1,76 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="container bar">
+    <a routerLink="/" class="logo" aria-label="Oreel home">oreel<span class="dot">.</span></a>
+
+    <nav class="desktop-nav" aria-label="Sections">
+      @for (link of desktopLinks; track link.label) {
+        <a
+          [routerLink]="link.path"
+          [queryParams]="link.query"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'exact', matrixParams: 'ignored', fragment: 'ignored' }"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="actions">
+      <a routerLink="/shop" class="icon-btn" aria-label="Search">
+        <app-icon name="search" />
+      </a>
+      <button
+        type="button"
+        class="icon-btn theme-toggle"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.resolved() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+      >
+        <span class="swap" [class.is-dark]="theme.resolved() === 'dark'">
+          <app-icon name="moon" class="moon" />
+          <app-icon name="sun" class="sun" />
+        </span>
+      </button>
+      <a routerLink="/wishlist" class="icon-btn" aria-label="Wishlist">
+        <app-icon name="heart" />
+        @if (saved.productCount() > 0) {
+          <span class="dot-badge" aria-hidden="true"></span>
+        }
+      </a>
+      <a routerLink="/cart" class="icon-btn desktop-only" aria-label="Bag">
+        <app-icon name="bag" />
+        @if (cart.count() > 0) {
+          <span class="num-badge">{{ cart.count() }}</span>
+        }
+      </a>
+      <a routerLink="/profile" class="icon-btn desktop-only" aria-label="Profile">
+        <app-icon name="user" />
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main" [class.immersive]="immersive()">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="display">oreel<span class="dot">.</span></p>
+    <p class="muted">Fashion, hair, beauty and fragrance, picked for you. Pay by card or crypto.</p>
+    <p class="fine">© 2026 Oreel</p>
+  </div>
+</footer>
+
+@if (!immersive()) {
+  <app-bottom-tab-nav class="tabbar" />
+}
+
+<div class="toasts" aria-live="polite">
+  @for (t of toasts.toasts(); track t.id) {
+    <div class="toast" (click)="toasts.dismiss(t.id)">
+      <app-icon name="check" [size]="18" />
+      {{ t.message }}
+    </div>
+  }
+</div>

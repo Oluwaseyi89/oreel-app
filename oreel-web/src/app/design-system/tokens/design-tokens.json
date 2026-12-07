@@ -1,24 +1,62 @@
 {
+  "$description": "Oreel brand tokens — framework-agnostic source of truth shared with oreel-admin and the future native app. Light mode is neon red on pearl white with ink text; dark mode is neon red on chocolate with pearl-white text, so each mode's text is the other mode's background. Neon red (#FF1E3D) is an accent: fills with white text, icons, borders, active states. Red text uses brandText. All text pairings meet WCAG AA (4.5:1) except white on neon-red fills (3.8:1), the fallback the plan specifies in §2.1.",
   "color": {
-    "brand": {
-      "neonRed": { "value": "#FF1E3D", "usage": "Primary CTA buttons, price badges, active nav state, sale tags — accent only, never large flat surfaces or body text." },
-      "neonRedDark": { "value": "#D4102C", "usage": "Hover/pressed state for CTAs." }
+    "light": {
+      "bg": { "value": "#FAF7F3", "usage": "App background — pearl white (warm off-white, not clinical #FFF)." },
+      "bgElevated": { "value": "#FFFFFF", "usage": "Sheets, header, bottom nav." },
+      "surface": { "value": "#F1ECE5", "usage": "Cards, product image wells (pearl white alt)." },
+      "surface2": { "value": "#E9E2D9", "usage": "Pressed/selected surfaces, skeletons." },
+      "text": { "value": "#1A1A1A", "usage": "Body text — ink (16.3:1 on bg)." },
+      "textMuted": { "value": "#6B6660", "usage": "Secondary text, captions (5.3:1 on bg)." },
+      "textSubtle": { "value": "#736C66", "usage": "Meta text, placeholders (4.8:1 on bg)." },
+      "hairline": { "value": "#E4DED5", "usage": "Borders/dividers (warm grey)." },
+      "brand": { "value": "#FF1E3D", "usage": "Neon red — CTA fills with white text, badges, icons, active states, borders. Never small text on pearl (3.6:1)." },
+      "brandStrong": { "value": "#D4102C", "usage": "Hover/pressed CTA." },
+      "brandText": { "value": "#D4102C", "usage": "Red used as text on pearl: sale prices, links, accents (5.0:1)." },
+      "brandSoft": { "value": "#FFEDEF", "usage": "Tinted chips/badges; brandText on it is 4.8:1." },
+      "onBrand": { "value": "#FFFFFF", "usage": "Text/icons on neon-red fills." },
+      "accent": { "value": "#3E6B4E", "usage": "Complementary sage — in-stock, success, 'New' tags (5.8:1)." },
+      "accentSoft": { "value": "#E6EEE4", "usage": "Sage tint backgrounds." },
+      "error": { "value": "#C41E3A", "usage": "Validation errors — distinct from brand neon red." }
     },
-    "surface": {
-      "pearlWhite": { "value": "#FAF7F3", "usage": "Primary background." },
-      "pearlWhiteAlt": { "value": "#F1ECE5", "usage": "Secondary surface / card background." }
-    },
-    "text": {
-      "ink": { "value": "#1A1A1A", "usage": "Body text." },
-      "inkMuted": { "value": "#6B6660", "usage": "Secondary text, captions." }
-    },
-    "border": {
-      "hairline": { "value": "#E4DED5", "usage": "Borders/dividers." }
-    },
-    "feedback": {
-      "success": { "value": "#1F8A5A", "usage": "Order confirmed, in-stock." },
-      "error": { "value": "#C41E3A", "usage": "Form/validation errors — distinct from brand neon-red." }
+    "dark": {
+      "bg": { "value": "#1C120E", "usage": "App background — dark chocolate." },
+      "bgElevated": { "value": "#261813", "usage": "Sheets, header, bottom nav." },
+      "surface": { "value": "#2E1E18", "usage": "Cards, product image wells." },
+      "surface2": { "value": "#3A271F", "usage": "Pressed/selected surfaces, skeletons." },
+      "text": { "value": "#FAF7F3", "usage": "Body text — pearl white (17.2:1 on bg)." },
+      "textMuted": { "value": "#CDBFB5", "usage": "Secondary text (10.3:1 on bg)." },
+      "textSubtle": { "value": "#A3948A", "usage": "Meta text, placeholders (6.3:1 on bg)." },
+      "hairline": { "value": "#45302A", "usage": "Borders/dividers." },
+      "brand": { "value": "#FF1E3D", "usage": "Neon red — same signature as light mode (4.8:1 on bg)." },
+      "brandStrong": { "value": "#FF4D63", "usage": "Hover/pressed CTA." },
+      "brandText": { "value": "#FF4D63", "usage": "Red used as text on chocolate (5.7:1)." },
+      "brandSoft": { "value": "#3A1517", "usage": "Tinted chips/badges; brandText on it is 5.0:1." },
+      "onBrand": { "value": "#FFFFFF", "usage": "Text/icons on neon-red fills." },
+      "accent": { "value": "#A8CDB0", "usage": "Complementary sage — in-stock, success, 'New' tags." },
+      "accentSoft": { "value": "#23332A", "usage": "Sage tint backgrounds." },
+      "error": { "value": "#FF8A80", "usage": "Validation errors." }
     }
+  },
+  "font": {
+    "display": { "value": "'Fraunces', 'Iowan Old Style', Georgia, serif", "usage": "Editorial headlines." },
+    "body": { "value": "'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", "usage": "UI and body copy." }
+  },
+  "radius": {
+    "sm": { "value": "10px" },
+    "md": { "value": "16px" },
+    "lg": { "value": "24px" },
+    "pill": { "value": "999px" }
+  },
+  "space": {
+    "1": { "value": "4px" },
+    "2": { "value": "8px" },
+    "3": { "value": "12px" },
+    "4": { "value": "16px" },
+    "5": { "value": "24px" },
+    "6": { "value": "32px" },
+    "7": { "value": "48px" },
+    "8": { "value": "64px" }
   },
   "breakpoint": {
     "mobile": { "min": "0px", "max": "599px" },
