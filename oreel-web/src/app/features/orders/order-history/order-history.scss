@@ -46,7 +46,7 @@
   font-size: 0.75rem;
   font-weight: 800;
   background: var(--brand-soft);
-  color: var(--brand);
+  color: var(--brand-text);
 
   &[data-tone='done'] {
     background: var(--accent-soft);
