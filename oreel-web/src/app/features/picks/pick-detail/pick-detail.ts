@@ -84,7 +84,7 @@ import { InitialsPipe } from '../../../shared/pipes/initials.pipe';
       height: 44px;
       border-radius: 50%;
       background: var(--brand-soft);
-      color: var(--brand);
+      color: var(--brand-text);
       font-weight: 800;
     }
   `,
