@@ -24,7 +24,7 @@ import { MoneyPipe } from '../../pipes/money.pipe';
       font-weight: 700;
     }
     .now.on-sale {
-      color: var(--brand);
+      color: var(--brand-text);
     }
     .was {
       color: var(--text-subtle);
@@ -33,7 +33,7 @@ import { MoneyPipe } from '../../pipes/money.pipe';
     .off {
       font-size: 0.72em;
       font-weight: 800;
-      color: var(--brand);
+      color: var(--brand-text);
     }
   `,
 })
