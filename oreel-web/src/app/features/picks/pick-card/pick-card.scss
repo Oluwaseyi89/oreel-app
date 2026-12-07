@@ -89,7 +89,7 @@
   height: 22px;
   border-radius: 50%;
   background: var(--brand-soft);
-  color: var(--brand);
+  color: var(--brand-text);
   font-size: 0.6rem;
   font-weight: 800;
 }
@@ -114,6 +114,6 @@
   transition: color 0.2s;
 
   &.is-saved {
-    color: var(--brand);
+    color: var(--brand-text);
   }
 }
