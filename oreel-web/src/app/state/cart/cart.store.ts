@@ -1,6 +1,7 @@
-import { Injectable, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, computed, inject } from '@angular/core';
 import { Product } from '../../core/models/catalog.models';
-import { CatalogService } from '../../core/services/catalog.service';
+import { ProductRepository } from '../../core/data/repositories';
+import { persistedSignal } from '../../core/storage/persisted-signal';
 
 export interface CartItem {
   productId: string;
@@ -19,23 +20,30 @@ const STORAGE_KEY = 'oreel-cart';
 const FREE_SHIPPING_CENTS = 50000;
 const SHIPPING_CENTS = 1500;
 
+const isCartItem = (v: unknown): v is CartItem =>
+  !!v &&
+  typeof (v as CartItem).productId === 'string' &&
+  typeof (v as CartItem).colorIndex === 'number' &&
+  typeof (v as CartItem).size === 'string' &&
+  typeof (v as CartItem).qty === 'number';
+
 const keyOf = (i: CartItem) => `${i.productId}|${i.colorIndex}|${i.size}`;
 
 /**
- * Signal-based cart slice. Persists locally for now; once oreel-api's cart module
+ * Signal-based cart slice. Persists through KeyValueStorage for now; once oreel-api's cart module
  * lands this syncs with the server-side cart and its inventory soft-hold TTL.
  */
 @Injectable({ providedIn: 'root' })
 export class CartStore {
-  private readonly catalog = inject(CatalogService);
-  private readonly items = signal<CartItem[]>([]);
-  /** Stored state is loaded after hydration so the SSR markup and first client render match. */
-  private readonly loaded = signal(false);
+  private readonly products = inject(ProductRepository);
+  private readonly items = persistedSignal<CartItem[]>(STORAGE_KEY, [], (v) =>
+    Array.isArray(v) ? v.filter(isCartItem) : null,
+  );
 
   readonly lines = computed<CartLine[]>(() =>
     this.items()
       .map((i) => {
-        const product = this.catalog.product(i.productId);
+        const product = this.products.byId(i.productId);
         return product ? { ...i, key: keyOf(i), product, lineCents: product.priceCents * i.qty } : null;
       })
       .filter((l): l is CartLine => !!l),
@@ -49,23 +57,6 @@ export class CartStore {
   readonly totalCents = computed(() => this.subtotalCents() + this.shippingCents());
   readonly freeShippingRemainingCents = computed(() => Math.max(0, FREE_SHIPPING_CENTS - this.subtotalCents()));
   readonly freeShippingProgress = computed(() => Math.min(1, this.subtotalCents() / FREE_SHIPPING_CENTS));
-
-  constructor() {
-    afterNextRender(() => {
-      this.items.set(this.readStored());
-      this.loaded.set(true);
-    });
-
-    effect(() => {
-      const items = this.items();
-      if (!this.loaded()) return;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      } catch {
-        /* ignore */
-      }
-    });
-  }
 
   add(item: Omit<CartItem, 'qty'>, qty = 1): void {
     const key = keyOf({ ...item, qty });
@@ -88,14 +79,5 @@ export class CartStore {
 
   clear(): void {
     this.items.set([]);
-  }
-
-  private readStored(): CartItem[] {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
   }
 }
