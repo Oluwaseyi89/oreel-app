@@ -9,6 +9,49 @@
   }
 }
 
+/* Department switcher: underlined tabs, editorial rather than pill-shaped */
+.depts {
+  display: flex;
+  gap: var(--space-5);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--hairline);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    position: relative;
+    flex: none;
+    padding-block: var(--space-2) var(--space-3);
+    font-weight: 700;
+    color: var(--text-subtle);
+    transition: color 0.2s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    &.on {
+      color: var(--text);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
 .search {
   display: flex;
   align-items: center;
