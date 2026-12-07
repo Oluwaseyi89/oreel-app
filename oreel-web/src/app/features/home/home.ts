@@ -18,21 +18,27 @@ export class Home {
   private readonly catalog = inject(CatalogService);
   private readonly picks = inject(PickRepository);
 
+  protected readonly departments = this.catalog.departments();
   protected readonly categories = this.catalog.categories();
   protected readonly newIn = this.catalog.newArrivals();
-  protected readonly heroProducts = this.catalog.productsFor(['satin-slip-dress', 'sculpted-top-handle', 'pointed-slingback']);
-  protected readonly editProducts = this.catalog.productsFor(['wool-wrap-coat', 'leather-mini-skirt', 'mary-jane-flat']);
+  protected readonly beautyCounter = [
+    ...this.catalog.search({ department: 'beauty' }),
+    ...this.catalog.search({ department: 'fragrance' }),
+  ];
+  protected readonly heroProducts = this.catalog.productsFor(['satin-slip-dress', 'oud-rose-parfum', 'velvet-matte-lipstick']);
+  protected readonly editProducts = this.catalog.productsFor(['wool-wrap-coat', 'cocoa-vanilla-extrait', 'mary-jane-flat']);
   protected readonly trendingPicks = computed(() => [...this.picks.all()].sort((a, b) => b.saves - a.saves).slice(0, 4));
 
   protected readonly announcements = [
     'Free express shipping over $500',
     'Pay by card or crypto',
+    'Beauty & fragrance sealed and verified',
     'New drops five days a week',
-    'Free returns within 30 days',
+    'Easy returns on fashion & sealed beauty',
   ];
 
   protected readonly promises = [
-    { icon: 'shield' as const, title: 'Authenticity guaranteed', body: 'Every piece is verified before it ships.' },
+    { icon: 'shield' as const, title: 'Authenticity guaranteed', body: 'Every piece, wig and sealed bottle is verified before it ships.' },
     { icon: 'coin' as const, title: 'Card or crypto', body: 'Checkout in your currency, or settle in crypto.' },
     { icon: 'truck' as const, title: 'Express delivery', body: 'Tracked, insured and free over $500.' },
   ];
