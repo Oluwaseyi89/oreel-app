@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Product } from '../../../core/models/catalog.models';
+import { fromPriceCents, hasVariablePrice } from '../../../core/models/pricing';
 import { ToastService } from '../../../core/services/toast.service';
 import { SavedStore } from '../../../state/picks/saved.store';
 import { Icon } from '../icon/icon';
@@ -22,6 +23,8 @@ export class ProductCard {
   /** Taller editorial crop for hero rails. */
   readonly tall = input(false);
 
+  protected readonly fromPrice = computed(() => fromPriceCents(this.product()));
+  protected readonly variablePrice = computed(() => hasVariablePrice(this.product()));
   protected readonly isSaved = computed(() => this.saved.productIds().includes(this.product().id));
 
   protected toggleSave(event: Event): void {
