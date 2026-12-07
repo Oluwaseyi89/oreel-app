@@ -1,0 +1,71 @@
+<section class="container">
+  <div class="hero">
+    <span class="avatar" aria-hidden="true">O</span>
+    <div>
+      <p class="eyebrow">Welcome</p>
+      <h1 class="display">Your Oreel</h1>
+      <p class="muted">Sign in to sync your bag and picks across devices.</p>
+    </div>
+  </div>
+
+  <div class="auth">
+    <button type="button" class="btn btn-primary" (click)="comingSoon('Sign in')">Sign in</button>
+    <button type="button" class="btn btn-ghost" (click)="comingSoon('Create account')">Create account</button>
+  </div>
+
+  <div class="stats">
+    <a routerLink="/wishlist"><strong>{{ saved.productCount() }}</strong><span>Saved</span></a>
+    <a routerLink="/discover"><strong>{{ saved.pickIds().length }}</strong><span>Picks</span></a>
+    <a routerLink="/cart"><strong>{{ cart.count() }}</strong><span>In bag</span></a>
+  </div>
+
+  <!-- Appearance -->
+  <section class="card" aria-labelledby="appearance">
+    <h2 id="appearance">Appearance</h2>
+    <div class="segmented" role="radiogroup" aria-label="Theme">
+      @for (o of themeOptions; track o.key) {
+        <button
+          type="button"
+          role="radio"
+          [class.on]="theme.preference() === o.key"
+          [attr.aria-checked]="theme.preference() === o.key"
+          (click)="theme.set(o.key)"
+        >
+          <span class="preview" [attr.data-preview]="o.key" aria-hidden="true"><i></i><i></i></span>
+          <span class="seg-label"><app-icon [name]="o.icon" [size]="14" /> {{ o.label }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Currency -->
+  <section class="card" aria-labelledby="currency">
+    <h2 id="currency">Currency</h2>
+    <div class="chips">
+      @for (c of currencies; track c.code) {
+        <button type="button" class="chip" [class.is-active]="currency.currency() === c.code" (click)="setCurrency(c.code)">
+          {{ c.code }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <nav class="card menu" aria-label="Account">
+    @for (m of menu; track m.label) {
+      @if (m.path) {
+        <a [routerLink]="m.path" class="row">
+          <span class="row-icon"><app-icon [name]="m.icon" [size]="20" /></span>
+          {{ m.label }}
+          <app-icon name="chevron" [size]="18" class="chev" />
+        </a>
+      } @else {
+        <button type="button" class="row" (click)="comingSoon(m.label)">
+          <span class="row-icon"><app-icon [name]="m.icon" [size]="20" /></span>
+          {{ m.label }}
+          <app-icon name="chevron" [size]="18" class="chev" />
+        </button>
+      }
+    }
+  </nav>
+</section>
