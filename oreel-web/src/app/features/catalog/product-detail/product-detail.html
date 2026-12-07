@@ -1,0 +1,147 @@
+@if (product(); as p) {
+  <div class="layout">
+    <!-- Gallery: full-bleed swipeable on mobile -->
+    <section class="gallery-wrap">
+      <div class="gallery" #gallery (scroll)="onGalleryScroll(gallery)">
+        @for (a of angles; track $index) {
+          <div class="slide">
+            <app-product-art [silhouette]="p.silhouette" [color]="color()!.hex" [angle]="a" [label]="p.name + ' in ' + color()!.name" />
+          </div>
+        }
+      </div>
+      <div class="gallery-top">
+        <button type="button" class="glass-btn" aria-label="Back" (click)="back()"><app-icon name="back" [size]="20" /></button>
+        <button
+          type="button"
+          class="glass-btn"
+          [class.is-saved]="isSaved()"
+          [attr.aria-pressed]="isSaved()"
+          [attr.aria-label]="isSaved() ? 'Remove from wishlist' : 'Save to wishlist'"
+          (click)="toggleSave()"
+        >
+          <app-icon name="heart" [size]="20" [filled]="isSaved()" />
+        </button>
+      </div>
+      <div class="dots" aria-hidden="true">
+        @for (a of angles; track $index) {
+          <i [class.on]="slide() === $index"></i>
+        }
+      </div>
+    </section>
+
+    <!-- Info sheet overlaps the gallery like a native bottom sheet -->
+    <section class="info">
+      <div class="info-head">
+        <div>
+          <a class="brand" [routerLink]="['/shop']" [queryParams]="{ q: p.brand }">{{ p.brand }}</a>
+          <h1 class="display">{{ p.name }}</h1>
+        </div>
+        @if (p.badge) {
+          <span class="badge" [class.badge-sale]="p.badge === 'Sale'" [class.badge-new]="p.badge === 'New'">{{ p.badge }}</span>
+        }
+      </div>
+
+      <div class="rating">
+        <app-icon name="star" [size]="16" [filled]="true" />
+        <strong>{{ p.rating.toFixed(1) }}</strong>
+        <span class="muted">· {{ p.reviewCount }} reviews</span>
+      </div>
+
+      <!-- Colour -->
+      <div class="group">
+        <div class="group-head">
+          <span class="label">Colour</span><span class="muted">{{ color()!.name }}</span>
+        </div>
+        <div class="swatches" role="radiogroup" aria-label="Colour">
+          @for (c of p.colors; track c.name; let i = $index) {
+            <button
+              type="button"
+              role="radio"
+              class="swatch"
+              [class.on]="colorIndex() === i"
+              [attr.aria-checked]="colorIndex() === i"
+              [attr.aria-label]="c.name"
+              [style.--sw]="c.hex"
+              (click)="colorIndex.set(i)"
+            ></button>
+          }
+        </div>
+      </div>
+
+      <!-- Size -->
+      <div class="group">
+        <div class="group-head">
+          <span class="label">Size</span>
+          <span class="muted">{{ size() ?? 'Select' }}</span>
+        </div>
+        <div class="sizes" role="radiogroup" aria-label="Size">
+          @for (s of p.sizes; track s) {
+            <button
+              type="button"
+              role="radio"
+              class="size"
+              [class.on]="size() === s"
+              [attr.aria-checked]="size() === s"
+              (click)="size.set(s)"
+            >
+              {{ s }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <app-sticky-add-to-cart
+        [priceCents]="p.priceCents"
+        [compareAtCents]="p.compareAtCents"
+        [label]="ctaLabel()"
+        [hint]="size() ? color()!.name + ' · ' + size() : 'Free returns within 30 days'"
+        (add)="addToBag()"
+      />
+
+      <p class="desc">{{ p.description }}</p>
+
+      <!-- Accordions -->
+      <div class="accordion">
+        <button type="button" class="acc-head" [attr.aria-expanded]="openDetail() === 'details'" (click)="toggleSection('details')">
+          Details & care <app-icon name="plus" [size]="18" class="acc-icon" />
+        </button>
+        @if (openDetail() === 'details') {
+          <ul class="acc-body">
+            @for (d of p.details; track d) {
+              <li>{{ d }}</li>
+            }
+          </ul>
+        }
+        <button type="button" class="acc-head" [attr.aria-expanded]="openDetail() === 'delivery'" (click)="toggleSection('delivery')">
+          Delivery & payment <app-icon name="plus" [size]="18" class="acc-icon" />
+        </button>
+        @if (openDetail() === 'delivery') {
+          <div class="acc-body">
+            <p><app-icon name="truck" [size]="16" /> Express, tracked delivery. Free over $500.</p>
+            <p><app-icon name="coin" [size]="16" /> Pay by card, or with crypto at checkout.</p>
+            <p><app-icon name="shield" [size]="16" /> Authenticity verified before dispatch.</p>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  @if (related().length) {
+    <section class="container section">
+      <div class="section-head">
+        <h2>You may also like</h2>
+      </div>
+      <div class="rail">
+        @for (r of related(); track r.id) {
+          <app-product-card [product]="r" />
+        }
+      </div>
+    </section>
+  }
+} @else {
+  <section class="container missing">
+    <h1 class="display">We couldn't find that piece</h1>
+    <p class="muted">It may have sold out or moved.</p>
+    <a routerLink="/shop" class="btn btn-primary">Browse the shop</a>
+  </section>
+}
