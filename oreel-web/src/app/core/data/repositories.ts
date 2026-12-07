@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Category, Order, Pick, Product } from '../models/catalog.models';
+import { Category, Department, Order, Pick, Product } from '../models/catalog.models';
 import { MockOrderRepository, MockPickRepository, MockProductRepository } from './mock-catalog.repository';
 
 /**
@@ -11,6 +11,7 @@ import { MockOrderRepository, MockPickRepository, MockProductRepository } from '
 
 @Injectable({ providedIn: 'root', useFactory: () => inject(MockProductRepository) })
 export abstract class ProductRepository {
+  abstract departments(): readonly Department[];
   abstract categories(): readonly Category[];
   abstract all(): readonly Product[];
   abstract byId(id: string): Product | undefined;
