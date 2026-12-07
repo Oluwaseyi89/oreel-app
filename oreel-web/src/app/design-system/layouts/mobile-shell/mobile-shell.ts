@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { CatalogService } from '../../../core/services/catalog.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { CartStore } from '../../../state/cart/cart.store';
@@ -42,10 +43,12 @@ export class MobileShell {
     { initialValue: false },
   );
 
+  private readonly catalog = inject(CatalogService);
+
+  /** Desktop header: new-in, one link per department (from data), then Discover. */
   protected readonly desktopLinks = [
-    { label: 'New in', path: '/shop', query: { sort: 'newest' } },
-    { label: 'Shop', path: '/shop', query: {} },
-    { label: 'Discover', path: '/discover', query: {} },
-    { label: 'Orders', path: '/orders', query: {} },
+    { label: 'New in', path: '/shop', query: { sort: 'newest' } as Record<string, string> },
+    ...this.catalog.departments().map((d) => ({ label: d.label, path: '/shop', query: { dept: d.slug } as Record<string, string> })),
+    { label: 'Discover', path: '/discover', query: {} as Record<string, string> },
   ];
 }
