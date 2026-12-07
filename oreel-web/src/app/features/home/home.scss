@@ -213,6 +213,68 @@
   line-height: 1.2;
 }
 
+/* ---------- Departments ---------- */
+.depts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.dept {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--hairline);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.dept-art {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.dept-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+
+  strong {
+    font-size: 1.35rem;
+  }
+
+  small {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+  }
+}
+
+.dept-go {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
 /* ---------- Editorial feature ---------- */
 .edit {
   display: grid;
@@ -313,7 +375,8 @@
     height: 460px;
   }
 
-  .picks-grid {
+  .picks-grid,
+  .depts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
