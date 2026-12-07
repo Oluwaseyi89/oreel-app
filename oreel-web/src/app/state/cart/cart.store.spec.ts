@@ -33,6 +33,12 @@ describe('CartStore', () => {
     expect(cart.shippingCents()).toBe(0);
   });
 
+  it('charges the selected size price for variably priced items', () => {
+    cart.add({ productId: 'oud-rose-parfum', colorIndex: 0, size: '100 ml' });
+    cart.add({ productId: 'oud-rose-parfum', colorIndex: 0, size: '30 ml' });
+    expect(cart.subtotalCents()).toBe(21000 + 9500);
+  });
+
   it('removes a line when quantity drops to zero', () => {
     cart.add({ productId: 'woven-tote', colorIndex: 0, size: 'One size' });
     cart.setQty(cart.lines()[0].key, 0);
