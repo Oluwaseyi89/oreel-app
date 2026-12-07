@@ -137,14 +137,14 @@
   }
 
   &[data-preview='light'] {
-    background: #fff7fa;
+    background: #faf7f3;
 
     i:first-child {
-      background: #3a1e26;
+      background: #1a1a1a;
     }
 
     i:last-child {
-      background: #c2255c;
+      background: #ff1e3d;
     }
   }
 
@@ -152,23 +152,23 @@
     background: #1c120e;
 
     i:first-child {
-      background: #fbe9ec;
+      background: #faf7f3;
     }
 
     i:last-child {
-      background: #ff8db4;
+      background: #ff1e3d;
     }
   }
 
   &[data-preview='system'] {
-    background: linear-gradient(135deg, #fff7fa 50%, #1c120e 50%);
+    background: linear-gradient(135deg, #faf7f3 50%, #1c120e 50%);
 
     i:first-child {
-      background: #a06070;
+      background: #8a7f76;
     }
 
     i:last-child {
-      background: #e05a8a;
+      background: #ff1e3d;
     }
   }
 }
