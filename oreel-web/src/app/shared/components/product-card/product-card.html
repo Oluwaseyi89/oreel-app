@@ -1,0 +1,31 @@
+@let p = product();
+<a class="card" [routerLink]="['/product', p.id]" [attr.aria-label]="p.brand + ', ' + p.name">
+  <div class="media" [class.tall]="tall()">
+    <app-product-art [silhouette]="p.silhouette" [color]="p.colors[0].hex" />
+    @if (p.badge) {
+      <span class="badge" [class.badge-sale]="p.badge === 'Sale'" [class.badge-new]="p.badge === 'New'">{{ p.badge }}</span>
+    }
+    <button
+      type="button"
+      class="save"
+      [class.is-saved]="isSaved()"
+      [attr.aria-pressed]="isSaved()"
+      [attr.aria-label]="isSaved() ? 'Remove from wishlist' : 'Save to wishlist'"
+      (click)="toggleSave($event)"
+    >
+      <app-icon name="heart" [size]="18" [filled]="isSaved()" />
+    </button>
+    @if (p.colors.length > 1) {
+      <span class="swatches" aria-hidden="true">
+        @for (c of p.colors; track c.name) {
+          <i [style.background]="c.hex"></i>
+        }
+      </span>
+    }
+  </div>
+  <div class="meta">
+    <span class="brand">{{ p.brand }}</span>
+    <span class="name">{{ p.name }}</span>
+    <app-price-badge [priceCents]="p.priceCents" [compareAtCents]="p.compareAtCents" />
+  </div>
+</a>
