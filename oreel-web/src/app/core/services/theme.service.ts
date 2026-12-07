@@ -5,11 +5,11 @@ import { persistedSignal } from '../storage/persisted-signal';
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
-const META_COLORS: Record<ResolvedTheme, string> = { light: '#FFF7FA', dark: '#1C120E' };
+const META_COLORS: Record<ResolvedTheme, string> = { light: '#FAF7F3', dark: '#1C120E' };
 const isPreference = (v: unknown): v is ThemePreference => v === 'light' || v === 'dark' || v === 'system';
 
 /**
- * Light (pink) / dark (chocolate) theme switching.
+ * Light (neon red on pearl white) / dark (chocolate) theme switching.
  * index.html applies the stored theme before first paint; this service keeps it
  * in sync afterwards and follows the OS setting while the preference is "system".
  */
