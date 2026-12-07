@@ -14,8 +14,8 @@
   <div class="container hero-grid">
     <div class="hero-copy rise">
       <p class="eyebrow">The Winter Edit · 2026</p>
-      <h1 class="display">Soft power,<br /><em>sweetly</em> dressed.</h1>
-      <p class="lede">Rose satin, chocolate wool, sculpted leather. Premium pieces from independent ateliers, picked by people with taste.</p>
+      <h1 class="display">Dressed, crowned<br />&amp; <em>scented</em>.</h1>
+      <p class="lede">Silk dresses, HD lace wigs, velvet lipsticks and rare perfumes from independent houses, picked by people with taste.</p>
       <div class="ctas">
         <a routerLink="/shop" [queryParams]="{ sort: 'newest' }" class="btn btn-primary">Shop new in</a>
         <a routerLink="/discover" class="btn btn-ghost">Explore picks</a>
@@ -46,6 +46,28 @@
   </div>
 </section>
 
+<!-- Departments -->
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Four worlds, one bag</p>
+      <h2>Shop by department</h2>
+    </div>
+  </div>
+  <div class="depts">
+    @for (d of departments; track d.slug) {
+      <a class="dept" [routerLink]="['/shop']" [queryParams]="{ dept: d.slug }">
+        <span class="dept-art"><app-product-art [silhouette]="d.silhouette" [color]="d.tone" /></span>
+        <span class="dept-copy">
+          <strong class="display">{{ d.label }}</strong>
+          <small>{{ d.tagline }}</small>
+        </span>
+        <app-icon name="chevron" [size]="18" class="dept-go" />
+      </a>
+    }
+  </div>
+</section>
+
 <!-- New in -->
 <section class="container section">
   <div class="section-head">
@@ -62,13 +84,29 @@
   </div>
 </section>
 
+<!-- Beauty counter -->
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Makeup, skincare &amp; scent</p>
+      <h2>The beauty counter</h2>
+    </div>
+    <a routerLink="/shop" [queryParams]="{ dept: 'beauty' }">Shop beauty</a>
+  </div>
+  <div class="rail">
+    @for (p of beautyCounter; track p.id) {
+      <app-product-card [product]="p" />
+    }
+  </div>
+</section>
+
 <!-- Editorial feature -->
 <section class="container">
   <article class="edit">
     <div class="edit-copy">
       <p class="eyebrow">The edit</p>
       <h2 class="display">Chocolate<br />is the new black.</h2>
-      <p>Deep cacao wool, butter-soft leather and glossy patent: the season's richest neutral, worn head to toe.</p>
+      <p>Deep cacao wool, glossy patent and a cocoa-vanilla extrait: the season's richest neutral, worn head to toe and as a scent.</p>
       <a routerLink="/picks/chocolate-everything" class="btn btn-primary">Shop the edit <app-icon name="chevron" [size]="18" /></a>
     </div>
     <div class="edit-art" aria-hidden="true">
