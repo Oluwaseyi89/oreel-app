@@ -26,6 +26,6 @@
   <div class="meta">
     <span class="brand">{{ p.brand }}</span>
     <span class="name">{{ p.name }}</span>
-    <app-price-badge [priceCents]="p.priceCents" [compareAtCents]="p.compareAtCents" />
+    <app-price-badge [priceCents]="fromPrice()" [compareAtCents]="p.compareAtCents" [from]="variablePrice()" />
   </div>
 </a>
