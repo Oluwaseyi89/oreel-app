@@ -29,7 +29,7 @@ export class AccountSettings {
 
   protected readonly currencies = CURRENCIES;
   protected readonly themeOptions: { key: ThemePreference; label: string; icon: IconName }[] = [
-    { key: 'light', label: 'Pink', icon: 'sun' },
+    { key: 'light', label: 'Pearl', icon: 'sun' },
     { key: 'dark', label: 'Chocolate', icon: 'moon' },
     { key: 'system', label: 'Auto', icon: 'monitor' },
   ];
