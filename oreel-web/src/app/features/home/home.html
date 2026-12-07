@@ -1,0 +1,109 @@
+<div class="marquee" aria-label="Announcements">
+  <div class="track">
+    @for (round of [0, 1]; track round) {
+      @for (a of announcements; track a) {
+        <span [attr.aria-hidden]="round === 1 ? 'true' : null">{{ a }} <i>✦</i></span>
+      }
+    }
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy rise">
+      <p class="eyebrow">The Winter Edit · 2026</p>
+      <h1 class="display">Soft power,<br /><em>sweetly</em> dressed.</h1>
+      <p class="lede">Rose satin, chocolate wool, sculpted leather. Premium pieces from independent ateliers, picked by people with taste.</p>
+      <div class="ctas">
+        <a routerLink="/shop" [queryParams]="{ sort: 'newest' }" class="btn btn-primary">Shop new in</a>
+        <a routerLink="/discover" class="btn btn-ghost">Explore picks</a>
+      </div>
+    </div>
+
+    <div class="collage rise" style="animation-delay: 0.12s" aria-hidden="true">
+      @for (p of heroProducts; track p.id; let i = $index) {
+        <a [routerLink]="['/product', p.id]" class="frame f{{ i }}" tabindex="-1">
+          <app-product-art [silhouette]="p.silhouette" [color]="p.colors[0].hex" [angle]="i === 1 ? -6 : 0" />
+        </a>
+      }
+      <span class="float rating"><app-icon name="star" [size]="14" [filled]="true" /> 4.9 · 2k reviews</span>
+      <span class="float crypto"><app-icon name="coin" [size]="14" /> Crypto checkout</span>
+    </div>
+  </div>
+</section>
+
+<!-- Categories as stories -->
+<section class="container cats" aria-label="Shop by category">
+  <div class="cat-rail">
+    @for (c of categories; track c.slug) {
+      <a [routerLink]="['/shop']" [queryParams]="{ category: c.slug }" class="cat">
+        <span class="ring"><app-product-art [silhouette]="c.silhouette" [color]="c.tone" /></span>
+        <span class="cat-label">{{ c.label }}</span>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- New in -->
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Just landed</p>
+      <h2>New in</h2>
+    </div>
+    <a routerLink="/shop" [queryParams]="{ sort: 'newest' }">View all</a>
+  </div>
+  <div class="rail">
+    @for (p of newIn; track p.id) {
+      <app-product-card [product]="p" [tall]="true" />
+    }
+  </div>
+</section>
+
+<!-- Editorial feature -->
+<section class="container">
+  <article class="edit">
+    <div class="edit-copy">
+      <p class="eyebrow">The edit</p>
+      <h2 class="display">Chocolate<br />is the new black.</h2>
+      <p>Deep cacao wool, butter-soft leather and glossy patent: the season's richest neutral, worn head to toe.</p>
+      <a routerLink="/picks/chocolate-everything" class="btn btn-primary">Shop the edit <app-icon name="chevron" [size]="18" /></a>
+    </div>
+    <div class="edit-art" aria-hidden="true">
+      @for (p of editProducts; track p.id; let i = $index) {
+        <div class="tile t{{ i }}"><app-product-art [silhouette]="p.silhouette" [color]="p.colors[p.colors.length - 1].hex" /></div>
+      }
+    </div>
+  </article>
+</section>
+
+<!-- Trending picks -->
+<section class="container section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Curated by the community</p>
+      <h2>Trending picks</h2>
+    </div>
+    <a routerLink="/discover">Discover</a>
+  </div>
+  <div class="picks-grid">
+    @for (pick of trendingPicks(); track pick.id) {
+      <app-pick-card [pick]="pick" />
+    }
+  </div>
+</section>
+
+<!-- Promises -->
+<section class="container section promises">
+  @for (p of promises; track p.title) {
+    <div class="promise">
+      <span class="promise-icon"><app-icon [name]="p.icon" /></span>
+      <div>
+        <h3>{{ p.title }}</h3>
+        <p class="muted">{{ p.body }}</p>
+      </div>
+    </div>
+  }
+</section>
