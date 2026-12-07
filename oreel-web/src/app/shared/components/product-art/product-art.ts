@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { Silhouette } from '../../../core/models/catalog.models';
 
 /**
- * Generated still-life "photography" for a product: a garment silhouette in the
- * product's colour, lit on a soft studio sweep that follows the active theme.
+ * Generated still-life "photography" for a product: a silhouette (garment, wig,
+ * lipstick, bottle…) in the product's colour, lit on a soft studio sweep that follows the active theme.
  * Stands in for real product imagery until the media pipeline exists.
  */
 const SHAPES: Record<Silhouette, { body: string; detail?: string }> = {
@@ -35,6 +35,35 @@ const SHAPES: Record<Silhouette, { body: string; detail?: string }> = {
     body: 'M26 196 Q58 192 86 168 Q108 146 126 152 L170 176 Q182 192 166 204 L70 206 L62 232 L50 232 L46 204 Q30 206 26 196 Z',
     detail: 'M120 154 Q132 128 152 122 M86 168 Q124 176 166 194',
   },
+  wig: {
+    // Outer hair with the face cut out (rendered with evenodd fill).
+    body: 'M100 26 C52 26 34 64 36 110 C38 150 24 196 30 238 Q50 230 66 238 Q84 228 100 238 Q116 228 134 238 Q150 230 170 238 C176 196 162 150 164 110 C166 64 148 26 100 26 Z M100 70 C80 70 70 90 70 116 C70 146 84 168 100 168 C116 168 130 146 130 116 C130 90 120 70 100 70 Z',
+    detail: 'M100 28 Q94 46 96 70 M56 120 Q46 160 56 200 Q60 220 54 234 M144 120 Q154 160 144 200 Q140 220 146 234',
+  },
+  bundle: {
+    body: 'M48 34 L74 34 C84 84 56 126 74 172 C84 200 70 220 76 238 L50 238 C46 210 62 190 52 160 C40 120 64 84 48 34 Z M87 34 L113 34 C123 84 95 126 113 172 C123 200 109 220 115 238 L89 238 C85 210 101 190 91 160 C79 120 103 84 87 34 Z M126 34 L152 34 C162 84 134 126 152 172 C162 200 148 220 154 238 L128 238 C124 210 140 190 130 160 C118 120 142 84 126 34 Z',
+    detail: 'M44 34 L156 34 M44 42 L156 42',
+  },
+  lipstick: {
+    body: 'M76 142 L124 142 L124 238 L76 238 Z M81 112 L119 112 L119 142 L81 142 Z M86 112 L86 62 Q86 46 102 38 L114 50 L114 112 Z',
+    detail: 'M76 166 L124 166 M81 112 L119 112',
+  },
+  palette: {
+    body: 'M30 128 L170 128 Q180 128 180 138 L180 222 Q180 232 170 232 L30 232 Q20 232 20 222 L20 138 Q20 128 30 128 Z M30 60 L170 60 Q180 60 180 70 L180 124 L20 124 L20 70 Q20 60 30 60 Z',
+    detail: 'M48 166 a14 14 0 1 0 0.1 0 M84 166 a14 14 0 1 0 0.1 0 M120 166 a14 14 0 1 0 0.1 0 M156 166 a14 14 0 1 0 0.1 0 M48 204 a14 14 0 1 0 0.1 0 M84 204 a14 14 0 1 0 0.1 0 M120 204 a14 14 0 1 0 0.1 0 M156 204 a14 14 0 1 0 0.1 0 M40 76 L160 76 L160 112 L40 112 Z',
+  },
+  jar: {
+    body: 'M44 118 L156 118 Q160 118 160 122 L160 150 L40 150 L40 122 Q40 118 44 118 Z M46 154 L154 154 L150 226 Q150 238 138 238 L62 238 Q50 238 50 226 Z',
+    detail: 'M40 134 L160 134 M66 182 L134 182 L134 210 L66 210 Z',
+  },
+  serum: {
+    body: 'M64 132 Q64 116 80 116 L120 116 Q136 116 136 132 L136 226 Q136 238 124 238 L76 238 Q64 238 64 226 Z M82 94 L118 94 L118 116 L82 116 Z M89 94 L89 58 Q89 34 100 34 Q111 34 111 58 L111 94 Z',
+    detail: 'M78 160 L122 160 L122 204 L78 204 Z',
+  },
+  perfume: {
+    body: 'M46 124 Q46 102 68 102 L132 102 Q154 102 154 124 L154 222 Q154 238 138 238 L62 238 Q46 238 46 222 Z M88 82 L112 82 L112 102 L88 102 Z M74 34 L126 34 L126 82 L74 82 Z',
+    detail: 'M70 148 L130 148 L130 196 L70 196 Z M74 58 L126 58',
+  },
 };
 
 @Component({
@@ -56,8 +85,8 @@ const SHAPES: Record<Silhouette, { body: string; detail?: string }> = {
       </defs>
       <ellipse cx="100" cy="244" rx="70" ry="7" class="floor" />
       <g [attr.transform]="tilt()">
-        <path [attr.d]="shape().body" [attr.fill]="color()" />
-        <path [attr.d]="shape().body" [attr.fill]="'url(#' + ids().shade + ')'" />
+        <path [attr.d]="shape().body" [attr.fill]="color()" fill-rule="evenodd" />
+        <path [attr.d]="shape().body" [attr.fill]="'url(#' + ids().shade + ')'" fill-rule="evenodd" />
         @if (shape().detail; as d) {
           <path [attr.d]="d" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="1.5" stroke-linecap="round" />
         }
