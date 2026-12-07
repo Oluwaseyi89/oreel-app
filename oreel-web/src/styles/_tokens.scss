@@ -1,35 +1,37 @@
 // Generated from src/app/design-system/tokens/design-tokens.json — keep in sync by hand until
 // a build-time token pipeline is introduced.
 //
-// Light = pink with cocoa ink. Dark = chocolate with blush-cream ink.
+// Light = neon red on pearl white, ink text. Dark = neon red on chocolate, pearl text.
+// Neon red (--brand) is an accent; red *text* uses --brand-text for AA contrast.
 // The theme is chosen by [data-theme] on <html> (set before first paint in index.html);
 // without JS, the OS preference decides.
 
 @mixin light {
   color-scheme: light;
-  --bg: #FFF7FA;
+  --bg: #FAF7F3;
   --bg-elevated: #FFFFFF;
-  --surface: #FDEEF3;
-  --surface-2: #F9DCE6;
-  --text: #3A1E26;
-  --text-muted: #7A5560;
-  --text-subtle: #8F6170;
-  --hairline: #F2D5DF;
-  --brand: #C2255C;
-  --brand-strong: #9E1A4A;
-  --brand-soft: #FFD6E4;
+  --surface: #F1ECE5;
+  --surface-2: #E9E2D9;
+  --text: #1A1A1A;
+  --text-muted: #6B6660;
+  --text-subtle: #736C66;
+  --hairline: #E4DED5;
+  --brand: #FF1E3D;
+  --brand-strong: #D4102C;
+  --brand-text: #D4102C;
+  --brand-soft: #FFEDEF;
   --on-brand: #FFFFFF;
   --accent: #3E6B4E;
-  --accent-soft: #E3EFE5;
-  --error: #B3261E;
+  --accent-soft: #E6EEE4;
+  --error: #C41E3A;
 
-  --glass: rgb(255 247 250 / 0.78);
-  --shadow-sm: 0 1px 2px rgb(58 30 38 / 0.06), 0 2px 8px rgb(58 30 38 / 0.04);
-  --shadow-md: 0 8px 24px rgb(194 37 92 / 0.10), 0 2px 6px rgb(58 30 38 / 0.06);
-  --shadow-lg: 0 24px 60px rgb(194 37 92 / 0.16);
-  --hero-glow-1: #FFC2D8;
-  --hero-glow-2: #FBE3D2;
-  --hero-glow-3: #E9F1E6;
+  --glass: rgb(250 247 243 / 0.8);
+  --shadow-sm: 0 1px 2px rgb(26 26 26 / 0.06), 0 2px 8px rgb(26 26 26 / 0.04);
+  --shadow-md: 0 8px 24px rgb(255 30 61 / 0.14), 0 2px 6px rgb(26 26 26 / 0.06);
+  --shadow-lg: 0 24px 60px rgb(26 26 26 / 0.12);
+  --hero-glow-1: #FFD3D9;
+  --hero-glow-2: #F1E4D3;
+  --hero-glow-3: #E6EEE4;
 }
 
 @mixin dark {
@@ -38,14 +40,15 @@
   --bg-elevated: #261813;
   --surface: #2E1E18;
   --surface-2: #3A271F;
-  --text: #FBE9EC;
-  --text-muted: #D2B3AE;
-  --text-subtle: #A88A82;
+  --text: #FAF7F3;
+  --text-muted: #CDBFB5;
+  --text-subtle: #A3948A;
   --hairline: #45302A;
-  --brand: #FF8DB4;
-  --brand-strong: #FFB0CB;
-  --brand-soft: #4A2530;
-  --on-brand: #2A0F18;
+  --brand: #FF1E3D;
+  --brand-strong: #FF4D63;
+  --brand-text: #FF4D63;
+  --brand-soft: #3A1517;
+  --on-brand: #FFFFFF;
   --accent: #A8CDB0;
   --accent-soft: #23332A;
   --error: #FF8A80;
@@ -54,7 +57,7 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30), 0 2px 8px rgb(0 0 0 / 0.20);
   --shadow-md: 0 8px 24px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.25);
   --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.45);
-  --hero-glow-1: #5A2A38;
+  --hero-glow-1: #4A1A1E;
   --hero-glow-2: #4A2E1E;
   --hero-glow-3: #2A3A2E;
 }
