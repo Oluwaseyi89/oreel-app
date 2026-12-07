@@ -1,11 +1,12 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Injectable, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { persistedSignal } from '../storage/persisted-signal';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
-const STORAGE_KEY = 'oreel-theme';
 const META_COLORS: Record<ResolvedTheme, string> = { light: '#FFF7FA', dark: '#1C120E' };
+const isPreference = (v: unknown): v is ThemePreference => v === 'light' || v === 'dark' || v === 'system';
 
 /**
  * Light (pink) / dark (chocolate) theme switching.
@@ -15,15 +16,14 @@ const META_COLORS: Record<ResolvedTheme, string> = { light: '#FFF7FA', dark: '#1
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly doc = inject(DOCUMENT);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-
-  readonly preference = signal<ThemePreference>('system');
+  private readonly stored = persistedSignal<ThemePreference>('oreel-theme', 'system', (v) =>
+    isPreference(v) ? v : null,
+  );
   private readonly systemDark = signal(false);
-  /** Until loaded, index.html's pre-paint script owns data-theme; we must not overwrite it. */
-  private readonly loaded = signal(false);
 
+  readonly preference = this.stored.asReadonly();
   readonly resolved = computed<ResolvedTheme>(() => {
-    const pref = this.preference();
+    const pref = this.stored();
     if (pref === 'system') return this.systemDark() ? 'dark' : 'light';
     return pref;
   });
@@ -33,15 +33,13 @@ export class ThemeService {
       const mq = matchMedia('(prefers-color-scheme: dark)');
       this.systemDark.set(mq.matches);
       mq.addEventListener('change', (e) => this.systemDark.set(e.matches));
-      this.preference.set(this.readStored());
-      this.loaded.set(true);
     });
 
     effect(() => {
       const theme = this.resolved();
-      if (!this.loaded()) return;
-      const root = this.doc.documentElement;
-      root.setAttribute('data-theme', theme);
+      // Until the stored preference is loaded, index.html's pre-paint script owns data-theme.
+      if (!this.stored.loaded()) return;
+      this.doc.documentElement.setAttribute('data-theme', theme);
       this.doc
         .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
         .forEach((m) => m.setAttribute('content', META_COLORS[theme]));
@@ -49,26 +47,10 @@ export class ThemeService {
   }
 
   set(pref: ThemePreference): void {
-    this.preference.set(pref);
-    if (this.isBrowser) {
-      try {
-        localStorage.setItem(STORAGE_KEY, pref);
-      } catch {
-        /* storage unavailable (private mode) — keep in memory only */
-      }
-    }
+    this.stored.set(pref);
   }
 
   toggle(): void {
     this.set(this.resolved() === 'dark' ? 'light' : 'dark');
-  }
-
-  private readStored(): ThemePreference {
-    try {
-      const v = localStorage.getItem(STORAGE_KEY);
-      return v === 'light' || v === 'dark' ? v : 'system';
-    } catch {
-      return 'system';
-    }
   }
 }
