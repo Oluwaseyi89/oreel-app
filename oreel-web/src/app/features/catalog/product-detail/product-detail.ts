@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { Location } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { compareAtCentsFor, fromPriceCents, hasVariablePrice, unitPriceCents } from '../../../core/models/pricing';
 import { CatalogService } from '../../../core/services/catalog.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { CartStore } from '../../../state/cart/cart.store';
@@ -31,6 +32,11 @@ export class ProductDetail {
   readonly id = input.required<string>();
 
   protected readonly product = computed(() => this.catalog.product(this.id()));
+  /** Department vocabulary: "Shade" vs "Colour", "Volume" vs "Size", returns policy. */
+  protected readonly dept = computed(() => {
+    const p = this.product();
+    return p ? this.catalog.departmentOf(p) : undefined;
+  });
   protected readonly related = computed(() => {
     const p = this.product();
     return p ? this.catalog.related(p) : [];
@@ -51,7 +57,26 @@ export class ProductDetail {
   protected readonly angles = GALLERY_ANGLES;
   protected readonly color = computed(() => this.product()?.colors[this.colorIndex()]);
   protected readonly isSaved = computed(() => this.saved.productIds().includes(this.id()));
-  protected readonly ctaLabel = computed(() => (this.size() ? 'Add to bag' : 'Select a size'));
+  protected readonly ctaLabel = computed(() =>
+    this.size() ? 'Add to bag' : `Select ${(this.dept()?.sizeLabel ?? 'size').toLowerCase()}`,
+  );
+  /** Single-option products (one shade, one volume) skip the picker. */
+  protected readonly showSizes = computed(() => (this.product()?.sizes.length ?? 0) > 1);
+  protected readonly showColors = computed(() => (this.product()?.colors.length ?? 0) > 1);
+  protected readonly price = computed(() => {
+    const p = this.product();
+    if (!p) return 0;
+    const size = this.size();
+    return size ? unitPriceCents(p, size) : fromPriceCents(p);
+  });
+  protected readonly compareAt = computed(() => {
+    const p = this.product();
+    return p ? compareAtCentsFor(p, this.size()) : undefined;
+  });
+  protected readonly priceIsFrom = computed(() => {
+    const p = this.product();
+    return !!p && !this.size() && hasVariablePrice(p);
+  });
 
   protected back(): void {
     this.location.back();
@@ -72,7 +97,7 @@ export class ProductDetail {
   protected addToBag(): void {
     const size = this.size();
     if (!size) {
-      this.toast.show('Choose your size first');
+      this.toast.show(`Choose your ${(this.dept()?.sizeLabel ?? 'size').toLowerCase()} first`);
       return;
     }
     this.cart.add({ productId: this.id(), colorIndex: this.colorIndex(), size });
