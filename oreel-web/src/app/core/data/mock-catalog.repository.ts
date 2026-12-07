@@ -1,12 +1,16 @@
 import { Injectable } from '@angular/core';
-import { Category, Order, Pick, Product } from '../models/catalog.models';
-import { CATEGORIES, ORDERS, PICKS, PRODUCTS } from './mock-catalog';
+import { Category, Department, Order, Pick, Product } from '../models/catalog.models';
+import { CATEGORIES, DEPARTMENTS, ORDERS, PICKS, PRODUCTS } from './mock-catalog';
 import type { OrderRepository, PickRepository, ProductRepository } from './repositories';
 
 /** In-memory repositories backed by mock-catalog.ts, one per contract. */
 
 @Injectable({ providedIn: 'root' })
 export class MockProductRepository implements ProductRepository {
+  departments(): readonly Department[] {
+    return DEPARTMENTS;
+  }
+
   categories(): readonly Category[] {
     return CATEGORIES;
   }
