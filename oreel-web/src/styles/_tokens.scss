@@ -1,13 +1,99 @@
 // Generated from src/app/design-system/tokens/design-tokens.json — keep in sync by hand until
 // a build-time token pipeline is introduced.
+//
+// Light = pink with cocoa ink. Dark = chocolate with blush-cream ink.
+// The theme is chosen by [data-theme] on <html> (set before first paint in index.html);
+// without JS, the OS preference decides.
+
+@mixin light {
+  color-scheme: light;
+  --bg: #FFF7FA;
+  --bg-elevated: #FFFFFF;
+  --surface: #FDEEF3;
+  --surface-2: #F9DCE6;
+  --text: #3A1E26;
+  --text-muted: #7A5560;
+  --text-subtle: #8F6170;
+  --hairline: #F2D5DF;
+  --brand: #C2255C;
+  --brand-strong: #9E1A4A;
+  --brand-soft: #FFD6E4;
+  --on-brand: #FFFFFF;
+  --accent: #3E6B4E;
+  --accent-soft: #E3EFE5;
+  --error: #B3261E;
+
+  --glass: rgb(255 247 250 / 0.78);
+  --shadow-sm: 0 1px 2px rgb(58 30 38 / 0.06), 0 2px 8px rgb(58 30 38 / 0.04);
+  --shadow-md: 0 8px 24px rgb(194 37 92 / 0.10), 0 2px 6px rgb(58 30 38 / 0.06);
+  --shadow-lg: 0 24px 60px rgb(194 37 92 / 0.16);
+  --hero-glow-1: #FFC2D8;
+  --hero-glow-2: #FBE3D2;
+  --hero-glow-3: #E9F1E6;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #1C120E;
+  --bg-elevated: #261813;
+  --surface: #2E1E18;
+  --surface-2: #3A271F;
+  --text: #FBE9EC;
+  --text-muted: #D2B3AE;
+  --text-subtle: #A88A82;
+  --hairline: #45302A;
+  --brand: #FF8DB4;
+  --brand-strong: #FFB0CB;
+  --brand-soft: #4A2530;
+  --on-brand: #2A0F18;
+  --accent: #A8CDB0;
+  --accent-soft: #23332A;
+  --error: #FF8A80;
+
+  --glass: rgb(28 18 14 / 0.78);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.30), 0 2px 8px rgb(0 0 0 / 0.20);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.35), 0 2px 6px rgb(0 0 0 / 0.25);
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.45);
+  --hero-glow-1: #5A2A38;
+  --hero-glow-2: #4A2E1E;
+  --hero-glow-3: #2A3A2E;
+}
+
 :root {
-  --color-brand-neon-red: #FF1E3D;
-  --color-brand-neon-red-dark: #D4102C;
-  --color-pearl-white: #FAF7F3;
-  --color-pearl-white-alt: #F1ECE5;
-  --color-ink: #1A1A1A;
-  --color-ink-muted: #6B6660;
-  --color-hairline: #E4DED5;
-  --color-success: #1F8A5A;
-  --color-error: #C41E3A;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --header-h: 60px;
+  --tabbar-h: 68px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  @include light;
+}
+
+[data-theme='light'] {
+  @include light;
+}
+
+[data-theme='dark'] {
+  @include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark;
+  }
 }
