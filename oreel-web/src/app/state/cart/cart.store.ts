@@ -1,5 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { Product } from '../../core/models/catalog.models';
+import { unitPriceCents } from '../../core/models/pricing';
 import { ProductRepository } from '../../core/data/repositories';
 import { persistedSignal } from '../../core/storage/persisted-signal';
 
@@ -44,7 +45,7 @@ export class CartStore {
     this.items()
       .map((i) => {
         const product = this.products.byId(i.productId);
-        return product ? { ...i, key: keyOf(i), product, lineCents: product.priceCents * i.qty } : null;
+        return product ? { ...i, key: keyOf(i), product, lineCents: unitPriceCents(product, i.size) * i.qty } : null;
       })
       .filter((l): l is CartLine => !!l),
   );
