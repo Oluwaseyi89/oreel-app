@@ -4,12 +4,67 @@
  * data source can be swapped for real endpoints without touching the UI.
  */
 
-export type CategorySlug = 'dresses' | 'tops' | 'outerwear' | 'skirts' | 'trousers' | 'bags' | 'shoes';
+/** Top-level business lines. Each brings its own vocabulary (see Department). */
+export type DepartmentSlug = 'fashion' | 'hair' | 'beauty' | 'fragrance';
 
-export type Silhouette = 'dress' | 'top' | 'jacket' | 'skirt' | 'trousers' | 'bag' | 'heel';
+export type CategorySlug =
+  // fashion
+  | 'dresses'
+  | 'tops'
+  | 'outerwear'
+  | 'skirts'
+  | 'trousers'
+  | 'bags'
+  | 'shoes'
+  // hair
+  | 'wigs'
+  | 'extensions'
+  | 'haircare'
+  // beauty
+  | 'makeup'
+  | 'skincare'
+  // fragrance
+  | 'perfume'
+  | 'body-mists';
+
+export type Silhouette =
+  | 'dress'
+  | 'top'
+  | 'jacket'
+  | 'skirt'
+  | 'trousers'
+  | 'bag'
+  | 'heel'
+  | 'wig'
+  | 'bundle'
+  | 'lipstick'
+  | 'palette'
+  | 'jar'
+  | 'serum'
+  | 'perfume';
+
+/**
+ * A business line and the copy that differs across it. Screens read these labels
+ * instead of branching on the department, so adding a line is a data change only.
+ */
+export interface Department {
+  slug: DepartmentSlug;
+  label: string;
+  tagline: string;
+  silhouette: Silhouette;
+  tone: string;
+  /** Label for the colour axis: "Colour", "Shade". */
+  colorLabel: string;
+  /** Label for the size axis: "Size", "Length", "Volume". */
+  sizeLabel: string;
+  /** Accordion heading for product details: "Details & care", "Ingredients & use". */
+  detailsLabel: string;
+  returnsNote: string;
+}
 
 export interface Category {
   slug: CategorySlug;
+  department: DepartmentSlug;
   label: string;
   silhouette: Silhouette;
   tone: string;
@@ -28,11 +83,15 @@ export interface Product {
   brand: string;
   category: CategorySlug;
   silhouette: Silhouette;
-  /** Canonical price in USD minor units (cents), converted at display time. */
+  /** Canonical base price in USD minor units (cents), converted at display time. */
   priceCents: number;
   compareAtCents?: number;
+  /** Colours, or shades for cosmetics and hair. */
   colors: ProductColor[];
+  /** Sizes, lengths (hair) or volumes (fragrance). */
   sizes: string[];
+  /** Per-size price overrides, e.g. 100 ml vs 30 ml. Sizes not listed cost priceCents. */
+  sizePriceCents?: Partial<Record<string, number>>;
   badge?: ProductBadge;
   description: string;
   details: string[];
