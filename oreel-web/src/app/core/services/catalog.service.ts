@@ -1,8 +1,29 @@
-import { Injectable } from '@angular/core';
-import { CATEGORIES, ORDERS, PICKS, PRODUCTS } from '../data/mock-catalog';
-import { CategorySlug, Order, Pick, Product } from '../models/catalog.models';
+import { Injectable, inject } from '@angular/core';
+import { ProductRepository } from '../data/repositories';
+import { CategorySlug, Product } from '../models/catalog.models';
 
-export type SortKey = 'recommended' | 'newest' | 'price-asc' | 'price-desc';
+export interface SortStrategy {
+  label: string;
+  apply(products: readonly Product[]): Product[];
+}
+
+/**
+ * Sort options as strategies: add a new sort by adding an entry here,
+ * without touching the query logic below (open/closed).
+ */
+export const SORT_STRATEGIES = {
+  recommended: { label: 'Recommended', apply: (list) => [...list] },
+  newest: {
+    label: 'New in',
+    apply: (list) => [...list.filter((p) => p.badge === 'New'), ...list.filter((p) => p.badge !== 'New')],
+  },
+  'price-asc': { label: 'Price: low to high', apply: (list) => [...list].sort((a, b) => a.priceCents - b.priceCents) },
+  'price-desc': { label: 'Price: high to low', apply: (list) => [...list].sort((a, b) => b.priceCents - a.priceCents) },
+} satisfies Record<string, SortStrategy>;
+
+export type SortKey = keyof typeof SORT_STRATEGIES;
+
+export const isSortKey = (v: unknown): v is SortKey => typeof v === 'string' && v in SORT_STRATEGIES;
 
 export interface ProductQuery {
   q?: string;
@@ -11,63 +32,46 @@ export interface ProductQuery {
 }
 
 /**
- * Read access to the catalog. Backed by the mock data set today; the method
- * signatures are the seam where oreel-api's browse endpoints plug in.
+ * Catalog use-cases (search, filtering, related items). Data access is
+ * delegated to ProductRepository, so this class only holds query rules.
  */
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
-  readonly categories = CATEGORIES;
-  readonly products = PRODUCTS;
-  readonly picks = PICKS;
-  readonly orders = ORDERS;
+  private readonly products = inject(ProductRepository);
+
+  categories() {
+    return this.products.categories();
+  }
 
   product(id: string): Product | undefined {
-    return PRODUCTS.find((p) => p.id === id);
+    return this.products.byId(id);
   }
 
-  pick(id: string): Pick | undefined {
-    return PICKS.find((p) => p.id === id);
-  }
-
-  order(id: string): Order | undefined {
-    return ORDERS.find((o) => o.id === id);
-  }
-
-  productsFor(ids: string[]): Product[] {
-    return ids.map((id) => this.product(id)).filter((p): p is Product => !!p);
+  productsFor(ids: readonly string[]): Product[] {
+    return ids.map((id) => this.products.byId(id)).filter((p): p is Product => !!p);
   }
 
   newArrivals(): Product[] {
-    return PRODUCTS.filter((p) => p.badge === 'New');
+    return this.products.all().filter((p) => p.badge === 'New');
   }
 
   related(product: Product, limit = 4): Product[] {
-    const same = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category);
-    const others = PRODUCTS.filter((p) => p.id !== product.id && p.category !== product.category);
+    const rest = this.products.all().filter((p) => p.id !== product.id);
+    const same = rest.filter((p) => p.category === product.category);
+    const others = rest.filter((p) => p.category !== product.category);
     return [...same, ...others].slice(0, limit);
   }
 
   search({ q = '', category = null, sort = 'recommended' }: ProductQuery): Product[] {
     const term = q.trim().toLowerCase();
-    let list = PRODUCTS.filter((p) => {
+    const matches = this.products.all().filter((p) => {
       if (category && p.category !== category) return false;
-      if (!term) return true;
-      return `${p.name} ${p.brand} ${p.category} ${p.colors.map((c) => c.name).join(' ')}`
-        .toLowerCase()
-        .includes(term);
+      return !term || searchableText(p).includes(term);
     });
-
-    switch (sort) {
-      case 'newest':
-        list = [...list.filter((p) => p.badge === 'New'), ...list.filter((p) => p.badge !== 'New')];
-        break;
-      case 'price-asc':
-        list = [...list].sort((a, b) => a.priceCents - b.priceCents);
-        break;
-      case 'price-desc':
-        list = [...list].sort((a, b) => b.priceCents - a.priceCents);
-        break;
-    }
-    return list;
+    return SORT_STRATEGIES[sort].apply(matches);
   }
+}
+
+function searchableText(p: Product): string {
+  return `${p.name} ${p.brand} ${p.category} ${p.colors.map((c) => c.name).join(' ')}`.toLowerCase();
 }
