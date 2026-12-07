@@ -68,7 +68,7 @@
 
     em {
       font-style: italic;
-      color: var(--brand);
+      color: var(--brand-text);
     }
   }
 }
@@ -143,7 +143,7 @@
   &.rating {
     left: 4%;
     bottom: 22px;
-    color: var(--brand);
+    color: var(--brand-text);
   }
 
   &.crypto {
@@ -221,12 +221,12 @@
   padding: var(--space-6) var(--space-5);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(80% 60% at 100% 0%, rgb(255 141 180 / 0.35), transparent 60%),
+    radial-gradient(80% 60% at 100% 0%, rgb(255 30 61 / 0.30), transparent 60%),
     linear-gradient(150deg, #4a2c21 0%, #2a1812 100%);
-  color: #fbe9ec;
+  color: #faf7f3;
 
   .eyebrow {
-    color: #ffb0cb;
+    color: #ff4d63;
   }
 
   h2 {
@@ -237,13 +237,13 @@
   p:not(.eyebrow) {
     margin-top: var(--space-3);
     max-width: 36ch;
-    color: #e3c7c2;
+    color: #cdbfb5;
   }
 
   .btn {
     margin-top: var(--space-5);
-    background: #ff8db4;
-    color: #2a0f18;
+    background: #ff1e3d;
+    color: #fff;
   }
 }
 
