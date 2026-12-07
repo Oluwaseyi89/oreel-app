@@ -6,6 +6,9 @@ import { MoneyPipe } from '../../pipes/money.pipe';
   imports: [MoneyPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    @if (from()) {
+      <span class="from">From</span>
+    }
     <span class="now" [class.on-sale]="onSale()">{{ priceCents() | money }}</span>
     @if (onSale()) {
       <s class="was">{{ compareAtCents() | money }}</s>
@@ -19,6 +22,10 @@ import { MoneyPipe } from '../../pipes/money.pipe';
       flex-wrap: wrap;
       gap: 6px;
       font-variant-numeric: tabular-nums;
+    }
+    .from {
+      font-size: 0.8em;
+      color: var(--text-muted);
     }
     .now {
       font-weight: 700;
@@ -40,6 +47,8 @@ import { MoneyPipe } from '../../pipes/money.pipe';
 export class PriceBadge {
   readonly priceCents = input.required<number>();
   readonly compareAtCents = input<number | undefined>(undefined);
+  /** Prefix "From" when sizes are priced differently. */
+  readonly from = input(false);
 
   protected readonly onSale = computed(() => (this.compareAtCents() ?? 0) > this.priceCents());
   protected readonly percentOff = computed(() =>
