@@ -49,7 +49,7 @@ import { PickCard } from '../pick-card/pick-card';
       }
 
       em {
-        color: var(--brand);
+        color: var(--brand-text);
       }
     }
 
