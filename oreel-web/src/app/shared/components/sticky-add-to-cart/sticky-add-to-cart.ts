@@ -14,7 +14,7 @@ import { PriceBadge } from '../price-badge/price-badge';
     <div class="bar">
       <div class="price">
         <span class="hint">{{ hint() }}</span>
-        <app-price-badge [priceCents]="priceCents()" [compareAtCents]="compareAtCents()" />
+        <app-price-badge [priceCents]="priceCents()" [compareAtCents]="compareAtCents()" [from]="from()" />
       </div>
       <button type="button" class="btn btn-primary" [disabled]="disabled()" (click)="add.emit()">
         <app-icon name="bag" [size]="18" />
@@ -52,10 +52,18 @@ import { PriceBadge } from '../price-badge/price-badge';
     }
     .hint {
       font-size: 0.72rem;
+      line-height: 1.3;
       color: var(--text-muted);
     }
     .btn {
+      flex: none;
+      min-width: 44%;
+      white-space: nowrap;
+      padding-inline: var(--space-4);
+    }
+    .price {
       flex: 1;
+      min-width: 0;
     }
     @keyframes slide-up {
       from {
@@ -81,6 +89,7 @@ import { PriceBadge } from '../price-badge/price-badge';
 export class StickyAddToCart {
   readonly priceCents = input.required<number>();
   readonly compareAtCents = input<number | undefined>(undefined);
+  readonly from = input(false);
   readonly label = input('Add to bag');
   readonly hint = input('');
   readonly disabled = input(false);
