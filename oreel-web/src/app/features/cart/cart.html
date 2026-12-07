@@ -1,0 +1,97 @@
+<section class="container head">
+  <p class="eyebrow">Your bag</p>
+  <h1 class="display">
+    @if (cart.count()) {
+      {{ cart.count() }} {{ cart.count() === 1 ? 'piece' : 'pieces' }}
+    } @else {
+      Empty, for now
+    }
+  </h1>
+</section>
+
+@if (cart.lines().length) {
+  <div class="container layout">
+    <section class="lines">
+      <!-- Free shipping progress -->
+      <div class="ship">
+        @if (cart.freeShippingRemainingCents() > 0) {
+          <p>You're <strong>{{ cart.freeShippingRemainingCents() | money }}</strong> away from free express shipping</p>
+        } @else {
+          <p><app-icon name="truck" [size]="16" /> <strong>Free express shipping</strong> unlocked</p>
+        }
+        <div class="bar"><span [style.transform]="'scaleX(' + cart.freeShippingProgress() + ')'"></span></div>
+      </div>
+
+      <ul>
+        @for (l of cart.lines(); track l.key) {
+          <li class="line">
+            <a class="thumb" [routerLink]="['/product', l.productId]">
+              <app-product-art [silhouette]="l.product.silhouette" [color]="l.product.colors[l.colorIndex].hex" />
+            </a>
+            <div class="line-info">
+              <span class="brand">{{ l.product.brand }}</span>
+              <a [routerLink]="['/product', l.productId]" class="name">{{ l.product.name }}</a>
+              <span class="opts">{{ l.product.colors[l.colorIndex].name }} · {{ l.size }}</span>
+              <div class="line-foot">
+                <div class="stepper" role="group" [attr.aria-label]="'Quantity of ' + l.product.name">
+                  <button type="button" aria-label="Decrease quantity" (click)="cart.setQty(l.key, l.qty - 1)">
+                    <app-icon [name]="l.qty === 1 ? 'trash' : 'minus'" [size]="16" />
+                  </button>
+                  <span aria-live="polite">{{ l.qty }}</span>
+                  <button type="button" aria-label="Increase quantity" (click)="cart.setQty(l.key, l.qty + 1)">
+                    <app-icon name="plus" [size]="16" />
+                  </button>
+                </div>
+                <strong class="line-price">{{ l.lineCents | money }}</strong>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <aside class="summary">
+      <h2>Summary</h2>
+      <dl>
+        <div><dt>Subtotal</dt><dd>{{ cart.subtotalCents() | money }}</dd></div>
+        <div>
+          <dt>Shipping</dt>
+          <dd>{{ cart.shippingCents() ? (cart.shippingCents() | money) : 'Free' }}</dd>
+        </div>
+        <div class="total"><dt>Total</dt><dd>{{ cart.totalCents() | money }}</dd></div>
+      </dl>
+
+      <p class="label">Pay with</p>
+      <div class="pay" role="radiogroup" aria-label="Payment method">
+        @for (o of paymentOptions; track o.key) {
+          <button
+            type="button"
+            role="radio"
+            class="pay-opt"
+            [class.on]="payment() === o.key"
+            [attr.aria-checked]="payment() === o.key"
+            (click)="payment.set(o.key)"
+          >
+            <app-icon [name]="o.icon" />
+            <span>
+              <strong>{{ o.label }}</strong>
+              <small>{{ o.hint }}</small>
+            </span>
+          </button>
+        }
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" (click)="checkout()">
+        Checkout · {{ cart.totalCents() | money }}
+      </button>
+      <p class="secure"><app-icon name="shield" [size]="14" /> Secure checkout · Free 30-day returns</p>
+    </aside>
+  </div>
+} @else {
+  <section class="container empty">
+    <span class="empty-icon"><app-icon name="bag" [size]="30" /></span>
+    <p class="muted">Pieces you add will wait for you here.</p>
+    <a routerLink="/shop" [queryParams]="{ sort: 'newest' }" class="btn btn-primary">Shop new in</a>
+    <a routerLink="/wishlist" class="btn btn-ghost">View wishlist</a>
+  </section>
+}
