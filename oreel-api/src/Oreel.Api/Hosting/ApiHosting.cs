@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Oreel.Common.Security;
 using Oreel.EventBus;
+using Oreel.Persistence;
 using Oreel.SharedKernel;
 
 namespace Oreel.Api.Hosting;
@@ -19,6 +20,7 @@ public static class ApiHosting
         services.ConfigureHttpJsonOptions(options =>
             options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         services.AddProblemDetails();
+        services.AddExceptionHandler<UniqueViolationExceptionHandler>();
         services.AddOpenApi();
         services.AddHealthChecks();
 
