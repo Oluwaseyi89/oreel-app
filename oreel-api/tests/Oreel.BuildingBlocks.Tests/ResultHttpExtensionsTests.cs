@@ -11,6 +11,8 @@ public class ResultHttpExtensionsTests
     [InlineData(ErrorKind.Validation, StatusCodes.Status400BadRequest)]
     [InlineData(ErrorKind.NotFound, StatusCodes.Status404NotFound)]
     [InlineData(ErrorKind.Conflict, StatusCodes.Status409Conflict)]
+    [InlineData(ErrorKind.Unauthorized, StatusCodes.Status401Unauthorized)]
+    [InlineData(ErrorKind.Forbidden, StatusCodes.Status403Forbidden)]
     public void Errors_map_to_problem_details_with_matching_status(ErrorKind kind, int status)
     {
         var error = new Error("cart.full", "The bag is full.", kind);
