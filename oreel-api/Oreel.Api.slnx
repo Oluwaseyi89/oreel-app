@@ -35,5 +35,6 @@
     <Project Path="tests/Oreel.SharedKernel.Tests/Oreel.SharedKernel.Tests.csproj" />
     <Project Path="tests/Oreel.Social.Tests/Oreel.Social.Tests.csproj" />
     <Project Path="tests/Oreel.Testing/Oreel.Testing.csproj" />
+    <Project Path="tests/Oreel.Worker.Tests/Oreel.Worker.Tests.csproj" />
   </Folder>
 </Solution>
