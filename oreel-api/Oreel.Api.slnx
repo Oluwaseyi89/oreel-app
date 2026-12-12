@@ -28,6 +28,7 @@
     <Project Path="tests/Oreel.BuildingBlocks.Tests/Oreel.BuildingBlocks.Tests.csproj" />
     <Project Path="tests/Oreel.Catalog.Tests/Oreel.Catalog.Tests.csproj" />
     <Project Path="tests/Oreel.Identity.Tests/Oreel.Identity.Tests.csproj" />
+    <Project Path="tests/Oreel.Notifications.Tests/Oreel.Notifications.Tests.csproj" />
     <Project Path="tests/Oreel.Orders.Tests/Oreel.Orders.Tests.csproj" />
     <Project Path="tests/Oreel.Payments.Tests/Oreel.Payments.Tests.csproj" />
     <Project Path="tests/Oreel.Reviews.Tests/Oreel.Reviews.Tests.csproj" />
