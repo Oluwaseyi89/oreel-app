@@ -17,8 +17,13 @@ internal static class ApiClient
 
     public static string ProblemCode(this JsonElement problem) => problem.GetProperty("code").GetString()!;
 
-    public static async Task<HttpClient> SignedInAsync(this OreelApiFactory factory, string? email = null, string displayName = "Shopper")
+    /// <remarks>
+    /// Display names default to unique values: two simultaneous sign-ups with the same name race for
+    /// the same handle, and the loser correctly gets a retryable 409.
+    /// </remarks>
+    public static async Task<HttpClient> SignedInAsync(this OreelApiFactory factory, string? email = null, string? displayName = null)
     {
+        displayName ??= $"Shopper {Guid.NewGuid():N}"[..16];
         var client = factory.CreateClient();
         var response = await client.PostAsJsonAsync("/api/auth/register",
             new { email = email ?? $"shopper-{Guid.NewGuid():N}@oreel.test", password = "s3cret-pass", displayName });
