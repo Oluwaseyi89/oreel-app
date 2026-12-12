@@ -25,18 +25,19 @@ internal sealed class EfProductRepository(CatalogDbContext db) : IProductReposit
     public Task<Category?> FindCategoryAsync(string slug, CancellationToken cancellationToken) =>
         db.Categories.FirstOrDefaultAsync(c => c.Slug == slug, cancellationToken);
 
+    /// <summary>Upserts atomically so concurrent products introducing the same brand don't collide.</summary>
     public async Task<Brand> GetOrAddBrandAsync(string name, CancellationToken cancellationToken)
     {
-        var slug = Oreel.SharedKernel.Slug.From(name);
-        var brand = db.Brands.Local.FirstOrDefault(b => b.Slug == slug)
-            ?? await db.Brands.FirstOrDefaultAsync(b => b.Slug == slug, cancellationToken);
-        if (brand is null)
+        var candidate = new Brand(name);
+        if (db.Brands.Local.FirstOrDefault(b => b.Slug == candidate.Slug) is { } tracked)
         {
-            brand = new Brand(name);
-            db.Brands.Add(brand);
+            return tracked;
         }
 
-        return brand;
+        await db.Database.ExecuteSqlAsync(
+            $"INSERT INTO catalog.brands (id, name, slug, created_at) VALUES ({candidate.Id}, {candidate.Name}, {candidate.Slug}, {candidate.CreatedAt}) ON CONFLICT (slug) DO NOTHING",
+            cancellationToken);
+        return await db.Brands.FirstAsync(b => b.Slug == candidate.Slug, cancellationToken);
     }
 
     public Task SaveChangesAsync(CancellationToken cancellationToken) => db.SaveChangesAsync(cancellationToken);
