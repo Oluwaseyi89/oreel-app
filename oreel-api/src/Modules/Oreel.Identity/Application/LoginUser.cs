@@ -5,13 +5,13 @@ namespace Oreel.Identity.Application;
 
 public sealed class LoginUser(IUserRepository users, IIdentityUnitOfWork unitOfWork, IPasswordHasher hasher, SessionIssuer sessions)
 {
-    // Verified against when the email is unknown so both failures take similar time.
-    private static readonly string DecoyHash = "AQAAAAIAAYagAAAAEJ0k3nq5mD2k8bWw3Xl3o9yKX2f3Jt8l8pVYb9x0YxRrGQ2m0wLwJt9bq8yq0Xk3dA==";
+    // A real hash, verified against when the email is unknown so both failures cost the same.
+    private static string? _decoyHash;
 
     public async Task<Result<AuthResponse>> HandleAsync(LoginCommand command, CancellationToken cancellationToken)
     {
         var user = await users.FindByEmailAsync(User.NormalizeEmail(command.Email ?? string.Empty), cancellationToken);
-        var valid = hasher.Verify(user?.PasswordHash ?? DecoyHash, command.Password ?? string.Empty);
+        var valid = hasher.Verify(user?.PasswordHash ?? (_decoyHash ??= hasher.Hash("decoy-password-1")), command.Password ?? string.Empty);
         if (user is null || !valid)
         {
             return IdentityErrors.CredentialsInvalid;
