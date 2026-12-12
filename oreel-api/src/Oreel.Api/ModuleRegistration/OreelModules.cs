@@ -6,6 +6,8 @@ using Oreel.Orders.Api;
 using Oreel.Orders.Infrastructure;
 using Oreel.Payments.Api;
 using Oreel.Payments.Infrastructure;
+using Oreel.Reviews.Api;
+using Oreel.Reviews.Infrastructure;
 using Oreel.Social.Api;
 using Oreel.Social.Infrastructure;
 
@@ -21,7 +23,8 @@ public static class OreelModules
             .AddCatalogModule(configuration)
             .AddSocialModule(configuration)
             .AddOrdersModule(configuration)
-            .AddPaymentsModule(configuration);
+            .AddPaymentsModule(configuration)
+            .AddReviewsModule(configuration);
 
     public static IEndpointRouteBuilder MapOreelModules(this IEndpointRouteBuilder app)
     {
@@ -31,6 +34,7 @@ public static class OreelModules
         api.MapSocialEndpoints();
         api.MapOrdersEndpoints();
         api.MapPaymentsEndpoints();
+        api.MapReviewsEndpoints();
         return app;
     }
 }
