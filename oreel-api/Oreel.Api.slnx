@@ -15,7 +15,9 @@
     <Project Path="src/Modules/Oreel.Identity.Contracts/Oreel.Identity.Contracts.csproj" />
     <Project Path="src/Modules/Oreel.Identity/Oreel.Identity.csproj" />
     <Project Path="src/Modules/Oreel.Notifications/Oreel.Notifications.csproj" />
+    <Project Path="src/Modules/Oreel.Orders.Contracts/Oreel.Orders.Contracts.csproj" />
     <Project Path="src/Modules/Oreel.Orders/Oreel.Orders.csproj" />
+    <Project Path="src/Modules/Oreel.Payments.Contracts/Oreel.Payments.Contracts.csproj" />
     <Project Path="src/Modules/Oreel.Payments/Oreel.Payments.csproj" />
     <Project Path="src/Modules/Oreel.Reviews.Contracts/Oreel.Reviews.Contracts.csproj" />
     <Project Path="src/Modules/Oreel.Reviews/Oreel.Reviews.csproj" />
