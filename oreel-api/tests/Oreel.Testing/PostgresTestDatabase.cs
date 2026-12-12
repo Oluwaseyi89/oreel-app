@@ -8,6 +8,8 @@ namespace Oreel.Testing;
 /// </summary>
 public sealed class PostgresTestDatabase : IAsyncDisposable
 {
+    private const int MaxIdentifierLength = 63;
+
     private readonly string _serverConnectionString;
 
     private PostgresTestDatabase(string serverConnectionString, string name)
@@ -22,7 +24,8 @@ public sealed class PostgresTestDatabase : IAsyncDisposable
 
     public static async Task<PostgresTestDatabase> CreateAsync(string purpose)
     {
-        var name = $"oreel_test_{purpose}_{Guid.NewGuid():N}"[..48].ToLowerInvariant();
+        var name = $"oreel_test_{purpose}_{Guid.NewGuid():N}".ToLowerInvariant();
+        name = name[..Math.Min(name.Length, MaxIdentifierLength)];
         var database = new PostgresTestDatabase(TestConfiguration.ServerConnectionString, name);
         await database.ExecuteOnServerAsync($"CREATE DATABASE \"{name}\"");
         return database;
