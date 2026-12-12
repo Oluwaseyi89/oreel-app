@@ -21,6 +21,7 @@ public static class ApiHosting
             options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         services.AddProblemDetails();
         services.AddExceptionHandler<UniqueViolationExceptionHandler>();
+        services.AddExceptionHandler<ConcurrencyConflictExceptionHandler>();
         services.AddOpenApi();
         services.AddHealthChecks();
 
