@@ -16,7 +16,7 @@ public class PagedResultTests
     }
 
     [Theory]
-    [InlineData(0, 0, 1, 1)]
+    [InlineData(0, 0, 1, PageRequest.DefaultPageSize)]
     [InlineData(-3, 500, 1, 100)]
     [InlineData(4, 12, 4, 12)]
     public void Page_request_is_clamped_to_safe_bounds(int page, int size, int expectedPage, int expectedSize)
