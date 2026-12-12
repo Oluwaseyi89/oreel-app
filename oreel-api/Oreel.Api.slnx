@@ -20,6 +20,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Oreel.BuildingBlocks.Tests/Oreel.BuildingBlocks.Tests.csproj" />
+    <Project Path="tests/Oreel.Catalog.Tests/Oreel.Catalog.Tests.csproj" />
     <Project Path="tests/Oreel.SharedKernel.Tests/Oreel.SharedKernel.Tests.csproj" />
   </Folder>
 </Solution>
