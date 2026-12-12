@@ -1,0 +1,921 @@
+{
+  "products": [
+    {
+      "slug": "satin-slip-dress",
+      "name": "Bias-cut satin slip dress",
+      "brand": "Maison Arlo",
+      "category": "dresses",
+      "silhouette": "dress",
+      "priceCents": 42000,
+      "colors": [
+        {
+          "name": "Rosewater",
+          "hex": "#E7A1B6"
+        },
+        {
+          "name": "Cocoa",
+          "hex": "#5A3527"
+        },
+        {
+          "name": "Champagne",
+          "hex": "#E9D3B4"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "badge": "New",
+      "description": "Cut on the bias so it skims rather than clings, in a heavy washed satin that moves like water. Adjustable straps and a cowl neckline.",
+      "details": [
+        "100% mulberry silk satin",
+        "Midi length, 118cm",
+        "Adjustable straps",
+        "Dry clean only"
+      ]
+    },
+    {
+      "slug": "cropped-boucle-jacket",
+      "name": "Cropped bouclé jacket",
+      "brand": "Atelier Sena",
+      "category": "outerwear",
+      "silhouette": "jacket",
+      "priceCents": 68000,
+      "compareAtCents": 85000,
+      "colors": [
+        {
+          "name": "Chocolate",
+          "hex": "#4E2E22"
+        },
+        {
+          "name": "Blush",
+          "hex": "#F0B8C8"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "badge": "Sale",
+      "description": "A boxy, cropped silhouette in textured bouclé, finished with a frayed trim and gilt shank buttons. Fully lined.",
+      "details": [
+        "62% wool, 38% cotton",
+        "Silk lining",
+        "Hits at the waist",
+        "Dry clean only"
+      ]
+    },
+    {
+      "slug": "ribbed-merino-knit",
+      "name": "Fine-rib merino knit",
+      "brand": "Halden",
+      "category": "tops",
+      "silhouette": "top",
+      "priceCents": 19500,
+      "colors": [
+        {
+          "name": "Merlot",
+          "hex": "#7A2E3A"
+        },
+        {
+          "name": "Oat",
+          "hex": "#E6D8C3"
+        },
+        {
+          "name": "Sage",
+          "hex": "#8FA68A"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Second-skin extra-fine merino in a slim rib. Layers under tailoring or stands alone with denim.",
+      "details": [
+        "100% extra-fine merino",
+        "Slim fit",
+        "Crew neck",
+        "Hand wash cold"
+      ]
+    },
+    {
+      "slug": "pleated-midi-skirt",
+      "name": "Sunray pleated midi skirt",
+      "brand": "Lumen Row",
+      "category": "skirts",
+      "silhouette": "skirt",
+      "priceCents": 26000,
+      "colors": [
+        {
+          "name": "Sand",
+          "hex": "#D8BC9A"
+        },
+        {
+          "name": "Peony",
+          "hex": "#E58FA9"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "badge": "New",
+      "description": "Permanent sunray pleats in a fluid crepe that swings with every step. Elasticated back waist.",
+      "details": [
+        "100% recycled polyester crepe",
+        "Midi length",
+        "Concealed side zip",
+        "Machine wash cold"
+      ]
+    },
+    {
+      "slug": "wide-leg-trouser",
+      "name": "Pressed wide-leg trouser",
+      "brand": "Kova",
+      "category": "trousers",
+      "silhouette": "trousers",
+      "priceCents": 31000,
+      "colors": [
+        {
+          "name": "Olive",
+          "hex": "#6F7F64"
+        },
+        {
+          "name": "Espresso",
+          "hex": "#3B2418"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#F1E8DA"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "High-rise and floor-grazing with a sharp front crease. Tailored in a breathable wool blend.",
+      "details": [
+        "70% wool, 30% viscose",
+        "High rise",
+        "Pressed front crease",
+        "Dry clean"
+      ]
+    },
+    {
+      "slug": "sculpted-top-handle",
+      "name": "Sculpted top-handle bag",
+      "brand": "Ndidi & Co.",
+      "category": "bags",
+      "silhouette": "bag",
+      "priceCents": 89000,
+      "colors": [
+        {
+          "name": "Cognac",
+          "hex": "#A0522D"
+        },
+        {
+          "name": "Rose",
+          "hex": "#D86F92"
+        },
+        {
+          "name": "Noir",
+          "hex": "#2A1A14"
+        }
+      ],
+      "sizes": [
+        "One size"
+      ],
+      "badge": "Limited",
+      "description": "Hand-finished in Lagos from vegetable-tanned leather, with a sculpted handle and detachable strap. Numbered edition of 300.",
+      "details": [
+        "Vegetable-tanned calf leather",
+        "24 × 18 × 9cm",
+        "Detachable crossbody strap",
+        "Dust bag included"
+      ]
+    },
+    {
+      "slug": "pointed-slingback",
+      "name": "Pointed satin slingback",
+      "brand": "Velour Studio",
+      "category": "shoes",
+      "silhouette": "heel",
+      "priceCents": 54000,
+      "colors": [
+        {
+          "name": "Ballet pink",
+          "hex": "#F2B5C6"
+        },
+        {
+          "name": "Mocha",
+          "hex": "#6B4434"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "badge": "New",
+      "description": "A 65mm kitten heel and pointed toe in duchess satin, with an elasticated slingback for all-day hold.",
+      "details": [
+        "Duchess satin upper",
+        "65mm heel",
+        "Leather sole",
+        "Made in Italy"
+      ]
+    },
+    {
+      "slug": "ruched-jersey-dress",
+      "name": "Ruched jersey maxi dress",
+      "brand": "Oyin Atelier",
+      "category": "dresses",
+      "silhouette": "dress",
+      "priceCents": 36000,
+      "compareAtCents": 48000,
+      "colors": [
+        {
+          "name": "Bordeaux",
+          "hex": "#6E1F33"
+        },
+        {
+          "name": "Coral",
+          "hex": "#E9897A"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "badge": "Sale",
+      "description": "Gathered along the side seam for a sculpted drape, in a weighty matte jersey with a touch of stretch.",
+      "details": [
+        "92% viscose, 8% elastane",
+        "Maxi length",
+        "Lined bodice",
+        "Machine wash cold"
+      ]
+    },
+    {
+      "slug": "wool-wrap-coat",
+      "name": "Double-face wool wrap coat",
+      "brand": "Maison Arlo",
+      "category": "outerwear",
+      "silhouette": "jacket",
+      "priceCents": 129000,
+      "colors": [
+        {
+          "name": "Camel",
+          "hex": "#B98A5E"
+        },
+        {
+          "name": "Cacao",
+          "hex": "#4A2C21"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Unlined double-face wool, hand-finished at the seams so it drapes softly. Belted, with deep patch pockets.",
+      "details": [
+        "100% virgin wool",
+        "Unlined",
+        "Self-tie belt",
+        "Dry clean only"
+      ]
+    },
+    {
+      "slug": "silk-camisole",
+      "name": "Lace-trim silk camisole",
+      "brand": "Velour Studio",
+      "category": "tops",
+      "silhouette": "top",
+      "priceCents": 16500,
+      "colors": [
+        {
+          "name": "Petal",
+          "hex": "#F4C4D2"
+        },
+        {
+          "name": "Truffle",
+          "hex": "#5C3B2E"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Washed silk with a delicate Leavers lace trim at the neckline. Wear it under a blazer or on its own.",
+      "details": [
+        "100% silk",
+        "French lace trim",
+        "Adjustable straps",
+        "Hand wash"
+      ]
+    },
+    {
+      "slug": "leather-mini-skirt",
+      "name": "Butter-soft leather mini",
+      "brand": "Kova",
+      "category": "skirts",
+      "silhouette": "skirt",
+      "priceCents": 47000,
+      "colors": [
+        {
+          "name": "Chocolate",
+          "hex": "#4B2B20"
+        },
+        {
+          "name": "Fuchsia",
+          "hex": "#C2255C"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "An A-line mini in supple lambskin, with a high waist and a back zip.",
+      "details": [
+        "100% lambskin leather",
+        "A-line",
+        "Fully lined",
+        "Specialist leather clean"
+      ]
+    },
+    {
+      "slug": "woven-tote",
+      "name": "Hand-woven raffia tote",
+      "brand": "Ndidi & Co.",
+      "category": "bags",
+      "silhouette": "bag",
+      "priceCents": 38000,
+      "colors": [
+        {
+          "name": "Natural",
+          "hex": "#D9BF8F"
+        },
+        {
+          "name": "Blush",
+          "hex": "#E8A9BB"
+        }
+      ],
+      "sizes": [
+        "One size"
+      ],
+      "badge": "New",
+      "description": "Woven by hand from raffia with leather handles. Roomy enough for a laptop, light enough for the beach.",
+      "details": [
+        "Raffia with leather trim",
+        "40 × 32 × 14cm",
+        "Inner zip pocket",
+        "Spot clean"
+      ]
+    },
+    {
+      "slug": "mary-jane-flat",
+      "name": "Patent Mary Jane flat",
+      "brand": "Halden",
+      "category": "shoes",
+      "silhouette": "heel",
+      "priceCents": 32000,
+      "colors": [
+        {
+          "name": "Cherry",
+          "hex": "#8E1F3A"
+        },
+        {
+          "name": "Espresso",
+          "hex": "#3A2117"
+        }
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "description": "Glossy patent leather on a cushioned flat sole, with a single buckled strap.",
+      "details": [
+        "Patent calf leather",
+        "10mm heel",
+        "Cushioned insole",
+        "Made in Portugal"
+      ]
+    },
+    {
+      "slug": "linen-trouser",
+      "name": "Drawstring linen trouser",
+      "brand": "Lumen Row",
+      "category": "trousers",
+      "silhouette": "trousers",
+      "priceCents": 21000,
+      "colors": [
+        {
+          "name": "Clay",
+          "hex": "#C58B73"
+        },
+        {
+          "name": "Sage",
+          "hex": "#9DB19A"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Relaxed, breezy European linen with a drawstring waist and side-seam pockets.",
+      "details": [
+        "100% European linen",
+        "Relaxed fit",
+        "Drawstring waist",
+        "Machine wash"
+      ]
+    },
+    {
+      "slug": "body-wave-lace-wig",
+      "name": "Body wave HD lace wig",
+      "brand": "Crown & Coil",
+      "category": "wigs",
+      "silhouette": "wig",
+      "priceCents": 28000,
+      "sizePriceCents": {
+        "18\"": 34000,
+        "22\"": 41000,
+        "26\"": 49000
+      },
+      "colors": [
+        {
+          "name": "Natural black",
+          "hex": "#1E1612"
+        },
+        {
+          "name": "Honey blonde",
+          "hex": "#B9854A"
+        },
+        {
+          "name": "Burgundy 99J",
+          "hex": "#5E1A26"
+        }
+      ],
+      "sizes": [
+        "14\"",
+        "18\"",
+        "22\"",
+        "26\""
+      ],
+      "badge": "New",
+      "description": "Melt-away HD lace on a 13×4 frontal, pre-plucked with baby hairs. 100% virgin human hair that holds a curl and takes colour.",
+      "details": [
+        "100% virgin human hair",
+        "13×4 HD lace frontal, 180% density",
+        "Adjustable straps and combs",
+        "Wash cold, air dry"
+      ]
+    },
+    {
+      "slug": "silk-press-bundles",
+      "name": "Silk press straight bundles",
+      "brand": "Crown & Coil",
+      "category": "extensions",
+      "silhouette": "bundle",
+      "priceCents": 16500,
+      "sizePriceCents": {
+        "18\"": 19500,
+        "22\"": 23500,
+        "26\"": 27500
+      },
+      "colors": [
+        {
+          "name": "Natural black",
+          "hex": "#1E1612"
+        },
+        {
+          "name": "Chestnut",
+          "hex": "#6B3A22"
+        }
+      ],
+      "sizes": [
+        "14\"",
+        "18\"",
+        "22\"",
+        "26\""
+      ],
+      "description": "Three bundles of silky straight virgin hair, double-wefted for a full, shed-free install.",
+      "details": [
+        "3 bundles, 300g total",
+        "Double machine weft",
+        "Cuticle-aligned virgin hair",
+        "Can be coloured and heat styled"
+      ]
+    },
+    {
+      "slug": "chebe-growth-oil",
+      "name": "Chebe & rosemary growth oil",
+      "brand": "Oyin Atelier",
+      "category": "haircare",
+      "silhouette": "serum",
+      "priceCents": 3200,
+      "colors": [
+        {
+          "name": "Original",
+          "hex": "#C9A15A"
+        }
+      ],
+      "sizes": [
+        "60 ml"
+      ],
+      "description": "A lightweight scalp oil with Chadian chebe, rosemary and pumpkin seed to strengthen edges and retain length.",
+      "details": [
+        "Chebe, rosemary, pumpkin seed oils",
+        "For all hair types",
+        "Massage into scalp 3× weekly",
+        "Vegan, silicone-free"
+      ]
+    },
+    {
+      "slug": "velvet-matte-lipstick",
+      "name": "Velvet matte lipstick",
+      "brand": "Ruby Lane",
+      "category": "makeup",
+      "silhouette": "lipstick",
+      "priceCents": 2800,
+      "colors": [
+        {
+          "name": "Neon Rouge",
+          "hex": "#E0102F"
+        },
+        {
+          "name": "Cocoa Kiss",
+          "hex": "#6B3427"
+        },
+        {
+          "name": "Bare Rose",
+          "hex": "#C9737A"
+        },
+        {
+          "name": "Plum Velvet",
+          "hex": "#5A1F3A"
+        }
+      ],
+      "sizes": [
+        "3.5 g"
+      ],
+      "badge": "New",
+      "description": "One-swipe colour with a soft-blur matte finish that never feels dry. Shades tested on deep, medium and fair skin.",
+      "details": [
+        "12-hour wear",
+        "Shea butter and squalane",
+        "Vegan and cruelty-free",
+        "Apply directly or with a lip brush"
+      ]
+    },
+    {
+      "slug": "sunset-eyeshadow-palette",
+      "name": "Sunset 12-pan eyeshadow palette",
+      "brand": "Ruby Lane",
+      "category": "makeup",
+      "silhouette": "palette",
+      "priceCents": 5400,
+      "compareAtCents": 6800,
+      "colors": [
+        {
+          "name": "Sunset",
+          "hex": "#C2502E"
+        },
+        {
+          "name": "Smoky Cocoa",
+          "hex": "#4A2C21"
+        }
+      ],
+      "sizes": [
+        "12 × 1.2 g"
+      ],
+      "badge": "Sale",
+      "description": "Buttery mattes and molten shimmers in warm terracottas and coppers, pigmented enough to show on deep skin.",
+      "details": [
+        "8 mattes, 4 shimmers",
+        "Talc-free formula",
+        "Mirror included",
+        "Build with a fluffy brush"
+      ]
+    },
+    {
+      "slug": "glow-skin-tint",
+      "name": "Dewy glow skin tint SPF 30",
+      "brand": "Lumen Row",
+      "category": "makeup",
+      "silhouette": "serum",
+      "priceCents": 3900,
+      "colors": [
+        {
+          "name": "Deep 50",
+          "hex": "#5C3A28"
+        },
+        {
+          "name": "Rich 40",
+          "hex": "#8A5A3C"
+        },
+        {
+          "name": "Medium 30",
+          "hex": "#B7845E"
+        },
+        {
+          "name": "Light 20",
+          "hex": "#DDB48E"
+        }
+      ],
+      "sizes": [
+        "30 ml"
+      ],
+      "description": "Sheer, skin-like coverage with a lit-from-within glow and broad-spectrum SPF 30. No white cast.",
+      "details": [
+        "SPF 30 mineral filters",
+        "Niacinamide and hyaluronic acid",
+        "18 shades",
+        "Shake and blend with fingertips"
+      ]
+    },
+    {
+      "slug": "barrier-repair-cream",
+      "name": "Cocoa butter barrier repair cream",
+      "brand": "Halden",
+      "category": "skincare",
+      "silhouette": "jar",
+      "priceCents": 4600,
+      "colors": [
+        {
+          "name": "Fragrance-free",
+          "hex": "#E8C9B0"
+        }
+      ],
+      "sizes": [
+        "50 ml"
+      ],
+      "badge": "New",
+      "description": "A rich but fast-absorbing moisturiser with cocoa butter and ceramides to calm and protect dry skin.",
+      "details": [
+        "Ceramides, cocoa butter, panthenol",
+        "Fragrance-free",
+        "Suitable for sensitive skin",
+        "Morning and night"
+      ]
+    },
+    {
+      "slug": "oud-rose-parfum",
+      "name": "Oud Rose eau de parfum",
+      "brand": "Maison Arlo",
+      "category": "perfume",
+      "silhouette": "perfume",
+      "priceCents": 9500,
+      "sizePriceCents": {
+        "50 ml": 14500,
+        "100 ml": 21000
+      },
+      "colors": [
+        {
+          "name": "Classic",
+          "hex": "#B0203A"
+        },
+        {
+          "name": "Intense",
+          "hex": "#4A1A1E"
+        }
+      ],
+      "sizes": [
+        "30 ml",
+        "50 ml",
+        "100 ml"
+      ],
+      "badge": "Limited",
+      "description": "Damask rose wrapped in smoky oud and saffron, drying down to warm amber. Bold by day, unforgettable at night.",
+      "details": [
+        "Top: saffron, pink pepper",
+        "Heart: Damask rose",
+        "Base: oud, amber, musk",
+        "8–10 hour wear"
+      ]
+    },
+    {
+      "slug": "neroli-fig-parfum",
+      "name": "Neroli & Fig eau de parfum",
+      "brand": "Atelier Sena",
+      "category": "perfume",
+      "silhouette": "perfume",
+      "priceCents": 8200,
+      "sizePriceCents": {
+        "50 ml": 12000,
+        "100 ml": 17500
+      },
+      "colors": [
+        {
+          "name": "Classic",
+          "hex": "#9DB19A"
+        }
+      ],
+      "sizes": [
+        "30 ml",
+        "50 ml",
+        "100 ml"
+      ],
+      "description": "Sun-warmed fig leaf and bright neroli over soft cedar: a clean, green scent for everyday.",
+      "details": [
+        "Top: neroli, bergamot",
+        "Heart: fig leaf, jasmine",
+        "Base: cedar, white musk",
+        "6–8 hour wear"
+      ]
+    },
+    {
+      "slug": "cocoa-vanilla-extrait",
+      "name": "Cocoa Vanilla extrait",
+      "brand": "Velour Studio",
+      "category": "perfume",
+      "silhouette": "perfume",
+      "priceCents": 12500,
+      "sizePriceCents": {
+        "50 ml": 18500,
+        "100 ml": 26000
+      },
+      "colors": [
+        {
+          "name": "Extrait",
+          "hex": "#5A3527"
+        }
+      ],
+      "sizes": [
+        "30 ml",
+        "50 ml",
+        "100 ml"
+      ],
+      "badge": "New",
+      "description": "Dark cocoa absolute, bourbon vanilla and tonka: a gourmand extrait with serious staying power.",
+      "details": [
+        "Top: cocoa absolute",
+        "Heart: vanilla orchid",
+        "Base: tonka, sandalwood",
+        "12+ hour wear, extrait concentration"
+      ]
+    },
+    {
+      "slug": "rose-body-mist",
+      "name": "Petal rose body mist",
+      "brand": "Ruby Lane",
+      "category": "body-mists",
+      "silhouette": "serum",
+      "priceCents": 2400,
+      "colors": [
+        {
+          "name": "Petal",
+          "hex": "#E9A6B4"
+        }
+      ],
+      "sizes": [
+        "150 ml"
+      ],
+      "description": "A light, alcohol-free veil of rose water and pear to layer under perfume or wear on its own.",
+      "details": [
+        "Alcohol-free",
+        "Rose water, pear, white musk",
+        "Safe for hair and body",
+        "Mist from 20cm"
+      ]
+    }
+  ],
+  "picks": [
+    {
+      "slug": "date-night-glam",
+      "title": "Date-night glam",
+      "curator": "Zainab Bello",
+      "curatorHandle": "zainab.glam",
+      "productIds": [
+        "velvet-matte-lipstick",
+        "oud-rose-parfum",
+        "satin-slip-dress",
+        "sunset-eyeshadow-palette"
+      ],
+      "mood": "Beauty"
+    },
+    {
+      "slug": "silk-press-sunday",
+      "title": "Silk press Sunday",
+      "curator": "Ama Mensah",
+      "curatorHandle": "ama.hair",
+      "productIds": [
+        "silk-press-bundles",
+        "chebe-growth-oil",
+        "body-wave-lace-wig"
+      ],
+      "mood": "Hair"
+    },
+    {
+      "slug": "soft-power-dressing",
+      "title": "Soft power dressing",
+      "curator": "Amara Okafor",
+      "curatorHandle": "amara.edits",
+      "productIds": [
+        "cropped-boucle-jacket",
+        "wide-leg-trouser",
+        "pointed-slingback",
+        "sculpted-top-handle"
+      ],
+      "mood": "Workwear"
+    },
+    {
+      "slug": "blush-hour",
+      "title": "Blush hour",
+      "curator": "Lena Brandt",
+      "curatorHandle": "lenawears",
+      "productIds": [
+        "satin-slip-dress",
+        "silk-camisole",
+        "pointed-slingback"
+      ],
+      "mood": "Evening"
+    },
+    {
+      "slug": "chocolate-everything",
+      "title": "Chocolate everything",
+      "curator": "Tobi Adeyemi",
+      "curatorHandle": "tobi.tones",
+      "productIds": [
+        "wool-wrap-coat",
+        "cocoa-vanilla-extrait",
+        "mary-jane-flat",
+        "leather-mini-skirt"
+      ],
+      "mood": "Tonal"
+    },
+    {
+      "slug": "weekend-in-lagos",
+      "title": "A weekend in Lagos",
+      "curator": "Ife Bankole",
+      "curatorHandle": "ifeb",
+      "productIds": [
+        "woven-tote",
+        "neroli-fig-parfum",
+        "linen-trouser",
+        "glow-skin-tint"
+      ],
+      "mood": "Travel"
+    },
+    {
+      "slug": "quiet-luxury-knits",
+      "title": "Quiet knits",
+      "curator": "Sofia Marin",
+      "curatorHandle": "sofiamarin",
+      "productIds": [
+        "ribbed-merino-knit",
+        "pleated-midi-skirt"
+      ],
+      "mood": "Everyday"
+    },
+    {
+      "slug": "wedding-guest",
+      "title": "Wedding guest, sorted",
+      "curator": "Nia Campbell",
+      "curatorHandle": "nia.c",
+      "productIds": [
+        "ruched-jersey-dress",
+        "sculpted-top-handle",
+        "pointed-slingback"
+      ],
+      "mood": "Occasion"
+    }
+  ]
+}
