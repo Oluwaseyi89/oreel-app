@@ -1,12 +1,14 @@
 using Oreel.Api.Hosting;
 using Oreel.Api.ModuleRegistration;
+using Oreel.Api.Seeding;
 using Oreel.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services
     .AddOreelApi(builder.Configuration)
-    .AddOreelModules(builder.Configuration);
+    .AddOreelModules(builder.Configuration)
+    .AddDemoSeeding();
 
 var app = builder.Build();
 
@@ -15,6 +17,8 @@ if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
 {
     await app.Services.MigrateModuleDatabasesAsync();
 }
+
+await app.Services.SeedDemoDataAsync(app.Configuration);
 
 app.UseOreelApi();
 app.MapOreelModules();
