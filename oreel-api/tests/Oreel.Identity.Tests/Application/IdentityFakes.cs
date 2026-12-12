@@ -67,7 +67,7 @@ internal sealed class IdentityHarness
     private SessionIssuer Sessions => new(Store, new FakeAccessTokenIssuer(Clock), Clock, Microsoft.Extensions.Options.Options.Create(Options));
 
     public RegisterUser Register => new(Store, Store, new FakePasswordHasher(), new HandleGenerator(Store), Sessions, Microsoft.Extensions.Options.Options.Create(Options));
-    public LoginUser Login => new(Store, new FakePasswordHasher(), Sessions);
+    public LoginUser Login => new(Store, Store, new FakePasswordHasher(), Sessions);
     public RefreshSession Refresh => new(Store, Store, Store, Sessions, Clock);
     public Logout Logout => new(Store, Store, Clock);
     public GetProfile Profile => new(Store);
