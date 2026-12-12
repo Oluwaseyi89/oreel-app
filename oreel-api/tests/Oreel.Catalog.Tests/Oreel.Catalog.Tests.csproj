@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Modules\Oreel.Catalog\Oreel.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Oreel.Reviews.Contracts\Oreel.Reviews.Contracts.csproj" />
   </ItemGroup>
 
 </Project>
