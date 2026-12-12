@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Public surface of the Catalog module. Other modules depend on this, never on Oreel.Catalog. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\Oreel.SharedKernel\Oreel.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

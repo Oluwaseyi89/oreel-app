@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Public surface of the Identity module. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\Oreel.SharedKernel\Oreel.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

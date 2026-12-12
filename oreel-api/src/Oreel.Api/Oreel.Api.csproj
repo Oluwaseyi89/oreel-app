@@ -1,9 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <PropertyGroup>
+    <UserSecretsId>oreel-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Seeding\demo-catalog.json" LogicalName="Oreel.Api.Seeding.demo-catalog.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\BuildingBlocks\Oreel.SharedKernel\Oreel.SharedKernel.csproj" />
     <ProjectReference Include="..\BuildingBlocks\Oreel.EventBus\Oreel.EventBus.csproj" />
     <ProjectReference Include="..\BuildingBlocks\Oreel.Common\Oreel.Common.csproj" />
+    <ProjectReference Include="..\BuildingBlocks\Oreel.Persistence\Oreel.Persistence.csproj" />
     <ProjectReference Include="..\Modules\Oreel.Identity\Oreel.Identity.csproj" />
     <ProjectReference Include="..\Modules\Oreel.Catalog\Oreel.Catalog.csproj" />
     <ProjectReference Include="..\Modules\Oreel.Social\Oreel.Social.csproj" />
@@ -12,11 +25,5 @@
     <ProjectReference Include="..\Modules\Oreel.Reviews\Oreel.Reviews.csproj" />
     <ProjectReference Include="..\Modules\Oreel.Notifications\Oreel.Notifications.csproj" />
   </ItemGroup>
-
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
 
 </Project>

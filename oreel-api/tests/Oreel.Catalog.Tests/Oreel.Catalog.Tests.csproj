@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Oreel.Catalog\Oreel.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Oreel.Reviews.Contracts\Oreel.Reviews.Contracts.csproj" />
+    <ProjectReference Include="..\Oreel.Testing\Oreel.Testing.csproj" />
+  </ItemGroup>
+
+</Project>
