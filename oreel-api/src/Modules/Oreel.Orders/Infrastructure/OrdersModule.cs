@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Oreel.EventBus;
 using Oreel.Orders.Application;
+using Oreel.Orders.Contracts;
 using Oreel.Payments.Contracts;
 using Oreel.Persistence;
 using Oreel.SharedKernel;
@@ -31,6 +32,8 @@ public static class OrdersModule
         services.AddSingleton<IShippingRestrictions>(sp => sp.GetRequiredService<ConfiguredShippingPolicy>());
         services.AddSingleton<IOrderNumberGenerator, RandomOrderNumberGenerator>();
         services.AddSingleton<IFxRateSource, ConfiguredFxRateSource>();
+
+        services.AddScoped<IPurchaseVerifier, EfPurchaseVerifier>();
 
         services.AddScoped<CartViewBuilder>();
         services.AddScoped<CartService>();
