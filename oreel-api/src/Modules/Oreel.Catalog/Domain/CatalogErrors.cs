@@ -17,6 +17,7 @@ public static class CatalogErrors
     public static readonly Error QuantityInvalid = Error.Validation("catalog.inventory.quantity_invalid", "Quantity must be greater than zero.");
     public static readonly Error InsufficientStock = Error.Conflict("catalog.inventory.insufficient", "Not enough stock for that variant.");
     public static readonly Error BelowReserved = Error.Conflict("catalog.inventory.below_reserved", "Stock cannot drop below the quantity already reserved.");
+    public static readonly Error InventoryBusy = Error.Conflict("catalog.inventory.busy", "Stock is being updated; please retry.");
     public static readonly Error RatingInvalid = Error.Validation("catalog.review.rating_invalid", "Ratings run from 1 to 5.");
 
     public static readonly Error SortInvalid = Error.Validation("catalog.query.sort_invalid", "Sort by recommended, newest, price-asc, price-desc or rating.");
