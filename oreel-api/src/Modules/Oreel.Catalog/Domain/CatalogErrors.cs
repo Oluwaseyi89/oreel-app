@@ -19,6 +19,11 @@ public static class CatalogErrors
     public static readonly Error BelowReserved = Error.Conflict("catalog.inventory.below_reserved", "Stock cannot drop below the quantity already reserved.");
     public static readonly Error RatingInvalid = Error.Validation("catalog.review.rating_invalid", "Ratings run from 1 to 5.");
 
+    public static readonly Error SortInvalid = Error.Validation("catalog.query.sort_invalid", "Sort by recommended, newest, price-asc, price-desc or rating.");
+    public static readonly Error SlugTaken = Error.Conflict("catalog.product.slug_taken", "Another product already uses that slug.");
+
+    public static Error CategoryNotFound(string slug) => Error.NotFound("catalog.category.not_found", $"No category '{slug}'.");
+
     public static Error ProductNotFound(string slug) => Error.NotFound("catalog.product.not_found", $"No product '{slug}'.");
 
     public static Error VariantNotFound(Guid id) => Error.NotFound("catalog.variant.not_found", $"No variant '{id}'.");
