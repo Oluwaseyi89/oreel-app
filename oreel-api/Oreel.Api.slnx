@@ -22,6 +22,7 @@
     <Project Path="src/Modules/Oreel.Social/Oreel.Social.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Oreel.Api.Tests/Oreel.Api.Tests.csproj" />
     <Project Path="tests/Oreel.BuildingBlocks.Tests/Oreel.BuildingBlocks.Tests.csproj" />
     <Project Path="tests/Oreel.Catalog.Tests/Oreel.Catalog.Tests.csproj" />
     <Project Path="tests/Oreel.Identity.Tests/Oreel.Identity.Tests.csproj" />
