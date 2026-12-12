@@ -40,7 +40,7 @@ public class CatalogEndpointsTests(OreelApiFactory factory)
         Assert.True(product.GetProperty("isHazmat").GetBoolean());
         Assert.Equal(2, product.GetProperty("variants").GetArrayLength());
 
-        var page = await (await factory.CreateClient().GetAsync($"/api/catalog/products?q={slug[..20]}&department=fragrance", Ct)).ReadJsonAsync();
+        var page = await (await factory.CreateClient().GetAsync($"/api/catalog/products?q={slug.Split('-').Last()}&department=fragrance", Ct)).ReadJsonAsync();
         Assert.Contains(page.GetProperty("items").EnumerateArray(), p => p.GetProperty("slug").GetString() == slug);
         Assert.True(page.GetProperty("totalCount").GetInt32() >= 1);
     }
