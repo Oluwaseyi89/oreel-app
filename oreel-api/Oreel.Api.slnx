@@ -6,6 +6,7 @@
   <Folder Name="/src/BuildingBlocks/">
     <Project Path="src/BuildingBlocks/Oreel.Common/Oreel.Common.csproj" />
     <Project Path="src/BuildingBlocks/Oreel.EventBus/Oreel.EventBus.csproj" />
+    <Project Path="src/BuildingBlocks/Oreel.Persistence/Oreel.Persistence.csproj" />
     <Project Path="src/BuildingBlocks/Oreel.SharedKernel/Oreel.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/src/Modules/">
