@@ -13,6 +13,7 @@ namespace Oreel.Api.Tests;
 public sealed class OreelApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public const string AdminEmail = "admin@oreel.test";
+    public const string SandboxSecret = "sandbox-webhook-secret";
 
     private PostgresTestDatabase? _database;
 
@@ -31,7 +32,8 @@ public sealed class OreelApiFactory : WebApplicationFactory<Program>, IAsyncLife
         builder.UseSetting("Jwt:SigningKey", "api-tests-signing-key-at-least-32-bytes!!");
         builder.UseSetting("Identity:AdminEmails:0", AdminEmail);
         builder.UseSetting("RateLimiting:AuthPermitsPerMinute", "10000");
-        builder.UseSetting("Payments:Sandbox:WebhookSecret", "sandbox-webhook-secret");
+        builder.UseSetting("Payments:Sandbox:Enabled", "true");
+        builder.UseSetting("Payments:Sandbox:WebhookSecret", SandboxSecret);
     }
 
     public override async ValueTask DisposeAsync()
