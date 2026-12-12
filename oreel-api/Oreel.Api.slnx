@@ -18,6 +18,7 @@
     <Project Path="src/Modules/Oreel.Social/Oreel.Social.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Oreel.BuildingBlocks.Tests/Oreel.BuildingBlocks.Tests.csproj" />
     <Project Path="tests/Oreel.SharedKernel.Tests/Oreel.SharedKernel.Tests.csproj" />
   </Folder>
 </Solution>
