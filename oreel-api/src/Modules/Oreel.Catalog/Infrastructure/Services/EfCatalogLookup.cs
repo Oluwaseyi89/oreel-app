@@ -40,14 +40,15 @@ internal sealed class EfCatalogLookup(CatalogDbContext db) : ICatalogLookup
     public async Task<IReadOnlyList<ProductSummary>> GetProductsAsync(IReadOnlyCollection<Guid> productIds, CancellationToken cancellationToken)
     {
         var ids = productIds.Distinct().ToList();
-        return await Summaries().Where(s => ids.Contains(s.ProductId)).ToListAsync(cancellationToken);
+        return await Summaries(db.Products.Where(p => ids.Contains(p.Id))).ToListAsync(cancellationToken);
     }
 
     public Task<ProductSummary?> FindProductAsync(string slug, CancellationToken cancellationToken) =>
-        Summaries().FirstOrDefaultAsync(s => s.Slug == slug, cancellationToken);
+        Summaries(db.Products.Where(p => p.Slug == slug)).FirstOrDefaultAsync(cancellationToken);
 
-    private IQueryable<ProductSummary> Summaries() =>
-        from p in db.Products.AsNoTracking()
+    /// <summary>Filters are applied to <paramref name="products"/> before the positional projection, which EF cannot filter on.</summary>
+    private IQueryable<ProductSummary> Summaries(IQueryable<Product> products) =>
+        from p in products.AsNoTracking()
         join b in db.Brands on p.BrandId equals b.Id
         join c in db.Categories on p.CategoryId equals c.Id
         where p.Status == ProductStatus.Published
