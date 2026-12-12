@@ -198,4 +198,39 @@ public class CatalogPersistenceTests(CatalogDatabaseFixture fixture)
 
         Assert.Equal(3, results.Count(r => r.IsSuccess));
     }
+
+    [Fact]
+    public async Task Lookup_finds_published_product_summaries_by_id_and_slug()
+    {
+        var product = await SeedProductAsync(Unique("Summary"), "skincare", ("50 ml", 6500, 1));
+
+        await using var scope = fixture.CreateScope();
+        var lookup = scope.ServiceProvider.GetRequiredService<ICatalogLookup>();
+
+        var byId = Assert.Single(await lookup.GetProductsAsync([product.Id], Ct));
+        Assert.Equal(product.Slug, byId.Slug);
+        Assert.Equal(6500, byId.FromPriceCents);
+        Assert.Equal("Maison Test", (await lookup.FindProductAsync(product.Slug, Ct))!.Brand);
+        Assert.Null(await lookup.FindProductAsync("no-such-product", Ct));
+    }
+
+    [Fact]
+    public async Task Concurrent_products_can_introduce_the_same_new_brand()
+    {
+        var brand = $"Brand {Guid.NewGuid():N}";
+
+        var creations = Enumerable.Range(0, 4).Select(async i =>
+        {
+            await using var scope = fixture.CreateScope();
+            return await scope.ServiceProvider.GetRequiredService<CreateProduct>()
+                .HandleAsync(new CreateProductCommand(Unique($"Brand race {i}"), brand, "perfume", "perfume", "d", []), Ct);
+        });
+
+        var results = await Task.WhenAll(creations);
+
+        Assert.All(results, r => Assert.True(r.IsSuccess));
+        await using var check = fixture.CreateScope();
+        var db = check.ServiceProvider.GetRequiredService<CatalogDbContext>();
+        Assert.Equal(1, await db.Brands.CountAsync(b => b.Name == brand, Ct));
+    }
 }
