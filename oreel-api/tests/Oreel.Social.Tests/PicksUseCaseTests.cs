@@ -10,7 +10,7 @@ public class PicksUseCaseTests
     private static readonly Curator Ada = new(Guid.CreateVersion7(), "Ada Obi", "ada-obi");
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
-    private PickQueries Queries => new(_store, _store, _catalog);
+    private PickQueries Queries => new(_store, _catalog);
 
     private async Task<PickDto> CreateAsync(string title = "Lagos wedding guest", params string[] slugs)
     {
@@ -34,7 +34,7 @@ public class PicksUseCaseTests
 
         Assert.Equal("lagos-wedding-guest", pick.Slug);
         Assert.Equal(["slip-dress", "gold-heels"], pick.Products.Select(p => p.Slug));
-        Assert.Equal("@ada-obi", pick.CuratorHandle);
+        Assert.Equal("ada-obi", pick.CuratorHandle);
     }
 
     [Fact]
