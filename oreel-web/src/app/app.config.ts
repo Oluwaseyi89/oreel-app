@@ -1,18 +1,24 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 
 import { routes } from './app.routes';
+import { apiInterceptor } from './core/api/api.interceptor';
+import { sessionRefreshInterceptor } from './core/api/session-refresh.interceptor';
+import { AuthService } from './core/auth/auth.service';
+import { loadStorefront } from './core/data/storefront.initializer';
 
 /**
- * Data sources (ProductRepository, PickRepository, OrderRepository, KeyValueStorage)
- * default to their mock/browser implementations via providedIn: 'root'. To switch to
- * oreel-api, provide the HTTP implementations here, e.g.
- *   { provide: ProductRepository, useClass: HttpProductRepository }
+ * Data comes from oreel-api through HttpClient. The session lives in HttpOnly cookies set by the
+ * API, so no token is ever stored by the app: the interceptors only add the CSRF header and renew
+ * an expired session. GET responses made during server rendering are replayed in the browser by
+ * the hydration transfer cache instead of being fetched twice.
  */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    provideHttpClient(withFetch(), withInterceptors([apiInterceptor, sessionRefreshInterceptor])),
     provideRouter(
       routes,
       withComponentInputBinding(),
@@ -20,5 +26,8 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions(),
     ),
     provideClientHydration(withEventReplay()),
+    provideAppInitializer(loadStorefront),
+    // Learn who is signed in without holding up the first paint.
+    provideAppInitializer(() => void inject(AuthService).restore()),
   ],
 };
