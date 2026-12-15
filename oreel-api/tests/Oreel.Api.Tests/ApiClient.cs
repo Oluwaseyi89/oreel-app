@@ -1,5 +1,5 @@
-using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.Mvc.Testing;
 using System.Text.Json;
 
 namespace Oreel.Api.Tests;
@@ -17,6 +17,17 @@ internal static class ApiClient
 
     public static string ProblemCode(this JsonElement problem) => problem.GetProperty("code").GetString()!;
 
+    /// <summary>
+    /// A client that behaves like the web app in a browser: HTTPS (so Secure cookies flow), a cookie jar
+    /// for the HttpOnly session cookies, and the CSRF header the app sends on every request.
+    /// </summary>
+    public static HttpClient BrowserClient(this OreelApiFactory factory)
+    {
+        var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), HandleCookies = true });
+        client.DefaultRequestHeaders.Add("X-Oreel-Csrf", "1");
+        return client;
+    }
+
     /// <remarks>
     /// Display names default to unique values: two simultaneous sign-ups with the same name race for
     /// the same handle, and the loser correctly gets a retryable 409.
@@ -24,7 +35,7 @@ internal static class ApiClient
     public static async Task<HttpClient> SignedInAsync(this OreelApiFactory factory, string? email = null, string? displayName = null)
     {
         displayName ??= $"Shopper {Guid.NewGuid():N}"[..16];
-        var client = factory.CreateClient();
+        var client = factory.BrowserClient();
         var response = await client.PostAsJsonAsync("/api/auth/register",
             new { email = email ?? $"shopper-{Guid.NewGuid():N}@oreel.test", password = "s3cret-pass", displayName });
         if (!response.IsSuccessStatusCode)
@@ -32,9 +43,8 @@ internal static class ApiClient
             response = await client.PostAsJsonAsync("/api/auth/login", new { email, password = "s3cret-pass" });
         }
 
-        var session = await response.ReadJsonAsync();
-        client.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Bearer", session.GetProperty("accessToken").GetString());
+        // The session lives in HttpOnly cookies held by the client's cookie jar.
+        response.EnsureSuccessStatusCode();
         return client;
     }
 
