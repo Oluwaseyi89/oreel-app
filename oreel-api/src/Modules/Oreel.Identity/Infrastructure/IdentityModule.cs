@@ -50,6 +50,22 @@ public static class IdentityModule
             .Configure<IOptions<JwtOptions>>((bearer, jwt) =>
             {
                 bearer.MapInboundClaims = false;
+
+                // Browsers send the access token as an HttpOnly cookie; other clients may still use the header.
+                bearer.Events = new JwtBearerEvents
+                {
+                    OnMessageReceived = context =>
+                    {
+                        if (string.IsNullOrEmpty(context.Token)
+                            && !context.Request.Headers.Authorization.Any()
+                            && context.Request.Cookies.TryGetValue(OreelCookies.AccessToken, out var cookie))
+                        {
+                            context.Token = cookie;
+                        }
+
+                        return Task.CompletedTask;
+                    },
+                };
                 bearer.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidIssuer = jwt.Value.Issuer,

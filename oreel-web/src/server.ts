@@ -6,23 +6,64 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { Readable } from 'node:stream';
+import type { ReadableStream as WebReadableStream } from 'node:stream/web';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
+const apiOrigin = process.env['OREEL_API_URL'] ?? 'http://localhost:5080';
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+/** Headers that describe a single connection and must not be forwarded. */
+const HOP_BY_HOP = new Set([
+  'connection',
+  'keep-alive',
+  'proxy-authenticate',
+  'proxy-authorization',
+  'te',
+  'trailer',
+  'transfer-encoding',
+  'upgrade',
+  'host',
+]);
+
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Proxies /api to oreel-api so the browser only ever talks to this origin. That keeps the API's
+ * HttpOnly, SameSite=Strict session cookies first-party and avoids CORS entirely.
  */
+app.use('/api', (req, res, next) => {
+  const headers = new Headers();
+  for (const [name, value] of Object.entries(req.headers)) {
+    if (value === undefined || HOP_BY_HOP.has(name)) continue;
+    headers.set(name, Array.isArray(value) ? value.join(', ') : value);
+  }
+  headers.set('x-forwarded-for', req.ip ?? '');
+  headers.set('x-forwarded-proto', req.protocol);
+  headers.set('x-forwarded-host', req.get('host') ?? '');
+
+  const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+  const init: RequestInit & { duplex?: 'half' } = { method: req.method, headers, redirect: 'manual' };
+  if (hasBody) {
+    init.body = Readable.toWeb(req) as unknown as BodyInit;
+    init.duplex = 'half';
+  }
+
+  fetch(new URL(req.originalUrl, apiOrigin), init)
+    .then((upstream) => {
+      res.status(upstream.status);
+      upstream.headers.forEach((value, name) => {
+        // fetch has already decoded the body, so its original encoding and length no longer apply.
+        if (HOP_BY_HOP.has(name) || name === 'set-cookie' || name === 'content-encoding' || name === 'content-length') return;
+        res.setHeader(name, value);
+      });
+      const cookies = upstream.headers.getSetCookie();
+      if (cookies.length) res.setHeader('set-cookie', cookies);
+      if (!upstream.body) return void res.end();
+      Readable.fromWeb(upstream.body as unknown as WebReadableStream).pipe(res);
+    })
+    .catch(next);
+});
 
 /**
  * Serve static files from /browser

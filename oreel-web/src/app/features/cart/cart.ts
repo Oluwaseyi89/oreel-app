@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { apiErrorMessage } from '../../core/api/api-error';
 import { PaymentMethod } from '../../core/models/catalog.models';
 import { ToastService } from '../../core/services/toast.service';
 import { CartStore } from '../../state/cart/cart.store';
@@ -24,6 +25,7 @@ interface PaymentOption {
 export class Cart {
   protected readonly cart = inject(CartStore);
   private readonly toast = inject(ToastService);
+  private readonly router = inject(Router);
 
   protected readonly payment = signal<PaymentMethod>('card');
   protected readonly paymentOptions: PaymentOption[] = [
@@ -31,8 +33,19 @@ export class Cart {
     { key: 'crypto', label: 'Crypto', hint: 'BTC, ETH, USDC', icon: 'coin' },
   ];
 
+  protected async setQty(key: string, qty: number): Promise<void> {
+    try {
+      await this.cart.setQty(key, qty);
+    } catch (error) {
+      this.toast.show(apiErrorMessage(error));
+    }
+  }
+
   protected checkout(): void {
-    // Checkout flows land in Milestone 3 (feature/checkout-fiat, feature/checkout-crypto).
-    this.toast.show(this.payment() === 'crypto' ? 'Crypto checkout is coming soon' : 'Card checkout is coming soon');
+    if (this.cart.lines().some((l) => !l.inStock)) {
+      this.toast.show('Remove sold-out pieces before checking out');
+      return;
+    }
+    void this.router.navigate(['/checkout'], { queryParams: { payment: this.payment() } });
   }
 }

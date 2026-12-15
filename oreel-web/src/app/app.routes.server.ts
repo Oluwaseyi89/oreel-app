@@ -1,20 +1,12 @@
-import { inject } from '@angular/core';
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { PickRepository, ProductRepository } from './core/data/repositories';
+
+/**
+ * Storefront pages render on the server per request, so prices and stock are always current.
+ * Personal pages render in the browser: the session cookie never leaves the shopper's device.
+ */
+const PERSONAL_PAGES = ['cart', 'checkout', 'checkout/sandbox/:reference', 'orders', 'wishlist', 'profile', 'sign-in', 'join'];
 
 export const serverRoutes: ServerRoute[] = [
-  {
-    path: 'product/:id',
-    renderMode: RenderMode.Prerender,
-    getPrerenderParams: async () => inject(ProductRepository).all().map((p) => ({ id: p.id })),
-  },
-  {
-    path: 'picks/:id',
-    renderMode: RenderMode.Prerender,
-    getPrerenderParams: async () => inject(PickRepository).all().map((p) => ({ id: p.id })),
-  },
-  {
-    path: '**',
-    renderMode: RenderMode.Prerender,
-  },
+  ...PERSONAL_PAGES.map((path) => ({ path, renderMode: RenderMode.Client }) satisfies ServerRoute),
+  { path: '**', renderMode: RenderMode.Server },
 ];

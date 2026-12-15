@@ -1,17 +1,35 @@
 <section class="container">
-  <div class="hero">
-    <span class="avatar" aria-hidden="true">O</span>
-    <div>
-      <p class="eyebrow">Welcome</p>
-      <h1 class="display">Your Oreel</h1>
-      <p class="muted">Sign in to sync your bag and picks across devices.</p>
+  @if (auth.user(); as user) {
+    <div class="hero">
+      <span class="avatar" aria-hidden="true">{{ user.displayName | initials }}</span>
+      <div>
+        <p class="eyebrow">Welcome back</p>
+        <h1 class="display">Hi, {{ firstName() }}</h1>
+        <p class="muted">{{ user.email }} · &#64;{{ user.handle }}</p>
+      </div>
     </div>
-  </div>
 
-  <div class="auth">
-    <button type="button" class="btn btn-primary" (click)="comingSoon('Sign in')">Sign in</button>
-    <button type="button" class="btn btn-ghost" (click)="comingSoon('Create account')">Create account</button>
-  </div>
+    <div class="auth">
+      <a routerLink="/orders" class="btn btn-primary">Your orders</a>
+      <button type="button" class="btn btn-ghost" [disabled]="signingOut()" (click)="signOut()">
+        {{ signingOut() ? 'Signing out…' : 'Sign out' }}
+      </button>
+    </div>
+  } @else {
+    <div class="hero">
+      <span class="avatar" aria-hidden="true">O</span>
+      <div>
+        <p class="eyebrow">Welcome</p>
+        <h1 class="display">Your Oreel</h1>
+        <p class="muted">Sign in to sync your bag and picks across devices.</p>
+      </div>
+    </div>
+
+    <div class="auth">
+      <a routerLink="/sign-in" class="btn btn-primary">Sign in</a>
+      <a routerLink="/join" class="btn btn-ghost">Create account</a>
+    </div>
+  }
 
   <div class="stats">
     <a routerLink="/wishlist"><strong>{{ saved.productCount() }}</strong><span>Saved</span></a>

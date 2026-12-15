@@ -1,4 +1,8 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, effect, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { FxRateDto } from '../api/api.models';
+import { AuthService } from '../auth/auth.service';
 import { persistedSignal } from '../storage/persisted-signal';
 
 export type CurrencyCode = 'USD' | 'NGN' | 'EUR' | 'GBP';
@@ -6,7 +10,7 @@ export type CurrencyCode = 'USD' | 'NGN' | 'EUR' | 'GBP';
 export interface CurrencyInfo {
   code: CurrencyCode;
   label: string;
-  /** Units of this currency per 1 USD. Static until oreel-api's FX-rate sync lands (Plan.md §3.6). */
+  /** Fallback units per 1 USD, used until oreel-api's live rates arrive. */
   rate: number;
   locale: string;
 }
@@ -20,15 +24,42 @@ export const CURRENCIES: readonly CurrencyInfo[] = [
 
 const findCurrency = (code: unknown) => CURRENCIES.find((c) => c.code === code);
 
-/** Converts canonical USD-cent prices to the shopper's display currency. */
+/**
+ * Converts canonical USD-cent prices to the shopper's display currency, at the rates oreel-api
+ * charges at checkout. A signed-in shopper's preferred currency is adopted automatically.
+ */
 @Injectable({ providedIn: 'root' })
 export class CurrencyService {
+  private readonly http = inject(HttpClient);
   private readonly selected = persistedSignal<CurrencyCode>('oreel-currency', 'USD', (v) => findCurrency(v)?.code ?? null);
+  private readonly rates = signal<Record<string, number>>(Object.fromEntries(CURRENCIES.map((c) => [c.code, c.rate])));
 
   readonly currency = this.selected.asReadonly();
 
+  constructor() {
+    const auth = inject(AuthService);
+    effect(() => {
+      const preferred = findCurrency(auth.user()?.preferredCurrency)?.code;
+      if (preferred) this.selected.set(preferred);
+    });
+  }
+
   set(code: CurrencyCode): void {
     this.selected.set(code);
+  }
+
+  rate(code: CurrencyCode): number {
+    return this.rates()[code] ?? findCurrency(code)?.rate ?? 1;
+  }
+
+  /** Fetches live rates; the built-in fallbacks stay if the API is unreachable. */
+  async loadRates(): Promise<void> {
+    try {
+      const live = await firstValueFrom(this.http.get<FxRateDto[]>('/api/fx-rates'));
+      this.rates.update((current) => ({ ...current, ...Object.fromEntries(live.map((r) => [r.currency, r.ratePerUsd])) }));
+    } catch {
+      /* keep fallback rates */
+    }
   }
 
   format(usdCents: number, code: CurrencyCode = this.selected()): string {
@@ -38,6 +69,6 @@ export class CurrencyService {
       currency: info.code,
       maximumFractionDigits: info.code === 'NGN' ? 0 : 2,
       minimumFractionDigits: 0,
-    }).format((usdCents / 100) * info.rate);
+    }).format((usdCents / 100) * this.rate(info.code));
   }
 }

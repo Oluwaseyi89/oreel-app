@@ -6,7 +6,7 @@
 <section class="container list">
   @for (o of list(); track o.id) {
     @let s = status[o.status];
-    <article class="order rise">
+    <article class="order rise" [class.is-new]="o.id === placed">
       <header>
         <div>
           <strong>{{ o.id }}</strong>
@@ -17,11 +17,9 @@
 
       <div class="thumbs">
         @for (it of o.items; track $index) {
-          @if (it.product; as p) {
-            <a [routerLink]="['/product', p.id]" class="thumb" [attr.aria-label]="p.name">
-              <app-product-art [silhouette]="p.silhouette" [color]="p.colors[it.line.colorIndex].hex" />
-            </a>
-          }
+          <a [routerLink]="['/product', it.line.productId]" class="thumb" [attr.aria-label]="it.line.productName">
+            <app-product-art [silhouette]="it.line.silhouette" [color]="it.hex" />
+          </a>
         }
         <div class="sum">
           <span class="muted">{{ o.items.length }} {{ o.items.length === 1 ? 'item' : 'items' }}</span>
@@ -40,11 +38,25 @@
           }
         </ol>
       }
+
+      @if (o.trackingNumber) {
+        <p class="tracking"><app-icon name="truck" [size]="14" /> {{ o.carrier }} · {{ o.trackingNumber }}</p>
+      }
+
+      @if (o.canCancel) {
+        <button type="button" class="btn btn-ghost cancel" [disabled]="cancelling() === o.id" (click)="cancel(o.id)">
+          {{ cancelling() === o.id ? 'Cancelling…' : 'Cancel order' }}
+        </button>
+      }
     </article>
   } @empty {
-    <div class="empty">
-      <p class="muted">No orders yet.</p>
-      <a routerLink="/shop" class="btn btn-primary">Start shopping</a>
-    </div>
+    @if (loading()) {
+      <p class="muted">Loading your orders…</p>
+    } @else {
+      <div class="empty">
+        <p class="muted">No orders yet.</p>
+        <a routerLink="/shop" class="btn btn-primary">Start shopping</a>
+      </div>
+    }
   }
 </section>

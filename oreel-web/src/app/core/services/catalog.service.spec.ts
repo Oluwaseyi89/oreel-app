@@ -16,6 +16,7 @@ const make = (id: string, over: Partial<Product> = {}): Product => ({
   details: [],
   rating: 5,
   reviewCount: 0,
+  variants: [],
   ...over,
 });
 
@@ -54,6 +55,9 @@ class FakeProductRepository implements ProductRepository {
   }
   byId(id: string): Product | undefined {
     return this.items.find((p) => p.id === id);
+  }
+  load(): Promise<void> {
+    return Promise.resolve();
   }
 }
 

@@ -1,30 +1,26 @@
 import { Injectable, inject } from '@angular/core';
-import { Category, Department, Order, Pick, Product } from '../models/catalog.models';
-import { MockOrderRepository, MockPickRepository, MockProductRepository } from './mock-catalog.repository';
+import { Category, Department, Pick, Product } from '../models/catalog.models';
+import { HttpPickRepository, HttpProductRepository } from './http-catalog.repository';
 
 /**
- * Data-access contracts, split per bounded context (catalog / social / orders)
- * so consumers depend only on what they use. Each defaults to the mock
- * implementation; swap in an HTTP-backed class in app.config.ts once the
- * matching oreel-api endpoints land — no component changes required.
+ * Read contracts for the storefront, split per bounded context so consumers depend only on what
+ * they use. Reads are synchronous and signal-backed: they re-evaluate inside computed() once
+ * load() has fetched data from oreel-api.
  */
 
-@Injectable({ providedIn: 'root', useFactory: () => inject(MockProductRepository) })
+@Injectable({ providedIn: 'root', useFactory: () => inject(HttpProductRepository) })
 export abstract class ProductRepository {
   abstract departments(): readonly Department[];
   abstract categories(): readonly Category[];
   abstract all(): readonly Product[];
   abstract byId(id: string): Product | undefined;
+  abstract load(): Promise<void>;
 }
 
-@Injectable({ providedIn: 'root', useFactory: () => inject(MockPickRepository) })
+@Injectable({ providedIn: 'root', useFactory: () => inject(HttpPickRepository) })
 export abstract class PickRepository {
   abstract all(): readonly Pick[];
   abstract byId(id: string): Pick | undefined;
-}
-
-@Injectable({ providedIn: 'root', useFactory: () => inject(MockOrderRepository) })
-export abstract class OrderRepository {
-  abstract all(): readonly Order[];
-  abstract byId(id: string): Order | undefined;
+  /** (Re)loads picks; signed in, each pick says whether the shopper saved it. */
+  abstract load(): Promise<void>;
 }
