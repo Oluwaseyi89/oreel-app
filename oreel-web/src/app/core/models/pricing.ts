@@ -1,4 +1,4 @@
-import { Product } from './catalog.models';
+import { Product, ProductVariant } from './catalog.models';
 
 /** Price of one unit of a product in the given size (USD cents). */
 export function unitPriceCents(product: Product, size?: string | null): number {
@@ -18,4 +18,10 @@ export function hasVariablePrice(product: Product): boolean {
 /** Compare-at (pre-sale) price applies to the base price only. */
 export function compareAtCentsFor(product: Product, size?: string | null): number | undefined {
   return unitPriceCents(product, size) === product.priceCents ? product.compareAtCents : undefined;
+}
+
+/** The exact colour/size combination the shopper picked, if the product offers it. */
+export function findVariant(product: Product, colorIndex: number, size: string): ProductVariant | undefined {
+  const color = product.colors[colorIndex]?.name;
+  return product.variants.find((v) => v.color === color && v.size === size);
 }
