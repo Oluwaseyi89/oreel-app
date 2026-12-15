@@ -1,7 +1,6 @@
 /**
- * Client-side shapes for the catalog, picks and orders.
- * They mirror the oreel-api data model (Plan.md §3.3) closely enough that the mock
- * data source can be swapped for real endpoints without touching the UI.
+ * Client-side shapes for the catalog, picks and orders, mapped from oreel-api responses
+ * (see core/data/catalog.mapper.ts) so the UI never depends on the wire format.
  */
 
 /** Top-level business lines. Each brings its own vocabulary (see Department). */
@@ -77,8 +76,21 @@ export interface ProductColor {
 
 export type ProductBadge = 'New' | 'Sale' | 'Limited';
 
-export interface Product {
+/** One purchasable colour/size combination: what goes in the bag. */
+export interface ProductVariant {
   id: string;
+  color: string;
+  size: string;
+  priceCents: number;
+  compareAtCents: number | null;
+  inStock: boolean;
+}
+
+export interface Product {
+  /** URL slug: routes, picks and the wishlist refer to products by it. */
+  id: string;
+  /** oreel-api's product id. */
+  productId?: string;
   name: string;
   brand: string;
   category: CategorySlug;
@@ -97,6 +109,9 @@ export interface Product {
   details: string[];
   rating: number;
   reviewCount: number;
+  variants: ProductVariant[];
+  /** Ships as a flammable liquid (perfume); some destinations are restricted. */
+  isHazmat?: boolean;
 }
 
 /** A user-curated board of products — the social "picks" unit. */
@@ -106,8 +121,10 @@ export interface Pick {
   curator: string;
   curatorHandle: string;
   productIds: string[];
+  /** Saves by other shoppers; the current shopper's own save is tracked by SavedStore. */
   saves: number;
   mood: string;
+  savedByMe?: boolean;
 }
 
 /** Mirrors the backend order state machine (Plan.md §3.6). */
@@ -124,17 +141,33 @@ export type OrderStatus =
 export type PaymentMethod = 'card' | 'crypto';
 
 export interface OrderLine {
+  /** Product slug, for linking back to the product page. */
   productId: string;
-  colorIndex: number;
+  productName: string;
+  brand: string;
+  color: string;
   size: string;
   qty: number;
   unitPriceCents: number;
+  silhouette: Silhouette;
+  tone: string;
+  returnableUntil: string | null;
 }
 
 export interface Order {
+  /** Order number shown to shoppers, e.g. OR7K3M9QXT. */
   id: string;
   placedAt: string;
   status: OrderStatus;
   payment: PaymentMethod;
   lines: OrderLine[];
+  subtotalCents: number;
+  shippingCents: number;
+  totalCents: number;
+  /** Currency the order was charged in, and the amount in its minor units. */
+  currency: string;
+  chargeTotalMinor: number;
+  carrier: string | null;
+  trackingNumber: string | null;
+  canCancel: boolean;
 }
