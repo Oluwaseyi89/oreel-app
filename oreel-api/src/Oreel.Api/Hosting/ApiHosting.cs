@@ -29,7 +29,8 @@ public static class ApiHosting
         services.AddCors(options => options.AddPolicy(WebAppCorsPolicy, policy => policy
             .WithOrigins(origins)
             .AllowAnyHeader()
-            .AllowAnyMethod()));
+            .AllowAnyMethod()
+            .AllowCredentials()));
 
         var permits = configuration.GetValue("RateLimiting:AuthPermitsPerMinute", 10);
         services.AddRateLimiter(options =>
@@ -48,6 +49,7 @@ public static class ApiHosting
         app.UseExceptionHandler();
         app.UseStatusCodePages();
         app.UseCors(WebAppCorsPolicy);
+        app.UseMiddleware<CsrfHeaderMiddleware>();
         app.UseAuthentication();
         app.UseAuthorization();
         app.UseRateLimiter();
