@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
 import { CatalogService } from '../../core/services/catalog.service';
 import { SavedStore } from '../../state/picks/saved.store';
 import { Icon } from '../../shared/components/icon/icon';
@@ -15,7 +16,13 @@ import { ProductCard } from '../../shared/components/product-card/product-card';
       <h1 class="display">Saved for later</h1>
     </section>
     <section class="container section">
-      @if (products().length) {
+      @if (!auth.isSignedIn()) {
+        <div class="empty">
+          <span class="empty-icon"><app-icon name="heart" [size]="30" /></span>
+          <p class="muted">Sign in to keep a wishlist that follows you to every device.</p>
+          <a routerLink="/sign-in" [queryParams]="{ returnUrl: '/wishlist' }" class="btn btn-primary">Sign in</a>
+        </div>
+      } @else if (products().length) {
         <div class="product-grid">
           @for (p of products(); track p.id) {
             <app-product-card [product]="p" />
@@ -61,6 +68,7 @@ import { ProductCard } from '../../shared/components/product-card/product-card';
 export class Wishlist {
   private readonly catalog = inject(CatalogService);
   private readonly saved = inject(SavedStore);
+  protected readonly auth = inject(AuthService);
 
   protected readonly products = computed(() => this.catalog.productsFor(this.saved.productIds()));
 }
