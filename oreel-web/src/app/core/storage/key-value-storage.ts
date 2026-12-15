@@ -10,6 +10,7 @@ import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 export abstract class KeyValueStorage {
   abstract get(key: string): string | null;
   abstract set(key: string, value: string): void;
+  abstract remove(key: string): void;
 }
 
 /** localStorage-backed implementation; a silent no-op on the server or when storage is blocked. */
@@ -34,6 +35,15 @@ export class BrowserKeyValueStorage implements KeyValueStorage {
       /* private mode / quota — keep the value in memory only */
     }
   }
+
+  remove(key: string): void {
+    if (!this.isBrowser) return;
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      /* storage blocked: nothing to remove */
+    }
+  }
 }
 
 /** In-memory implementation for tests. */
@@ -46,5 +56,9 @@ export class MemoryKeyValueStorage implements KeyValueStorage {
 
   set(key: string, value: string): void {
     this.map.set(key, value);
+  }
+
+  remove(key: string): void {
+    this.map.delete(key);
   }
 }
