@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { Location } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { compareAtCentsFor, fromPriceCents, hasVariablePrice, unitPriceCents } from '../../../core/models/pricing';
+import { apiErrorMessage } from '../../../core/api/api-error';
+import { compareAtCentsFor, findVariant, fromPriceCents, hasVariablePrice, unitPriceCents } from '../../../core/models/pricing';
 import { CatalogService } from '../../../core/services/catalog.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { CartStore } from '../../../state/cart/cart.store';
+import { SaveActions } from '../../../state/picks/save-actions';
 import { SavedStore } from '../../../state/picks/saved.store';
 import { Icon } from '../../../shared/components/icon/icon';
 import { ProductArt } from '../../../shared/components/product-art/product-art';
@@ -25,6 +27,7 @@ export class ProductDetail {
   private readonly catalog = inject(CatalogService);
   private readonly cart = inject(CartStore);
   private readonly saved = inject(SavedStore);
+  private readonly saves = inject(SaveActions);
   private readonly toast = inject(ToastService);
   private readonly location = inject(Location);
 
@@ -57,9 +60,19 @@ export class ProductDetail {
   protected readonly angles = GALLERY_ANGLES;
   protected readonly color = computed(() => this.product()?.colors[this.colorIndex()]);
   protected readonly isSaved = computed(() => this.saved.productIds().includes(this.id()));
-  protected readonly ctaLabel = computed(() =>
-    this.size() ? 'Add to bag' : `Select ${(this.dept()?.sizeLabel ?? 'size').toLowerCase()}`,
-  );
+  protected readonly adding = signal(false);
+  /** The exact variant chosen, once a size is picked. */
+  protected readonly variant = computed(() => {
+    const p = this.product();
+    const size = this.size();
+    return p && size ? findVariant(p, this.colorIndex(), size) : undefined;
+  });
+  protected readonly soldOut = computed(() => !!this.size() && this.variant()?.inStock === false);
+  protected readonly ctaLabel = computed(() => {
+    if (!this.size()) return `Select ${(this.dept()?.sizeLabel ?? 'size').toLowerCase()}`;
+    if (this.soldOut()) return 'Sold out';
+    return this.adding() ? 'Adding…' : 'Add to bag';
+  });
   /** Single-option products (one shade, one volume) skip the picker. */
   protected readonly showSizes = computed(() => (this.product()?.sizes.length ?? 0) > 1);
   protected readonly showColors = computed(() => (this.product()?.colors.length ?? 0) > 1);
@@ -87,20 +100,33 @@ export class ProductDetail {
   }
 
   protected toggleSave(): void {
-    this.toast.show(this.saved.toggleProduct(this.id()) ? 'Saved to your wishlist' : 'Removed from wishlist');
+    void this.saves.toggleProduct(this.id());
   }
 
   protected toggleSection(key: string): void {
     this.openDetail.update((k) => (k === key ? null : key));
   }
 
-  protected addToBag(): void {
+  protected async addToBag(): Promise<void> {
     const size = this.size();
     if (!size) {
       this.toast.show(`Choose your ${(this.dept()?.sizeLabel ?? 'size').toLowerCase()} first`);
       return;
     }
-    this.cart.add({ productId: this.id(), colorIndex: this.colorIndex(), size });
-    this.toast.show('Added to your bag');
+    if (this.soldOut()) {
+      this.toast.show('That option is sold out');
+      return;
+    }
+    if (this.adding()) return;
+
+    this.adding.set(true);
+    try {
+      await this.cart.add({ productId: this.id(), colorIndex: this.colorIndex(), size });
+      this.toast.show('Added to your bag');
+    } catch (error) {
+      this.toast.show(apiErrorMessage(error, 'That option is not available.'));
+    } finally {
+      this.adding.set(false);
+    }
   }
 }
