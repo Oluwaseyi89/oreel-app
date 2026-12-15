@@ -3,7 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PickRepository } from '../../../core/data/repositories';
 import { CatalogService } from '../../../core/services/catalog.service';
-import { ToastService } from '../../../core/services/toast.service';
+import { SaveActions } from '../../../state/picks/save-actions';
 import { SavedStore } from '../../../state/picks/saved.store';
 import { Icon } from '../../../shared/components/icon/icon';
 import { ProductCard } from '../../../shared/components/product-card/product-card';
@@ -93,7 +93,7 @@ export class PickDetail {
   private readonly picks = inject(PickRepository);
   private readonly catalog = inject(CatalogService);
   private readonly saved = inject(SavedStore);
-  private readonly toast = inject(ToastService);
+  private readonly saveActions = inject(SaveActions);
 
   /** Bound from the :id route param. */
   readonly id = input.required<string>();
@@ -103,6 +103,6 @@ export class PickDetail {
   protected readonly isSaved = computed(() => this.saved.pickIds().includes(this.id()));
 
   protected toggle(): void {
-    this.toast.show(this.saved.togglePick(this.id()) ? 'Pick saved' : 'Pick removed');
+    void this.saveActions.togglePick(this.id());
   }
 }
