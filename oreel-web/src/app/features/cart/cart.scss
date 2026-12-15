@@ -84,6 +84,11 @@
   color: var(--text-muted);
 }
 
+.sold-out {
+  color: var(--error);
+  font-weight: 600;
+}
+
 .line-foot {
   display: flex;
   align-items: center;
