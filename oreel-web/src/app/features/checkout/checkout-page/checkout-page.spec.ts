@@ -3,6 +3,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
+import { CurrencyService } from '../../../core/services/currency.service';
 import { CartStore } from '../../../state/cart/cart.store';
 import { CheckoutService } from '../../../state/cart/checkout.service';
 import { CheckoutPage } from './checkout-page';
@@ -20,6 +21,7 @@ describe('CheckoutPage', () => {
           provide: CartStore,
           useValue: { lines: signal([{ key: 'v' }]), count: signal(1), subtotalCents: signal(19500), shippingCents: signal(1500), totalCents: signal(21000) },
         },
+        { provide: CurrencyService, useValue: { currency: () => 'NGN', format: (cents: number) => `${cents}` } },
         { provide: CheckoutService, useValue: { placeOrder: (...args: unknown[]) => (orders.push(args), placeOrder()) } },
       ],
     });
