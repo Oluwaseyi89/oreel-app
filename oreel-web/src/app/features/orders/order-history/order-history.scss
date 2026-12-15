@@ -169,3 +169,21 @@
   gap: var(--space-3);
   padding-block: var(--space-6);
 }
+
+.order.is-new {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.tracking {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.cancel {
+  margin-top: var(--space-3);
+}
