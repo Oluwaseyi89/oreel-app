@@ -1,5 +1,5 @@
 import { Product } from './catalog.models';
-import { compareAtCentsFor, fromPriceCents, hasVariablePrice, unitPriceCents } from './pricing';
+import { compareAtCentsFor, findVariant, fromPriceCents, hasVariablePrice, unitPriceCents } from './pricing';
 
 const perfume = {
   priceCents: 9500,
@@ -24,5 +24,18 @@ describe('pricing', () => {
   it('applies compare-at only to the base price', () => {
     expect(compareAtCentsFor(perfume, '30 ml')).toBe(12000);
     expect(compareAtCentsFor(perfume, '100 ml')).toBeUndefined();
+  });
+
+  it('finds the variant for a colour and size', () => {
+    const product = {
+      colors: [{ name: 'Rose', hex: '#f0a' }, { name: 'Cocoa', hex: '#530' }],
+      variants: [
+        { id: 'rose-s', color: 'Rose', size: 'S', priceCents: 1, compareAtCents: null, inStock: true },
+        { id: 'cocoa-s', color: 'Cocoa', size: 'S', priceCents: 1, compareAtCents: null, inStock: true },
+      ],
+    } as unknown as Product;
+
+    expect(findVariant(product, 1, 'S')?.id).toBe('cocoa-s');
+    expect(findVariant(product, 0, 'M')).toBeUndefined();
   });
 });
