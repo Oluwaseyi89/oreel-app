@@ -32,13 +32,16 @@
               <span class="brand">{{ l.product.brand }}</span>
               <a [routerLink]="['/product', l.productId]" class="name">{{ l.product.name }}</a>
               <span class="opts">{{ l.product.colors[l.colorIndex].name }} · {{ l.size }}</span>
+              @if (!l.inStock) {
+                <span class="opts sold-out">Sold out — remove to check out</span>
+              }
               <div class="line-foot">
                 <div class="stepper" role="group" [attr.aria-label]="'Quantity of ' + l.product.name">
-                  <button type="button" aria-label="Decrease quantity" (click)="cart.setQty(l.key, l.qty - 1)">
+                  <button type="button" aria-label="Decrease quantity" (click)="setQty(l.key, l.qty - 1)">
                     <app-icon [name]="l.qty === 1 ? 'trash' : 'minus'" [size]="16" />
                   </button>
                   <span aria-live="polite">{{ l.qty }}</span>
-                  <button type="button" aria-label="Increase quantity" (click)="cart.setQty(l.key, l.qty + 1)">
+                  <button type="button" aria-label="Increase quantity" (click)="setQty(l.key, l.qty + 1)">
                     <app-icon name="plus" [size]="16" />
                   </button>
                 </div>
