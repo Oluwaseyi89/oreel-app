@@ -1,0 +1,137 @@
+@use 'styles/breakpoints' as bp;
+
+:host {
+  display: block;
+  padding-bottom: var(--space-7);
+}
+
+.head {
+  padding-block: var(--space-5) var(--space-4);
+
+  h1 {
+    margin-top: var(--space-1);
+    font-size: clamp(2rem, 8vw, 3.2rem);
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: var(--space-3);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+
+  @include bp.desktop-up {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: start;
+  }
+}
+
+.details {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+
+  @include bp.desktop-up {
+    position: sticky;
+    top: calc(var(--space-7) + var(--space-4));
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-2);
+
+    div {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    dt {
+      color: var(--text-muted);
+    }
+  }
+
+  .total {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--hairline);
+    font-weight: 800;
+    font-size: 1.1rem;
+
+    dt {
+      color: var(--text);
+    }
+  }
+}
+
+.note {
+  font-size: 0.8rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.pay {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.pay-opt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+
+  &.on {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
