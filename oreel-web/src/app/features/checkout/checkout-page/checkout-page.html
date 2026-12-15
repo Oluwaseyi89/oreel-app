@@ -1,0 +1,104 @@
+<section class="container head">
+  <a routerLink="/cart" class="back"><app-icon name="back" [size]="18" /> Bag</a>
+  <p class="eyebrow">Checkout</p>
+  <h1 class="display">Where should it go?</h1>
+</section>
+
+@if (cart.lines().length) {
+  <form class="container layout" [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
+    <section class="details">
+      @if (error(); as message) {
+        <p class="form-error" role="alert">{{ message }}</p>
+      }
+
+      <label class="field">
+        <span>Full name</span>
+        <input name="fullName" formControlName="fullName" autocomplete="name" [attr.aria-invalid]="invalid('fullName')" />
+        @if (invalid('fullName')) {
+          <small>Who's receiving the parcel?</small>
+        }
+      </label>
+      <label class="field">
+        <span>Phone</span>
+        <input name="phone" type="tel" formControlName="phone" autocomplete="tel" inputmode="tel" [attr.aria-invalid]="invalid('phone')" />
+        @if (invalid('phone')) {
+          <small>The courier will call this number</small>
+        }
+      </label>
+      <label class="field">
+        <span>Address</span>
+        <input name="line1" formControlName="line1" autocomplete="address-line1" [attr.aria-invalid]="invalid('line1')" />
+        @if (invalid('line1')) {
+          <small>Enter a street address</small>
+        }
+      </label>
+      <label class="field">
+        <span>Apartment, suite (optional)</span>
+        <input name="line2" formControlName="line2" autocomplete="address-line2" />
+      </label>
+      <div class="row">
+        <label class="field">
+          <span>City</span>
+          <input name="city" formControlName="city" autocomplete="address-level2" [attr.aria-invalid]="invalid('city')" />
+          @if (invalid('city')) {
+            <small>Enter a city</small>
+          }
+        </label>
+        <label class="field">
+          <span>State / region</span>
+          <input name="region" formControlName="region" autocomplete="address-level1" />
+        </label>
+      </div>
+      <div class="row">
+        <label class="field">
+          <span>Postal code</span>
+          <input name="postalCode" formControlName="postalCode" autocomplete="postal-code" />
+        </label>
+        <label class="field">
+          <span>Country</span>
+          <select name="country" formControlName="country" autocomplete="country">
+            @for (c of countries; track c.code) {
+              <option [value]="c.code">{{ c.name }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <aside class="summary">
+      <h2>Summary</h2>
+      <dl>
+        <div><dt>{{ cart.count() }} {{ cart.count() === 1 ? 'piece' : 'pieces' }}</dt><dd>{{ cart.subtotalCents() | money }}</dd></div>
+        <div><dt>Shipping</dt><dd>{{ cart.shippingCents() ? (cart.shippingCents() | money) : 'Free' }}</dd></div>
+        <div class="total"><dt>Total</dt><dd>{{ cart.totalCents() | money }}</dd></div>
+      </dl>
+      <p class="muted note">Charged in {{ currency.currency() }} at today's rate.</p>
+
+      <p class="label">Pay with</p>
+      <div class="pay" role="radiogroup" aria-label="Payment method">
+        @for (o of paymentOptions; track o.key) {
+          <button
+            type="button"
+            role="radio"
+            class="pay-opt"
+            [class.on]="payment() === o.key"
+            [attr.aria-checked]="payment() === o.key"
+            (click)="payment.set(o.key)"
+          >
+            <app-icon [name]="o.icon" /> {{ o.label }}
+          </button>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="placing()">
+        {{ placing() ? 'Placing your order…' : 'Place order · ' + (cart.totalCents() | money) }}
+      </button>
+      <p class="secure"><app-icon name="shield" [size]="14" /> Stock is held for 30 minutes while you pay</p>
+    </aside>
+  </form>
+} @else {
+  <section class="container empty">
+    <p class="muted">Your bag is empty.</p>
+    <a routerLink="/shop" class="btn btn-primary">Browse the shop</a>
+  </section>
+}
