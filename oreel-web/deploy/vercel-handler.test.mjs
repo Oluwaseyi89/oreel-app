@@ -1,7 +1,16 @@
 // Checks the Vercel function against the production build: run `npm run build` first.
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
+import { createServer, request } from 'node:http';
 import { after, before, describe, it } from 'node:test';
+
+/** fetch() drops a custom Host header, so page requests use node:http to present a real hostname. */
+const get = (url, host) =>
+  new Promise((resolve, reject) => {
+    request(url, { headers: { host } }, (res) => {
+      let body = '';
+      res.setEncoding('utf8').on('data', (chunk) => (body += chunk)).on('end', () => resolve({ status: res.statusCode, body }));
+    }).on('error', reject).end();
+  });
 
 const listen = (server) => new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
 
@@ -36,10 +45,16 @@ describe('Vercel function', () => {
   });
 
   it('renders storefront pages on the server for a vercel.app host', async () => {
-    const res = await fetch(`${base}/`, { headers: { host: 'oreel-web.vercel.app' } });
+    const res = await get(`${base}/`, 'oreel-web.vercel.app');
 
     assert.equal(res.status, 200);
-    assert.match(await res.text(), /ng-server-context="ssr"/);
+    assert.match(res.body, /ng-server-context="ssr"/);
+  });
+
+  it('refuses hosts that are not allowed', async () => {
+    const res = await get(`${base}/`, 'evil.test');
+
+    assert.equal(res.status, 400);
   });
 
   it('proxies /api to oreel-api and passes the session cookies through', async () => {
