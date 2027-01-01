@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.HttpOverrides;
 using Oreel.Common.Security;
 using Oreel.EventBus;
 using Oreel.Persistence;
@@ -25,6 +26,20 @@ public static class ApiHosting
         services.AddOpenApi();
         services.AddHealthChecks();
 
+        if (BehindProxies(configuration))
+        {
+            // Render's proxy (and, for browser traffic, the storefront's server in front of it) sit before
+            // the API. Their addresses are not fixed, so the hop count alone decides which X-Forwarded-For
+            // entry is the client: ForwardLimit counts entries from the right, one per proxy.
+            services.Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+                options.ForwardLimit = configuration.GetValue("ForwardedHeaders:ForwardLimit", 1);
+                options.KnownIPNetworks.Clear();
+                options.KnownProxies.Clear();
+            });
+        }
+
         var origins = configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
         services.AddCors(options => options.AddPolicy(WebAppCorsPolicy, policy => policy
             .WithOrigins(origins)
@@ -46,6 +61,12 @@ public static class ApiHosting
 
     public static WebApplication UseOreelApi(this WebApplication app)
     {
+        if (BehindProxies(app.Configuration))
+        {
+            // First, so rate limiting and everything after it see the real client address and scheme.
+            app.UseForwardedHeaders();
+        }
+
         app.UseExceptionHandler();
         app.UseStatusCodePages();
         app.UseCors(WebAppCorsPolicy);
@@ -62,4 +83,6 @@ public static class ApiHosting
         app.MapHealthChecks("/health");
         return app;
     }
+
+    private static bool BehindProxies(IConfiguration configuration) => configuration.GetValue<bool>("ForwardedHeaders:Enabled");
 }
