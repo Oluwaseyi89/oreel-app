@@ -46,6 +46,15 @@ public static class CatalogEndpoints
         admin.MapPost("/variants/{id:guid}/stock", async (Guid id, AdjustStockRequest request, AdjustStock handler, CancellationToken ct) =>
             (await handler.HandleAsync(new AdjustStockCommand(id, request.Delta), ct)).ToHttpResult(() => TypedResults.NoContent()));
 
+        // Antiforgery tokens are not used: the API's CSRF header check and SameSite=Strict cookies cover forms too.
+        admin.MapPost("/media", async (IFormFile file, UploadProductImage handler, CancellationToken ct) =>
+            {
+                await using var content = file.OpenReadStream();
+                return (await handler.HandleAsync(content, file.Length, ct))
+                    .ToHttpResult(image => TypedResults.Created(image.Url, new { key = image.Key, url = image.Url.AbsoluteUri }));
+            })
+            .DisableAntiforgery();
+
         return api;
     }
 }
