@@ -23,7 +23,7 @@ describe('Vercel function', () => {
   before(async () => {
     // Stands in for oreel-api on Render.
     upstream = createServer((req, res) => {
-      seen.push({ url: req.url, csrf: req.headers['x-oreel-csrf'] });
+      seen.push({ url: req.url, csrf: req.headers['x-oreel-csrf'], forwardedFor: req.headers['x-forwarded-for'] });
       if (req.url === '/api/auth/login') {
         res.setHeader('set-cookie', ['oreel_at=a; Path=/api; Secure; HttpOnly; SameSite=Strict', 'oreel_rt=r; Path=/api/auth; Secure; HttpOnly; SameSite=Strict']);
         res.setHeader('content-type', 'application/json');
@@ -32,6 +32,7 @@ describe('Vercel function', () => {
       res.statusCode = 404;
       res.end();
     });
+    process.env.VERCEL = '1';
     process.env.OREEL_API_URL = `http://127.0.0.1:${await listen(upstream)}`;
 
     const { default: handler } = await import('../api/index.mjs');
@@ -68,5 +69,13 @@ describe('Vercel function', () => {
     assert.deepEqual((await res.json()).user, { displayName: 'Ada' });
     assert.equal(res.headers.getSetCookie().length, 2);
     assert.ok(seen.some((r) => r.url === '/api/auth/login' && r.csrf === '1'));
+  });
+
+  it("forwards the visitor address Vercel reports, not one the browser made up", async () => {
+    await fetch(`${base}/api/auth/me-address-check`, {
+      headers: { 'x-real-ip': '198.51.100.7', 'x-forwarded-for': '6.6.6.6' },
+    });
+
+    assert.equal(seen.find((r) => r.url === '/api/auth/me-address-check')?.forwardedFor, '198.51.100.7');
   });
 });
