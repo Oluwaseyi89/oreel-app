@@ -54,6 +54,33 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Deploying to Vercel
+
+The app deploys as static files plus one Node function. `vercel.json` serves `dist/oreel-web/browser`
+from the CDN and sends every other request to `api/index.mjs`, which runs the Express app from
+`src/server.ts`: server-side rendering, plus the `/api` proxy to oreel-api. Because the browser only
+talks to the Vercel domain, oreel-api's HttpOnly, SameSite=Strict session cookies stay first-party.
+
+1. Deploy oreel-api first (for example to Render) and note its public URL.
+2. Import the repository in Vercel and set **Root Directory** to `oreel-web`. Leave the framework
+   preset as "Other"; `vercel.json` supplies the build settings.
+3. Add these environment variables (Production and Preview):
+
+   | Variable | Value |
+   | --- | --- |
+   | `OREEL_API_URL` | oreel-api's URL, e.g. `https://oreel-api.onrender.com` (no trailing slash) |
+   | `NG_ALLOWED_HOSTS` | Only for a custom domain, e.g. `oreel.com,www.oreel.com`. `*.vercel.app` and `localhost` are already allowed in `angular.json` |
+
+4. On oreel-api, point payment redirects at the Vercel domain, e.g.
+   `Payments__Sandbox__CheckoutBaseUrl=https://<your-app>.vercel.app/checkout/sandbox`.
+
+Check the function against a production build before deploying:
+
+```bash
+npm run build
+npm run test:vercel
+```
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
