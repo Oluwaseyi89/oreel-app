@@ -29,6 +29,15 @@ const HOP_BY_HOP = new Set([
 ]);
 
 /**
+ * The visitor's address, which oreel-api uses for rate limiting. On Vercel the edge network records it
+ * in x-real-ip (visitors cannot set that header themselves); elsewhere it is the connection's peer.
+ * Any X-Forwarded-For the browser sent is replaced, never passed on.
+ */
+function clientAddress(req: express.Request): string {
+  return (process.env['VERCEL'] ? req.get('x-real-ip') : undefined) ?? req.ip ?? '';
+}
+
+/**
  * Proxies /api to oreel-api so the browser only ever talks to this origin. That keeps the API's
  * HttpOnly, SameSite=Strict session cookies first-party and avoids CORS entirely.
  */
@@ -38,7 +47,7 @@ app.use('/api', (req, res, next) => {
     if (value === undefined || HOP_BY_HOP.has(name)) continue;
     headers.set(name, Array.isArray(value) ? value.join(', ') : value);
   }
-  headers.set('x-forwarded-for', req.ip ?? '');
+  headers.set('x-forwarded-for', clientAddress(req));
   headers.set('x-forwarded-proto', req.protocol);
   headers.set('x-forwarded-host', req.get('host') ?? '');
 

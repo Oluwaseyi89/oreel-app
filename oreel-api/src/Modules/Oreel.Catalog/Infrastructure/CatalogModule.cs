@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Oreel.Catalog.Application;
 using Oreel.Catalog.Contracts;
+using Oreel.Common.Storage;
 using Oreel.EventBus;
 using Oreel.Persistence;
 using Oreel.Reviews.Contracts;
@@ -36,6 +37,10 @@ public static class CatalogModule
         services.AddScoped<AddVariant>();
         services.AddScoped<PublishProduct>();
         services.AddScoped<AdjustStock>();
+
+        // Product imagery lives in the configured bucket (Supabase Storage in production).
+        services.AddObjectStorage(configuration);
+        services.AddScoped<UploadProductImage>();
 
         services.AddScoped<IDomainEventHandler<ReviewSubmitted>, ApplyReviewToProduct>();
         return services;

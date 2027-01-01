@@ -1,0 +1,77 @@
+# Render Blueprint for oreel-api: the HTTP API and the background worker, built from one image.
+# Values marked `sync: false` are secrets or per-deployment URLs: Render asks for them when the
+# Blueprint is first applied. See oreel-api/DEPLOYMENT.md for what each one should be.
+
+envVarGroups:
+  # Shared by both services: they use the same Supabase database and module settings.
+  - name: oreel-backend
+    envVars:
+      - key: ConnectionStrings__Oreel
+        sync: false # Supabase session pooler connection string
+      - key: Storage__Provider
+        value: Supabase
+      - key: Storage__Supabase__Url
+        sync: false # https://<project-ref>.supabase.co
+      - key: Storage__Supabase__SecretKey
+        sync: false # sb_secret_… key (server-side only)
+      - key: Storage__Supabase__Bucket
+        value: media
+      # Sandbox payments let anyone complete a checkout without paying: fine for a demo, not for
+      # real sales. Configure Paystack and set this to "false" before taking real orders.
+      - key: Payments__Sandbox__Enabled
+        value: "true"
+      - key: Payments__Sandbox__WebhookSecret
+        generateValue: true
+      - key: Payments__Sandbox__CheckoutBaseUrl
+        sync: false # https://<storefront>.vercel.app/checkout/sandbox
+
+services:
+  - type: web
+    name: oreel-api
+    runtime: docker
+    # Pick the region closest to your Supabase project to keep database round trips short.
+    region: frankfurt
+    plan: free
+    dockerContext: ./oreel-api
+    dockerfilePath: ./oreel-api/Dockerfile
+    buildFilter:
+      paths:
+        - oreel-api/**
+      ignoredPaths:
+        - oreel-api/tests/**
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: oreel-backend
+      - key: Jwt__SigningKey
+        generateValue: true
+      # Applies the modules' EF migrations on each deploy before serving traffic.
+      - key: Database__MigrateOnStartup
+        value: "true"
+      # Fills an empty catalog with the demo products. Set to "false" once you manage a real catalog.
+      - key: Seed__DemoCatalog
+        value: "true"
+      # Requests arrive through two proxies: the storefront's server on Vercel, then Render's.
+      - key: ForwardedHeaders__Enabled
+        value: "true"
+      - key: ForwardedHeaders__ForwardLimit
+        value: "2"
+      - key: Cors__Origins__0
+        sync: false # https://<storefront>.vercel.app
+
+  - type: worker
+    name: oreel-worker
+    runtime: docker
+    region: frankfurt
+    # Background workers have no free plan on Render.
+    plan: starter
+    dockerContext: ./oreel-api
+    dockerfilePath: ./oreel-api/Dockerfile
+    buildFilter:
+      paths:
+        - oreel-api/**
+      ignoredPaths:
+        - oreel-api/tests/**
+    # --contentRoot makes the worker load its own appsettings.json rather than the API's.
+    dockerCommand: dotnet /app/worker/Oreel.Worker.dll --contentRoot /app/worker
+    envVars:
+      - fromGroup: oreel-backend

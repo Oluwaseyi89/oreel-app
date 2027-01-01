@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/*.user
+**/.vs/
+**/.idea/
+tests/
+docker-compose.yml
+Dockerfile
+.dockerignore

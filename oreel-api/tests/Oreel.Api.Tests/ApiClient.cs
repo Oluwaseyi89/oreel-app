@@ -21,7 +21,7 @@ internal static class ApiClient
     /// A client that behaves like the web app in a browser: HTTPS (so Secure cookies flow), a cookie jar
     /// for the HttpOnly session cookies, and the CSRF header the app sends on every request.
     /// </summary>
-    public static HttpClient BrowserClient(this OreelApiFactory factory)
+    public static HttpClient BrowserClient(this WebApplicationFactory<Program> factory)
     {
         var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), HandleCookies = true });
         client.DefaultRequestHeaders.Add("X-Oreel-Csrf", "1");
@@ -32,7 +32,7 @@ internal static class ApiClient
     /// Display names default to unique values: two simultaneous sign-ups with the same name race for
     /// the same handle, and the loser correctly gets a retryable 409.
     /// </remarks>
-    public static async Task<HttpClient> SignedInAsync(this OreelApiFactory factory, string? email = null, string? displayName = null)
+    public static async Task<HttpClient> SignedInAsync(this WebApplicationFactory<Program> factory, string? email = null, string? displayName = null)
     {
         displayName ??= $"Shopper {Guid.NewGuid():N}"[..16];
         var client = factory.BrowserClient();
@@ -48,7 +48,7 @@ internal static class ApiClient
         return client;
     }
 
-    public static Task<HttpClient> AdminAsync(this OreelApiFactory factory) =>
+    public static Task<HttpClient> AdminAsync(this WebApplicationFactory<Program> factory) =>
         factory.SignedInAsync(OreelApiFactory.AdminEmail, "Oreel Admin");
 
     /// <summary>Creates and publishes a product through the admin API; returns its slug and variant ids by size.</summary>
