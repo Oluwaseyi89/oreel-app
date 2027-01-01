@@ -44,7 +44,9 @@ public class MediaEndpointsTests(OreelApiFactory factory)
         Assert.EndsWith(extension, key);
         Assert.Equal(new Uri(InMemoryObjectStorage.PublicBase, key).AbsoluteUri, body.GetProperty("url").GetString());
         Assert.Equal(new Uri(InMemoryObjectStorage.PublicBase, key), response.Headers.Location);
-        Assert.Equal((image, contentType), factory.Storage.Objects[key]);
+        var stored = factory.Storage.Objects[key];
+        Assert.Equal(image, stored.Content);
+        Assert.Equal(contentType, stored.ContentType);
     }
 
     [Theory]
