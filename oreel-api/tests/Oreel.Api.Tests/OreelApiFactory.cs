@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Oreel.Common.Storage;
 using Oreel.Testing;
 
 [assembly: AssemblyFixture(typeof(Oreel.Api.Tests.OreelApiFactory))]
@@ -16,6 +19,9 @@ public sealed class OreelApiFactory : WebApplicationFactory<Program>, IAsyncLife
     public const string SandboxSecret = "sandbox-webhook-secret";
 
     private PostgresTestDatabase? _database;
+
+    /// <summary>The bucket uploads land in.</summary>
+    public InMemoryObjectStorage Storage { get; } = new();
 
     public async ValueTask InitializeAsync()
     {
@@ -34,6 +40,7 @@ public sealed class OreelApiFactory : WebApplicationFactory<Program>, IAsyncLife
         builder.UseSetting("RateLimiting:AuthPermitsPerMinute", "10000");
         builder.UseSetting("Payments:Sandbox:Enabled", "true");
         builder.UseSetting("Payments:Sandbox:WebhookSecret", SandboxSecret);
+        builder.ConfigureTestServices(services => services.AddSingleton<IObjectStorage>(Storage));
     }
 
     public override async ValueTask DisposeAsync()
