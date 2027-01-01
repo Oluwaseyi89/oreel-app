@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # One image for both oreel-api processes. It starts the HTTP API by default; the worker service
 # overrides the command (see render.yaml).
 
