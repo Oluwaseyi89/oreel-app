@@ -5,6 +5,7 @@ import { CheckoutResult, ShippingAddress } from '../../core/api/api.models';
 import { PaymentMethod } from '../../core/models/catalog.models';
 import { CurrencyService } from '../../core/services/currency.service';
 import { CartStore } from './cart.store';
+import { apiPath } from '../../core/api/api-paths';
 
 export type PaymentDestination = { kind: 'internal'; path: string } | { kind: 'external'; url: string } | { kind: 'none' };
 
@@ -28,7 +29,7 @@ export class CheckoutService {
   /** Charges in the shopper's display currency; the server re-prices everything. */
   async placeOrder(shippingAddress: ShippingAddress, paymentMethod: PaymentMethod): Promise<CheckoutResult> {
     const result = await firstValueFrom(
-      this.http.post<CheckoutResult>('/api/checkout', {
+      this.http.post<CheckoutResult>(apiPath('checkout'), {
         cartId: this.cart.id(),
         shippingAddress,
         currency: this.currency.currency(),
@@ -41,6 +42,6 @@ export class CheckoutService {
 
   /** Development only: settles a sandbox payment as the provider's webhook would. */
   async completeSandboxPayment(reference: string, approve: boolean): Promise<void> {
-    await firstValueFrom(this.http.post(`/api/payments/sandbox/${reference}/${approve ? 'Succeeded' : 'Failed'}`, null));
+    await firstValueFrom(this.http.post(apiPath(`payments/sandbox/${reference}/${approve ? 'Succeeded' : 'Failed'}`), null));
   }
 }
