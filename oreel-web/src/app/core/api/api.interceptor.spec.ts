@@ -31,7 +31,7 @@ describe('apiInterceptor', () => {
 
     http.get('/api/v1/catalog/departments').subscribe();
 
-    backend.expectOne('http://api.internal:5080/api/catalog/departments');
+    backend.expectOne('http://api.internal:5080/api/v1/catalog/departments');
   });
 
   it('leaves other requests untouched', () => {
