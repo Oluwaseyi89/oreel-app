@@ -19,9 +19,9 @@ describe('apiInterceptor', () => {
   it('sends API calls with credentials and the CSRF header', () => {
     const { http, backend } = setup();
 
-    http.get('/api/me').subscribe();
+    http.get('/api/v1/me').subscribe();
 
-    const req = backend.expectOne('/api/me');
+    const req = backend.expectOne('/api/v1/me');
     expect(req.request.withCredentials).toBe(true);
     expect(req.request.headers.get('X-Oreel-Csrf')).toBe('1');
   });
@@ -29,7 +29,7 @@ describe('apiInterceptor', () => {
   it('points API calls at the configured origin (server-side rendering)', () => {
     const { http, backend } = setup('http://api.internal:5080');
 
-    http.get('/api/catalog/departments').subscribe();
+    http.get('/api/v1/catalog/departments').subscribe();
 
     backend.expectOne('http://api.internal:5080/api/catalog/departments');
   });
