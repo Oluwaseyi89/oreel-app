@@ -14,7 +14,7 @@ public static class IdentityEndpoints
         var auth = api.MapGroup("/auth").WithTags("Auth").RequireRateLimiting(OreelRateLimits.Auth);
 
         auth.MapPost("/register", async (RegisterCommand command, HttpResponse response, RegisterUser handler, CancellationToken ct) =>
-            (await handler.HandleAsync(command, ct)).ToHttpResult(session => TypedResults.Created("/api/me", AuthCookies.Write(response, session))));
+            (await handler.HandleAsync(command, ct)).ToHttpResult(session => TypedResults.Created($"{OreelApiRoutes.Prefix}/me", AuthCookies.Write(response, session))));
 
         auth.MapPost("/login", async (LoginCommand command, HttpResponse response, LoginUser handler, CancellationToken ct) =>
             (await handler.HandleAsync(command, ct)).ToHttpResult(session => TypedResults.Ok(AuthCookies.Write(response, session))));
