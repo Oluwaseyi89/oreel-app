@@ -21,7 +21,7 @@ describe('AuthService', () => {
   it('signs in with credentials; the session itself stays in HttpOnly cookies', async () => {
     const signedIn = auth.login('ada@oreel.test', 's3cret-pass');
 
-    const req = backend.expectOne({ method: 'POST', url: '/api/auth/login' });
+    const req = backend.expectOne({ method: 'POST', url: '/api/v1/auth/login' });
     expect(req.request.body).toEqual({ email: 'ada@oreel.test', password: 's3cret-pass' });
     req.flush(session);
 
@@ -32,7 +32,7 @@ describe('AuthService', () => {
   it('creates an account and signs straight in', async () => {
     const created = auth.register('Ada Obi', 'ada@oreel.test', 's3cret-pass');
 
-    const req = backend.expectOne({ method: 'POST', url: '/api/auth/register' });
+    const req = backend.expectOne({ method: 'POST', url: '/api/v1/auth/register' });
     expect(req.request.body).toEqual({ displayName: 'Ada Obi', email: 'ada@oreel.test', password: 's3cret-pass' });
     req.flush(session);
 
@@ -43,7 +43,7 @@ describe('AuthService', () => {
   it('restores an existing session from the cookie', async () => {
     const restored = auth.restore();
 
-    backend.expectOne('/api/me').flush(user);
+    backend.expectOne('/api/v1/me').flush(user);
 
     expect(await restored).toEqual(user);
     expect(auth.ready()).toBe(true);
@@ -52,7 +52,7 @@ describe('AuthService', () => {
   it('treats a missing session as signed out', async () => {
     const restored = auth.restore();
 
-    backend.expectOne('/api/me').flush(null, { status: 401, statusText: 'Unauthorized' });
+    backend.expectOne('/api/v1/me').flush(null, { status: 401, statusText: 'Unauthorized' });
 
     expect(await restored).toBeNull();
     expect(auth.isSignedIn()).toBe(false);
@@ -61,11 +61,11 @@ describe('AuthService', () => {
 
   it('signs out locally even if the server call fails', async () => {
     const signedIn = auth.login('ada@oreel.test', 's3cret-pass');
-    backend.expectOne('/api/auth/login').flush(session);
+    backend.expectOne('/api/v1/auth/login').flush(session);
     await signedIn;
 
     const signedOut = auth.logout();
-    backend.expectOne({ method: 'POST', url: '/api/auth/logout' }).flush(null, { status: 500, statusText: 'Server error' });
+    backend.expectOne({ method: 'POST', url: '/api/v1/auth/logout' }).flush(null, { status: 500, statusText: 'Server error' });
     await signedOut;
 
     expect(auth.user()).toBeNull();
@@ -74,7 +74,7 @@ describe('AuthService', () => {
   it('updates the profile', async () => {
     const updated = auth.updateProfile({ preferredCurrency: 'GBP' });
 
-    const req = backend.expectOne({ method: 'PATCH', url: '/api/me' });
+    const req = backend.expectOne({ method: 'PATCH', url: '/api/v1/me' });
     expect(req.request.body).toEqual({ preferredCurrency: 'GBP' });
     req.flush({ ...user, preferredCurrency: 'GBP' });
 
