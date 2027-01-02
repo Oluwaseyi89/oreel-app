@@ -97,9 +97,9 @@ describe('CartStore', () => {
     const store = start();
 
     const added = store.add({ productId: knit.id, colorIndex: 1, size: 'M' });
-    backend.expectOne({ method: 'POST', url: '/api/carts' }).flush(cart('c1'));
+    backend.expectOne({ method: 'POST', url: '/api/v1/carts' }).flush(cart('c1'));
     await settle();
-    const put = backend.expectOne({ method: 'PUT', url: '/api/carts/c1/lines/oat-m' });
+    const put = backend.expectOne({ method: 'PUT', url: '/api/v1/carts/c1/lines/oat-m' });
     expect(put.request.body).toEqual({ quantity: 1 });
     put.flush(cart('c1', [line('oat-m', 1, 'Oat', 'M')]));
     await added;
@@ -113,11 +113,11 @@ describe('CartStore', () => {
   it('adds to the quantity already in the bag, capped at 10', async () => {
     storage.set('oreel-guest-cart', 'c1');
     const store = start();
-    backend.expectOne('/api/carts/c1').flush(cart('c1', [line('merlot-s', 9)]));
+    backend.expectOne('/api/v1/carts/c1').flush(cart('c1', [line('merlot-s', 9)]));
     await settle();
 
     const added = store.add({ productId: knit.id, colorIndex: 0, size: 'S' }, 3);
-    backend.expectOne('/api/carts/c1/lines/merlot-s').flush(cart('c1', [line('merlot-s', 10)]));
+    backend.expectOne('/api/v1/carts/c1/lines/merlot-s').flush(cart('c1', [line('merlot-s', 10)]));
     await added;
 
     expect(store.count()).toBe(10);
@@ -127,7 +127,7 @@ describe('CartStore', () => {
     storage.set('oreel-guest-cart', 'gone');
     const store = start();
 
-    backend.expectOne('/api/carts/gone').flush(null, { status: 404, statusText: 'Not found' });
+    backend.expectOne('/api/v1/carts/gone').flush(null, { status: 404, statusText: 'Not found' });
     await settle();
 
     expect(storage.get('oreel-guest-cart')).toBeNull();
@@ -137,12 +137,12 @@ describe('CartStore', () => {
   it('claims the guest bag when the shopper signs in', async () => {
     storage.set('oreel-guest-cart', 'c1');
     const store = start();
-    backend.expectOne('/api/carts/c1').flush(cart('c1', [line('merlot-s', 1)]));
+    backend.expectOne('/api/v1/carts/c1').flush(cart('c1', [line('merlot-s', 1)]));
     await settle();
 
     user.set(ada);
     TestBed.tick();
-    backend.expectOne({ method: 'POST', url: '/api/carts/c1/claim' }).flush(cart('mine', [line('merlot-s', 2)]));
+    backend.expectOne({ method: 'POST', url: '/api/v1/carts/c1/claim' }).flush(cart('mine', [line('merlot-s', 2)]));
     await settle();
 
     expect(storage.get('oreel-guest-cart')).toBeNull();
@@ -154,7 +154,7 @@ describe('CartStore', () => {
     user.set(ada);
     const store = start();
 
-    backend.expectOne('/api/me/cart').flush(cart('mine', [line('merlot-s', 1)]));
+    backend.expectOne('/api/v1/me/cart').flush(cart('mine', [line('merlot-s', 1)]));
     await settle();
 
     expect(store.subtotalCents()).toBe(19500);
@@ -166,7 +166,7 @@ describe('CartStore', () => {
   it('empties the bag view when the shopper signs out', async () => {
     user.set(ada);
     const store = start();
-    backend.expectOne('/api/me/cart').flush(cart('mine', [line('merlot-s', 1)]));
+    backend.expectOne('/api/v1/me/cart').flush(cart('mine', [line('merlot-s', 1)]));
     await settle();
 
     user.set(null);
@@ -179,11 +179,11 @@ describe('CartStore', () => {
   it('removes a line by setting its quantity to zero', async () => {
     storage.set('oreel-guest-cart', 'c1');
     const store = start();
-    backend.expectOne('/api/carts/c1').flush(cart('c1', [line('merlot-s', 1)]));
+    backend.expectOne('/api/v1/carts/c1').flush(cart('c1', [line('merlot-s', 1)]));
     await settle();
 
     const removed = store.setQty('merlot-s', 0);
-    const req = backend.expectOne({ method: 'PUT', url: '/api/carts/c1/lines/merlot-s' });
+    const req = backend.expectOne({ method: 'PUT', url: '/api/v1/carts/c1/lines/merlot-s' });
     expect(req.request.body).toEqual({ quantity: 0 });
     req.flush(cart('c1'));
     await removed;

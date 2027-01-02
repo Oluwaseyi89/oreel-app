@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using Oreel.Common.Http;
 using Oreel.Common.Security;
 using Oreel.Identity.Application;
 
@@ -9,12 +10,12 @@ public sealed record SessionResponse(UserProfileDto User, DateTimeOffset AccessT
 
 /// <summary>
 /// Carries the session in HttpOnly, Secure, SameSite=Strict cookies so page scripts can never read
-/// the tokens. The refresh token is scoped to /api/auth and only travels to sign-in endpoints.
+/// the tokens. The refresh token is scoped to /api/v1/auth and only travels to sign-in endpoints.
 /// </summary>
 public static class AuthCookies
 {
     private const string AccessPath = "/api";
-    private const string RefreshPath = "/api/auth";
+    private const string RefreshPath = $"{OreelApiRoutes.Prefix}/auth";
 
     public static SessionResponse Write(HttpResponse response, AuthResponse session)
     {

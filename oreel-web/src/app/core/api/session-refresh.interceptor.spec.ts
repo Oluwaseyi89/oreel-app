@@ -24,33 +24,33 @@ describe('sessionRefreshInterceptor', () => {
 
   it('refreshes an expired session once and retries the request', () => {
     let body: unknown;
-    http.get('/api/orders').subscribe((b) => (body = b));
+    http.get('/api/v1/orders').subscribe((b) => (body = b));
 
-    backend.expectOne('/api/orders').flush(null, { status: 401, statusText: 'Unauthorized' });
-    backend.expectOne({ method: 'POST', url: '/api/auth/refresh' }).flush({ user, accessTokenExpiresAt: '2026-12-15T00:00:00Z' });
-    backend.expectOne('/api/orders').flush({ items: [] });
+    backend.expectOne('/api/v1/orders').flush(null, { status: 401, statusText: 'Unauthorized' });
+    backend.expectOne({ method: 'POST', url: '/api/v1/auth/refresh' }).flush({ user, accessTokenExpiresAt: '2026-12-15T00:00:00Z' });
+    backend.expectOne('/api/v1/orders').flush({ items: [] });
 
     expect(body).toEqual({ items: [] });
     expect(auth.user()?.id).toBe('u1');
   });
 
   it('shares one refresh between concurrent failures', () => {
-    http.get('/api/orders').subscribe();
-    http.get('/api/me/wishlist').subscribe();
+    http.get('/api/v1/orders').subscribe();
+    http.get('/api/v1/me/wishlist').subscribe();
 
-    backend.expectOne('/api/orders').flush(null, { status: 401, statusText: 'Unauthorized' });
-    backend.expectOne('/api/me/wishlist').flush(null, { status: 401, statusText: 'Unauthorized' });
-    backend.expectOne('/api/auth/refresh').flush({ user, accessTokenExpiresAt: '2026-12-15T00:00:00Z' });
-    backend.expectOne('/api/orders').flush({});
-    backend.expectOne('/api/me/wishlist').flush([]);
+    backend.expectOne('/api/v1/orders').flush(null, { status: 401, statusText: 'Unauthorized' });
+    backend.expectOne('/api/v1/me/wishlist').flush(null, { status: 401, statusText: 'Unauthorized' });
+    backend.expectOne('/api/v1/auth/refresh').flush({ user, accessTokenExpiresAt: '2026-12-15T00:00:00Z' });
+    backend.expectOne('/api/v1/orders').flush({});
+    backend.expectOne('/api/v1/me/wishlist').flush([]);
   });
 
   it('signs out and surfaces the 401 when the session cannot be refreshed', () => {
     let error: HttpErrorResponse | undefined;
-    http.get('/api/orders').subscribe({ error: (e) => (error = e) });
+    http.get('/api/v1/orders').subscribe({ error: (e) => (error = e) });
 
-    backend.expectOne('/api/orders').flush(null, { status: 401, statusText: 'Unauthorized' });
-    backend.expectOne('/api/auth/refresh').flush({ code: 'identity.refresh_token_invalid' }, { status: 401, statusText: 'Unauthorized' });
+    backend.expectOne('/api/v1/orders').flush(null, { status: 401, statusText: 'Unauthorized' });
+    backend.expectOne('/api/v1/auth/refresh').flush({ code: 'identity.refresh_token_invalid' }, { status: 401, statusText: 'Unauthorized' });
 
     expect(error?.status).toBe(401);
     expect(auth.isSignedIn()).toBe(false);
@@ -58,9 +58,9 @@ describe('sessionRefreshInterceptor', () => {
 
   it('never tries to refresh the auth endpoints themselves', () => {
     let error: HttpErrorResponse | undefined;
-    http.post('/api/auth/login', {}).subscribe({ error: (e) => (error = e) });
+    http.post('/api/v1/auth/login', {}).subscribe({ error: (e) => (error = e) });
 
-    backend.expectOne('/api/auth/login').flush(null, { status: 401, statusText: 'Unauthorized' });
+    backend.expectOne('/api/v1/auth/login').flush(null, { status: 401, statusText: 'Unauthorized' });
 
     expect(error?.status).toBe(401);
   });

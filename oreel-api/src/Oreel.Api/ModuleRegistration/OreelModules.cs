@@ -1,5 +1,7 @@
+using Asp.Versioning;
 using Oreel.Catalog.Api;
 using Oreel.Catalog.Infrastructure;
+using Oreel.Common.Http;
 using Oreel.Identity.Api;
 using Oreel.Identity.Infrastructure;
 using Oreel.Notifications.Api;
@@ -31,7 +33,11 @@ public static class OreelModules
 
     public static IEndpointRouteBuilder MapOreelModules(this IEndpointRouteBuilder app)
     {
-        var api = app.MapGroup("/api");
+        var versions = app.NewApiVersionSet()
+            .HasApiVersion(new ApiVersion(OreelApiRoutes.CurrentMajorVersion, 0))
+            .ReportApiVersions()
+            .Build();
+        var api = app.MapGroup(OreelApiRoutes.Template).WithApiVersionSet(versions);
         api.MapIdentityEndpoints();
         api.MapCatalogEndpoints();
         api.MapSocialEndpoints();

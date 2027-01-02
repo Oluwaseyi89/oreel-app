@@ -54,7 +54,7 @@ describe('SavedStore', () => {
 
     user.set(ada);
     TestBed.tick();
-    backend.expectOne('/api/me/wishlist').flush([{ productId: 'x', slug: 'satin-slip-dress', name: '', brand: '', fromPriceCents: 0, silhouette: 'dress', tone: '#000' }]);
+    backend.expectOne('/api/v1/me/wishlist').flush([{ productId: 'x', slug: 'satin-slip-dress', name: '', brand: '', fromPriceCents: 0, silhouette: 'dress', tone: '#000' }]);
     await settle();
 
     expect(store.productIds()).toEqual(['satin-slip-dress']);
@@ -64,16 +64,16 @@ describe('SavedStore', () => {
   it('saves and unsaves products on the server', async () => {
     user.set(ada);
     const store = start();
-    backend.expectOne('/api/me/wishlist').flush([]);
+    backend.expectOne('/api/v1/me/wishlist').flush([]);
     await settle();
 
     const saved = store.toggleProduct('oud-rose-parfum');
     expect(store.isProductSaved('oud-rose-parfum')).toBe(true);
-    backend.expectOne({ method: 'PUT', url: '/api/me/wishlist/oud-rose-parfum' }).flush(null);
+    backend.expectOne({ method: 'PUT', url: '/api/v1/me/wishlist/oud-rose-parfum' }).flush(null);
     expect(await saved).toBe('saved');
 
     const removed = store.toggleProduct('oud-rose-parfum');
-    backend.expectOne({ method: 'DELETE', url: '/api/me/wishlist/oud-rose-parfum' }).flush(null);
+    backend.expectOne({ method: 'DELETE', url: '/api/v1/me/wishlist/oud-rose-parfum' }).flush(null);
     expect(await removed).toBe('removed');
     expect(store.productCount()).toBe(0);
   });
@@ -81,11 +81,11 @@ describe('SavedStore', () => {
   it('rolls back an optimistic save the server rejects', async () => {
     user.set(ada);
     const store = start();
-    backend.expectOne('/api/me/wishlist').flush([]);
+    backend.expectOne('/api/v1/me/wishlist').flush([]);
     await settle();
 
     const saving = store.togglePick('workwear');
-    backend.expectOne({ method: 'PUT', url: '/api/picks/workwear/save' }).flush(null, { status: 500, statusText: 'Error' });
+    backend.expectOne({ method: 'PUT', url: '/api/v1/picks/workwear/save' }).flush(null, { status: 500, statusText: 'Error' });
 
     await expect(saving).rejects.toBeTruthy();
     expect(store.isPickSaved('workwear')).toBe(false);
@@ -94,7 +94,7 @@ describe('SavedStore', () => {
   it('forgets saved items on sign-out', async () => {
     user.set(ada);
     const store = start();
-    backend.expectOne('/api/me/wishlist').flush([{ productId: 'x', slug: 'a', name: '', brand: '', fromPriceCents: 0, silhouette: 'dress', tone: '#000' }]);
+    backend.expectOne('/api/v1/me/wishlist').flush([{ productId: 'x', slug: 'a', name: '', brand: '', fromPriceCents: 0, silhouette: 'dress', tone: '#000' }]);
     await settle();
 
     user.set(null);

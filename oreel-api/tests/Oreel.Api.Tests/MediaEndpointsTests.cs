@@ -35,7 +35,7 @@ public class MediaEndpointsTests(OreelApiFactory factory)
         var admin = await factory.AdminAsync();
 
         // The name and declared type are deliberately wrong: the file's own bytes decide.
-        var response = await admin.PostAsync("/api/admin/catalog/media", Form(image, "upload.bin", "application/octet-stream"), TestContext.Current.CancellationToken);
+        var response = await admin.PostAsync("/api/v1/admin/catalog/media", Form(image, "upload.bin", "application/octet-stream"), TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var body = await response.ReadJsonAsync();
@@ -58,7 +58,7 @@ public class MediaEndpointsTests(OreelApiFactory factory)
         var admin = await factory.AdminAsync();
         var stored = factory.Storage.Objects.Count;
 
-        var response = await admin.PostAsync("/api/admin/catalog/media", Form(bytes), TestContext.Current.CancellationToken);
+        var response = await admin.PostAsync("/api/v1/admin/catalog/media", Form(bytes), TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(code, (await response.ReadJsonAsync()).ProblemCode());
@@ -72,7 +72,7 @@ public class MediaEndpointsTests(OreelApiFactory factory)
         var tooBig = new byte[MaxBytes + 1];
         Png.CopyTo(tooBig, 0);
 
-        var response = await admin.PostAsync("/api/admin/catalog/media", Form(tooBig), TestContext.Current.CancellationToken);
+        var response = await admin.PostAsync("/api/v1/admin/catalog/media", Form(tooBig), TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal("catalog.media.too_large", (await response.ReadJsonAsync()).ProblemCode());
@@ -84,8 +84,8 @@ public class MediaEndpointsTests(OreelApiFactory factory)
         var shopper = await factory.SignedInAsync();
         var anonymous = factory.BrowserClient();
 
-        var asShopper = await shopper.PostAsync("/api/admin/catalog/media", Form(Png), TestContext.Current.CancellationToken);
-        var asAnonymous = await anonymous.PostAsync("/api/admin/catalog/media", Form(Png), TestContext.Current.CancellationToken);
+        var asShopper = await shopper.PostAsync("/api/v1/admin/catalog/media", Form(Png), TestContext.Current.CancellationToken);
+        var asAnonymous = await anonymous.PostAsync("/api/v1/admin/catalog/media", Form(Png), TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.Forbidden, asShopper.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, asAnonymous.StatusCode);
@@ -98,7 +98,7 @@ public class MediaEndpointsTests(OreelApiFactory factory)
             builder.ConfigureTestServices(services => services.AddSingleton<IObjectStorage, UnavailableObjectStorage>()));
         var admin = await unconfigured.AdminAsync();
 
-        var response = await admin.PostAsync("/api/admin/catalog/media", Form(Png), TestContext.Current.CancellationToken);
+        var response = await admin.PostAsync("/api/v1/admin/catalog/media", Form(Png), TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         Assert.Equal("storage.not_configured", (await response.ReadJsonAsync()).ProblemCode());

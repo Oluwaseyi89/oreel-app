@@ -13,18 +13,18 @@ public class NotificationsEndpointsTests(OreelApiFactory factory)
     {
         var shopper = await factory.SignedInAsync();
 
-        var inbox = await (await shopper.GetAsync("/api/me/notifications", Ct)).ReadJsonAsync();
+        var inbox = await (await shopper.GetAsync("/api/v1/me/notifications", Ct)).ReadJsonAsync();
         Assert.Equal(1, inbox.GetProperty("unread").GetInt32());
         var welcome = inbox.GetProperty("page").GetProperty("items")[0];
         Assert.Equal("Welcome", welcome.GetProperty("kind").GetString());
 
-        var read = await shopper.PostAsync($"/api/me/notifications/{welcome.GetProperty("id").GetGuid()}/read", null, Ct);
+        var read = await shopper.PostAsync($"/api/v1/me/notifications/{welcome.GetProperty("id").GetGuid()}/read", null, Ct);
         Assert.Equal(HttpStatusCode.NoContent, read.StatusCode);
-        Assert.Equal(0, (await (await shopper.GetAsync("/api/me/notifications", Ct)).ReadJsonAsync()).GetProperty("unread").GetInt32());
+        Assert.Equal(0, (await (await shopper.GetAsync("/api/v1/me/notifications", Ct)).ReadJsonAsync()).GetProperty("unread").GetInt32());
 
         var stranger = await factory.SignedInAsync();
         Assert.Equal(HttpStatusCode.NotFound,
-            (await stranger.PostAsync($"/api/me/notifications/{welcome.GetProperty("id").GetGuid()}/read", null, Ct)).StatusCode);
+            (await stranger.PostAsync($"/api/v1/me/notifications/{welcome.GetProperty("id").GetGuid()}/read", null, Ct)).StatusCode);
     }
 
     [Fact]
@@ -41,6 +41,6 @@ public class NotificationsEndpointsTests(OreelApiFactory factory)
     [Fact]
     public async Task Inbox_requires_sign_in()
     {
-        Assert.Equal(HttpStatusCode.Unauthorized, (await factory.CreateClient().GetAsync("/api/me/notifications", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await factory.CreateClient().GetAsync("/api/v1/me/notifications", Ct)).StatusCode);
     }
 }

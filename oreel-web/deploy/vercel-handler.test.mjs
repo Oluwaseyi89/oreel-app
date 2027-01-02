@@ -24,7 +24,7 @@ describe('Vercel function', () => {
     // Stands in for oreel-api on Render.
     upstream = createServer((req, res) => {
       seen.push({ url: req.url, csrf: req.headers['x-oreel-csrf'], forwardedFor: req.headers['x-forwarded-for'] });
-      if (req.url === '/api/auth/login') {
+      if (req.url === '/api/v1/auth/login') {
         res.setHeader('set-cookie', ['oreel_at=a; Path=/api; Secure; HttpOnly; SameSite=Strict', 'oreel_rt=r; Path=/api/auth; Secure; HttpOnly; SameSite=Strict']);
         res.setHeader('content-type', 'application/json');
         return res.end('{"user":{"displayName":"Ada"}}');
@@ -59,7 +59,7 @@ describe('Vercel function', () => {
   });
 
   it('proxies /api to oreel-api and passes the session cookies through', async () => {
-    const res = await fetch(`${base}/api/auth/login`, {
+    const res = await fetch(`${base}/api/v1/auth/login`, {
       method: 'POST',
       headers: { host: 'oreel-web.vercel.app', 'content-type': 'application/json', 'x-oreel-csrf': '1' },
       body: '{"email":"a@oreel.test","password":"x"}',
@@ -68,14 +68,14 @@ describe('Vercel function', () => {
     assert.equal(res.status, 200);
     assert.deepEqual((await res.json()).user, { displayName: 'Ada' });
     assert.equal(res.headers.getSetCookie().length, 2);
-    assert.ok(seen.some((r) => r.url === '/api/auth/login' && r.csrf === '1'));
+    assert.ok(seen.some((r) => r.url === '/api/v1/auth/login' && r.csrf === '1'));
   });
 
   it("forwards the visitor address Vercel reports, not one the browser made up", async () => {
-    await fetch(`${base}/api/auth/me-address-check`, {
+    await fetch(`${base}/api/v1/auth/me-address-check`, {
       headers: { 'x-real-ip': '198.51.100.7', 'x-forwarded-for': '6.6.6.6' },
     });
 
-    assert.equal(seen.find((r) => r.url === '/api/auth/me-address-check')?.forwardedFor, '198.51.100.7');
+    assert.equal(seen.find((r) => r.url === '/api/v1/auth/me-address-check')?.forwardedFor, '198.51.100.7');
   });
 });

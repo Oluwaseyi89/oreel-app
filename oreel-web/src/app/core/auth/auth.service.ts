@@ -3,6 +3,7 @@ import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import { Observable, catchError, finalize, firstValueFrom, map, of, shareReplay } from 'rxjs';
 import { SessionResponse, UserProfileDto } from '../api/api.models';
+import { apiPath } from '../api/api-paths';
 
 export type UserProfile = UserProfileDto;
 
@@ -38,7 +39,7 @@ export class AuthService {
     }
 
     this.restoring ??= firstValueFrom(
-      this.http.get<UserProfile>('/api/me').pipe(
+      this.http.get<UserProfile>(apiPath('me')).pipe(
         catchError(() => of(null)),
         map((user) => {
           this.current.set(user);
@@ -51,17 +52,17 @@ export class AuthService {
   }
 
   async login(email: string, password: string): Promise<UserProfile> {
-    return this.start(this.http.post<SessionResponse>('/api/auth/login', { email, password }));
+    return this.start(this.http.post<SessionResponse>(apiPath('auth/login'), { email, password }));
   }
 
   async register(displayName: string, email: string, password: string): Promise<UserProfile> {
-    return this.start(this.http.post<SessionResponse>('/api/auth/register', { displayName, email, password }));
+    return this.start(this.http.post<SessionResponse>(apiPath('auth/register'), { displayName, email, password }));
   }
 
   /** Ends the session server-side (revoking the refresh token) and always clears it locally. */
   async logout(): Promise<void> {
     try {
-      await firstValueFrom(this.http.post('/api/auth/logout', null));
+      await firstValueFrom(this.http.post(apiPath('auth/logout'), null));
     } catch {
       /* the cookies expire on their own; the local session ends regardless */
     }
@@ -69,7 +70,7 @@ export class AuthService {
   }
 
   async updateProfile(changes: ProfileChanges): Promise<UserProfile> {
-    const user = await firstValueFrom(this.http.patch<UserProfile>('/api/me', changes));
+    const user = await firstValueFrom(this.http.patch<UserProfile>(apiPath('me'), changes));
     this.current.set(user);
     return user;
   }
@@ -79,7 +80,7 @@ export class AuthService {
    * expired calls rotates the refresh token only once.
    */
   refreshSession(): Observable<boolean> {
-    this.refreshing ??= this.http.post<SessionResponse>('/api/auth/refresh', null).pipe(
+    this.refreshing ??= this.http.post<SessionResponse>(apiPath('auth/refresh'), null).pipe(
       map((session) => {
         this.current.set(session.user);
         return true;

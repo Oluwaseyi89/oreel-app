@@ -23,15 +23,15 @@ public class DemoCatalogSeederTests(OreelApiFactory factory)
         Assert.Equal(0, second.PicksCreated);
 
         var client = factory.CreateClient();
-        var dress = await (await client.GetAsync("/api/catalog/products/satin-slip-dress", Ct)).ReadJsonAsync();
+        var dress = await (await client.GetAsync("/api/v1/catalog/products/satin-slip-dress", Ct)).ReadJsonAsync();
         Assert.Equal("Maison Arlo", dress.GetProperty("brand").GetString());
         Assert.Equal(3 * 5, dress.GetProperty("variants").GetArrayLength());
 
-        var perfume = await (await client.GetAsync("/api/catalog/products/oud-rose-parfum", Ct)).ReadJsonAsync();
+        var perfume = await (await client.GetAsync("/api/v1/catalog/products/oud-rose-parfum", Ct)).ReadJsonAsync();
         var prices = perfume.GetProperty("variants").EnumerateArray().Select(v => v.GetProperty("priceCents").GetInt64()).Distinct().Count();
         Assert.True(prices > 1, "volume-specific prices are seeded");
 
-        var pick = await (await client.GetAsync("/api/picks/date-night-glam", Ct)).ReadJsonAsync();
+        var pick = await (await client.GetAsync("/api/v1/picks/date-night-glam", Ct)).ReadJsonAsync();
         Assert.Equal("zainab.glam", pick.GetProperty("curatorHandle").GetString());
         Assert.Equal(4, pick.GetProperty("products").GetArrayLength());
     }

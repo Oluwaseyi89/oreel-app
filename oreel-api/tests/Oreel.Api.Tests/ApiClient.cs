@@ -36,11 +36,11 @@ internal static class ApiClient
     {
         displayName ??= $"Shopper {Guid.NewGuid():N}"[..16];
         var client = factory.BrowserClient();
-        var response = await client.PostAsJsonAsync("/api/auth/register",
+        var response = await client.PostAsJsonAsync("/api/v1/auth/register",
             new { email = email ?? $"shopper-{Guid.NewGuid():N}@oreel.test", password = "s3cret-pass", displayName });
         if (!response.IsSuccessStatusCode)
         {
-            response = await client.PostAsJsonAsync("/api/auth/login", new { email, password = "s3cret-pass" });
+            response = await client.PostAsJsonAsync("/api/v1/auth/login", new { email, password = "s3cret-pass" });
         }
 
         // The session lives in HttpOnly cookies held by the client's cookie jar.
@@ -56,7 +56,7 @@ internal static class ApiClient
         this HttpClient admin, string category, params (string Size, long PriceCents, int Stock)[] variants)
     {
         var name = $"Test product {Guid.NewGuid():N}"[..24];
-        var created = await (await admin.PostAsJsonAsync("/api/admin/catalog/products", new
+        var created = await (await admin.PostAsJsonAsync("/api/v1/admin/catalog/products", new
         {
             name,
             brand = "Maison Test",
@@ -68,11 +68,11 @@ internal static class ApiClient
         })).ReadJsonAsync();
         var slug = created.GetProperty("slug").GetString()!;
 
-        (await admin.PostAsJsonAsync($"/api/admin/catalog/products/{slug}/colors", new { name = "Original", hex = "#D9A441" })).EnsureSuccessStatusCode();
+        (await admin.PostAsJsonAsync($"/api/v1/admin/catalog/products/{slug}/colors", new { name = "Original", hex = "#D9A441" })).EnsureSuccessStatusCode();
         var ids = new Dictionary<string, Guid>();
         foreach (var (size, price, stock) in variants)
         {
-            var variant = await (await admin.PostAsJsonAsync($"/api/admin/catalog/products/{slug}/variants", new
+            var variant = await (await admin.PostAsJsonAsync($"/api/v1/admin/catalog/products/{slug}/variants", new
             {
                 sku = $"{slug}-{size}".Replace(" ", string.Empty).ToUpperInvariant(),
                 color = "Original",
@@ -83,7 +83,7 @@ internal static class ApiClient
             ids[size] = variant.GetProperty("id").GetGuid();
         }
 
-        (await admin.PostAsync($"/api/admin/catalog/products/{slug}/publish", null)).EnsureSuccessStatusCode();
+        (await admin.PostAsync($"/api/v1/admin/catalog/products/{slug}/publish", null)).EnsureSuccessStatusCode();
         return (slug, ids);
     }
 }

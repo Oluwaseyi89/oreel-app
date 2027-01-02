@@ -55,7 +55,7 @@ describe('OrdersStore', () => {
 
   it("loads the shopper's orders as view models", async () => {
     const loaded = store.load();
-    backend.expectOne('/api/orders?page=1&pageSize=50').flush({ items: [dto('OR1')], page: 1, pageSize: 50, totalCount: 1, totalPages: 1 });
+    backend.expectOne('/api/v1/orders?page=1&pageSize=50').flush({ items: [dto('OR1')], page: 1, pageSize: 50, totalCount: 1, totalPages: 1 });
     await loaded;
 
     const [order] = store.orders();
@@ -69,11 +69,11 @@ describe('OrdersStore', () => {
 
   it('cancels an order and shows its new state', async () => {
     const loaded = store.load();
-    backend.expectOne('/api/orders?page=1&pageSize=50').flush({ items: [dto('OR1', 'PaymentProcessing')], page: 1, pageSize: 50, totalCount: 1, totalPages: 1 });
+    backend.expectOne('/api/v1/orders?page=1&pageSize=50').flush({ items: [dto('OR1', 'PaymentProcessing')], page: 1, pageSize: 50, totalCount: 1, totalPages: 1 });
     await loaded;
 
     const cancelled = store.cancel('OR1');
-    backend.expectOne({ method: 'POST', url: '/api/orders/OR1/cancel' }).flush(dto('OR1', 'Cancelled'));
+    backend.expectOne({ method: 'POST', url: '/api/v1/orders/OR1/cancel' }).flush(dto('OR1', 'Cancelled'));
     await cancelled;
 
     expect(store.orders()[0].status).toBe('Cancelled');

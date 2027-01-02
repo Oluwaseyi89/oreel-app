@@ -27,7 +27,7 @@ describe('CurrencyService', () => {
 
   it('converts with the live exchange rates from the API', async () => {
     const loaded = currency.loadRates();
-    backend.expectOne('/api/fx-rates').flush([
+    backend.expectOne('/api/v1/fx-rates').flush([
       { currency: 'USD', ratePerUsd: 1, updatedAt: '2026-12-15T00:00:00Z' },
       { currency: 'NGN', ratePerUsd: 1600, updatedAt: '2026-12-15T00:00:00Z' },
     ]);
@@ -39,7 +39,7 @@ describe('CurrencyService', () => {
 
   it('keeps the built-in rates when the API is unreachable', async () => {
     const loaded = currency.loadRates();
-    backend.expectOne('/api/fx-rates').error(new ProgressEvent('offline'));
+    backend.expectOne('/api/v1/fx-rates').error(new ProgressEvent('offline'));
     await loaded;
 
     expect(currency.rate('NGN')).toBe(1550);

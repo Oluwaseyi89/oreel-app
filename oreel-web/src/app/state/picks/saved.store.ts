@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { ProductSummaryDto } from '../../core/api/api.models';
 import { AuthService } from '../../core/auth/auth.service';
 import { PickRepository } from '../../core/data/repositories';
+import { apiPath } from '../../core/api/api-paths';
 
 export type SaveOutcome = 'saved' | 'removed' | 'sign-in-required';
 
@@ -45,11 +46,11 @@ export class SavedStore {
   }
 
   toggleProduct(slug: string): Promise<SaveOutcome> {
-    return this.toggle(this.products, slug, `/api/me/wishlist/${slug}`);
+    return this.toggle(this.products, slug, apiPath(`me/wishlist/${slug}`));
   }
 
   togglePick(slug: string): Promise<SaveOutcome> {
-    return this.toggle(this.savedPicks, slug, `/api/picks/${slug}/save`);
+    return this.toggle(this.savedPicks, slug, apiPath(`picks/${slug}/save`));
   }
 
   private async toggle(list: WritableSignal<string[]>, slug: string, url: string): Promise<SaveOutcome> {
@@ -68,7 +69,7 @@ export class SavedStore {
   private async load(): Promise<void> {
     try {
       const [wishlist] = await Promise.all([
-        firstValueFrom(this.http.get<ProductSummaryDto[]>('/api/me/wishlist')),
+        firstValueFrom(this.http.get<ProductSummaryDto[]>(apiPath('me/wishlist'))),
         this.picks.load(),
       ]);
       this.products.set(wishlist.map((p) => p.slug));
