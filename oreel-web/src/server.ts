@@ -8,9 +8,10 @@ import express from 'express';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import type { ReadableStream as WebReadableStream } from 'node:stream/web';
+import { serverApiOrigin } from './app/core/api/server-api-origin';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
-const apiOrigin = process.env['OREEL_API_URL'] ?? 'http://localhost:5080';
+const apiOrigin = serverApiOrigin(process.env);
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
