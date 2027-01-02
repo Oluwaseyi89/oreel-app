@@ -5,7 +5,7 @@ namespace Oreel.Catalog.Infrastructure;
 
 public sealed class CatalogDbContext(DbContextOptions<CatalogDbContext> options) : DbContext(options)
 {
-    public const string Schema = "catalog";
+    public const string Schema = "oreel_catalog";
 
     public DbSet<Department> Departments => Set<Department>();
     public DbSet<Category> Categories => Set<Category>();
