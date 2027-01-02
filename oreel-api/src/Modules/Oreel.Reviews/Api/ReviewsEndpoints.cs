@@ -19,7 +19,7 @@ public static class ReviewsEndpoints
 
         reviews.MapPost(string.Empty, async (string slug, SubmitReviewCommand command, ICurrentUser user, SubmitReview submit, CancellationToken ct) =>
             (await submit.HandleAsync(new ReviewAuthor(user.Id, user.DisplayName ?? string.Empty), slug, command, ct))
-                .ToHttpResult(review => TypedResults.Created($"/api/catalog/products/{slug}/reviews/{review.Id}", review)))
+                .ToHttpResult(review => TypedResults.Created($"{OreelApiRoutes.Prefix}/catalog/products/{slug}/reviews/{review.Id}", review)))
             .RequireAuthorization();
 
         return api;
