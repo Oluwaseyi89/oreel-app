@@ -21,12 +21,12 @@ describe('HttpProductRepository', () => {
   it('loads departments and every page of products', async () => {
     const loaded = repo.load();
 
-    backend.expectOne('/api/catalog/departments').flush([
+    backend.expectOne('/api/v1/catalog/departments').flush([
       { slug: 'fragrance', label: 'Fragrance', tagline: '', silhouette: 'perfume', tone: '#000', colorLabel: 'Edition', sizeLabel: 'Volume', detailsLabel: '', returnsNote: '', returnWindowDays: 30, categories: [{ slug: 'perfume', label: 'Perfume', silhouette: 'perfume', tone: '#000' }] },
     ]);
-    backend.expectOne('/api/catalog/products?page=1&pageSize=100').flush(page([perfumeDto], 1, 2));
+    backend.expectOne('/api/v1/catalog/products?page=1&pageSize=100').flush(page([perfumeDto], 1, 2));
     await Promise.resolve();
-    backend.expectOne('/api/catalog/products?page=2&pageSize=100').flush(page([{ ...perfumeDto, id: 'p2', slug: 'second' }], 2, 2));
+    backend.expectOne('/api/v1/catalog/products?page=2&pageSize=100').flush(page([{ ...perfumeDto, id: 'p2', slug: 'second' }], 2, 2));
     await loaded;
 
     expect(repo.all().map((p) => p.id)).toEqual(['oud-rose-parfum', 'second']);
@@ -43,7 +43,7 @@ describe('HttpPickRepository', () => {
     const backend = TestBed.inject(HttpTestingController);
 
     const loaded = repo.load();
-    backend.expectOne('/api/picks?page=1&pageSize=100').flush(
+    backend.expectOne('/api/v1/picks?page=1&pageSize=100').flush(
       page([{ id: 'p', slug: 'date-night-glam', title: 'Date night', curator: 'Z', curatorHandle: 'z', mood: 'Beauty', saves: 3, savedByMe: false, products: [] }], 1, 1),
     );
     await loaded;
