@@ -1,4 +1,5 @@
 import { InjectionToken } from '@angular/core';
+import { API_BASE } from './api-paths';
 
 /**
  * Where oreel-api lives. Empty in the browser: the app calls same-origin /api, which the dev server
@@ -14,7 +15,7 @@ export function isApiUrl(url: string): boolean {
 
 /** True for sign-in, refresh and sign-out calls, which must never trigger a session refresh. */
 export function isAuthUrl(url: string): boolean {
-  return pathOf(url).startsWith('/api/auth/');
+  return pathOf(url).startsWith(`${API_BASE}/auth/`);
 }
 
 function pathOf(url: string): string {
