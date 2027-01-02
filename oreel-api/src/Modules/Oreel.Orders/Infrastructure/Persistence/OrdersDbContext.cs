@@ -5,7 +5,7 @@ namespace Oreel.Orders.Infrastructure;
 
 public sealed class OrdersDbContext(DbContextOptions<OrdersDbContext> options) : DbContext(options)
 {
-    public const string Schema = "orders";
+    public const string Schema = "oreel_orders";
 
     public DbSet<Cart> Carts => Set<Cart>();
     public DbSet<Order> Orders => Set<Order>();
