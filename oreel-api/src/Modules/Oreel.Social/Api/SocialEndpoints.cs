@@ -25,7 +25,7 @@ public static class SocialEndpoints
             {
                 var curator = new Curator(user.Id, user.DisplayName ?? "Oreel shopper", user.Handle ?? "shopper");
                 return (await handler.HandleAsync(curator, command, ct))
-                    .ToHttpResult(pick => TypedResults.Created($"/api/picks/{pick.Slug}", pick));
+                    .ToHttpResult(pick => TypedResults.Created($"{OreelApiRoutes.Prefix}/picks/{pick.Slug}", pick));
             })
             .RequireAuthorization();
 
