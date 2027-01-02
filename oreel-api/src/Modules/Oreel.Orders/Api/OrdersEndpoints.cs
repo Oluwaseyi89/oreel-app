@@ -38,7 +38,7 @@ public static class OrdersEndpoints
         carts.MapPost(string.Empty, async (ICurrentUser user, CartService carts, CancellationToken ct) =>
         {
             var cart = await carts.CreateAsync(user.IdOrNull, ct);
-            return TypedResults.Created($"/api/carts/{cart.Id}", cart);
+            return TypedResults.Created($"{OreelApiRoutes.Prefix}/carts/{cart.Id}", cart);
         });
 
         carts.MapGet("/{cartId:guid}", async (Guid cartId, ICurrentUser user, CartService carts, CancellationToken ct) =>
@@ -68,7 +68,7 @@ public static class OrdersEndpoints
             (await checkout.HandleAsync(
                 new CheckoutCustomer(user.Id, user.Email ?? string.Empty),
                 new CheckoutCommand(request.CartId, request.ShippingAddress, request.Currency, request.PaymentMethod),
-                ct)).ToHttpResult(result => TypedResults.Created($"/api/orders/{result.Order.Number}", result)))
+                ct)).ToHttpResult(result => TypedResults.Created($"{OreelApiRoutes.Prefix}/orders/{result.Order.Number}", result)))
             .WithTags("Checkout")
             .RequireAuthorization();
 
