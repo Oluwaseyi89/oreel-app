@@ -26,7 +26,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
             foreach (var (currency, rate) in Rates)
             {
                 migrationBuilder.InsertData(
-                    schema: "orders",
+                    schema: "oreel_orders",
                     table: "fx_rates",
                     columns: ["currency", "rate_per_usd", "updated_at"],
                     values: [currency, rate, SeededAt]);
@@ -38,7 +38,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
         {
             foreach (var (currency, _) in Rates)
             {
-                migrationBuilder.DeleteData(schema: "orders", table: "fx_rates", keyColumn: "currency", keyValue: currency);
+                migrationBuilder.DeleteData(schema: "oreel_orders", table: "fx_rates", keyColumn: "currency", keyValue: currency);
             }
         }
     }

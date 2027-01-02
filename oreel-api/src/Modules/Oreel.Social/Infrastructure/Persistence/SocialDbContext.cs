@@ -5,7 +5,7 @@ namespace Oreel.Social.Infrastructure;
 
 public sealed class SocialDbContext(DbContextOptions<SocialDbContext> options) : DbContext(options)
 {
-    public const string Schema = "social";
+    public const string Schema = "oreel_social";
 
     public DbSet<Pick> Picks => Set<Pick>();
     public DbSet<PickSave> PickSaves => Set<PickSave>();

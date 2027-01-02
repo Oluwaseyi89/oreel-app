@@ -17,7 +17,7 @@ namespace Oreel.Payments.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("payments")
+                .HasDefaultSchema("oreel_payments")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -116,7 +116,7 @@ namespace Oreel.Payments.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_payments_provider_provider_reference");
 
-                    b.ToTable("payments", "payments");
+                    b.ToTable("payments", "oreel_payments");
                 });
 
             modelBuilder.Entity("Oreel.Payments.Infrastructure.ProcessedWebhook", b =>
@@ -138,7 +138,7 @@ namespace Oreel.Payments.Infrastructure.Persistence.Migrations
                     b.HasKey("Provider", "EventId")
                         .HasName("pk_processed_webhooks");
 
-                    b.ToTable("processed_webhooks", "payments");
+                    b.ToTable("processed_webhooks", "oreel_payments");
                 });
 #pragma warning restore 612, 618
         }

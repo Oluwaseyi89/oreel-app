@@ -17,7 +17,7 @@ namespace Oreel.Notifications.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("notifications")
+                .HasDefaultSchema("oreel_notifications")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -113,7 +113,7 @@ namespace Oreel.Notifications.Infrastructure.Persistence.Migrations
                     b.HasIndex("UserId", "CreatedAt")
                         .HasDatabaseName("ix_notifications_user_id_created_at");
 
-                    b.ToTable("notifications", "notifications");
+                    b.ToTable("notifications", "oreel_notifications");
                 });
 #pragma warning restore 612, 618
         }

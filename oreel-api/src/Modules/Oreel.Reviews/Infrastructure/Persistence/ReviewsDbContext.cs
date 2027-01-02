@@ -5,7 +5,7 @@ namespace Oreel.Reviews.Infrastructure;
 
 public sealed class ReviewsDbContext(DbContextOptions<ReviewsDbContext> options) : DbContext(options)
 {
-    public const string Schema = "reviews";
+    public const string Schema = "oreel_reviews";
 
     public DbSet<Review> Reviews => Set<Review>();
 

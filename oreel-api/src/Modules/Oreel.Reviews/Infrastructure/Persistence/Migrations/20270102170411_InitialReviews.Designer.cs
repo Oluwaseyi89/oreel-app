@@ -12,7 +12,7 @@ using Oreel.Reviews.Infrastructure;
 namespace Oreel.Reviews.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(ReviewsDbContext))]
-    [Migration("20261212175806_InitialReviews")]
+    [Migration("20270102170411_InitialReviews")]
     partial class InitialReviews
     {
         /// <inheritdoc />
@@ -20,7 +20,7 @@ namespace Oreel.Reviews.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("reviews")
+                .HasDefaultSchema("oreel_reviews")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -83,7 +83,7 @@ namespace Oreel.Reviews.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_reviews_product_id_user_id");
 
-                    b.ToTable("reviews", "reviews", t =>
+                    b.ToTable("reviews", "oreel_reviews", t =>
                         {
                             t.HasCheckConstraint("ck_reviews_rating", "rating BETWEEN 1 AND 5");
                         });

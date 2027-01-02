@@ -54,7 +54,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
             for (var i = 0; i < Departments.GetLength(0); i++)
             {
                 migrationBuilder.InsertData(
-                    schema: "catalog",
+                    schema: "oreel_catalog",
                     table: "departments",
                     columns: ["id", "slug", "label", "tagline", "silhouette", "tone", "labels_color", "labels_size", "labels_details", "returns_window_days", "returns_note", "sort_order", "created_at"],
                     values: [Departments[i, 0], Departments[i, 1], Departments[i, 2], Departments[i, 3], Departments[i, 4], Departments[i, 5], Departments[i, 6], Departments[i, 7], Departments[i, 8], Departments[i, 9], Departments[i, 10], Departments[i, 11], SeededAt]);
@@ -63,7 +63,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
             for (var i = 0; i < Categories.GetLength(0); i++)
             {
                 migrationBuilder.InsertData(
-                    schema: "catalog",
+                    schema: "oreel_catalog",
                     table: "categories",
                     columns: ["id", "slug", "department_id", "label", "silhouette", "tone", "sort_order", "created_at"],
                     values: [CategoryId((int)Categories[i, 0]), Categories[i, 1], Categories[i, 2], Categories[i, 3], Categories[i, 4], Categories[i, 5], Categories[i, 6], SeededAt]);
@@ -75,12 +75,12 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
         {
             for (var i = 0; i < Categories.GetLength(0); i++)
             {
-                migrationBuilder.DeleteData(schema: "catalog", table: "categories", keyColumn: "id", keyValue: CategoryId((int)Categories[i, 0]));
+                migrationBuilder.DeleteData(schema: "oreel_catalog", table: "categories", keyColumn: "id", keyValue: CategoryId((int)Categories[i, 0]));
             }
 
             for (var i = 0; i < Departments.GetLength(0); i++)
             {
-                migrationBuilder.DeleteData(schema: "catalog", table: "departments", keyColumn: "id", keyValue: Departments[i, 0]);
+                migrationBuilder.DeleteData(schema: "oreel_catalog", table: "departments", keyColumn: "id", keyValue: Departments[i, 0]);
             }
         }
     }

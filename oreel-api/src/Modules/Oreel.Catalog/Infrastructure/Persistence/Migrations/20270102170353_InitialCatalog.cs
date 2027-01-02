@@ -13,11 +13,11 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "catalog");
+                name: "oreel_catalog");
 
             migrationBuilder.CreateTable(
                 name: "brands",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -33,7 +33,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "departments",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -58,7 +58,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "categories",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -77,7 +77,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                     table.ForeignKey(
                         name: "fk_categories_departments_department_id",
                         column: x => x.department_id,
-                        principalSchema: "catalog",
+                        principalSchema: "oreel_catalog",
                         principalTable: "departments",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
@@ -85,7 +85,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "products",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -113,14 +113,14 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                     table.ForeignKey(
                         name: "fk_products_brands_brand_id",
                         column: x => x.brand_id,
-                        principalSchema: "catalog",
+                        principalSchema: "oreel_catalog",
                         principalTable: "brands",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "fk_products_categories_category_id",
                         column: x => x.category_id,
-                        principalSchema: "catalog",
+                        principalSchema: "oreel_catalog",
                         principalTable: "categories",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
@@ -128,7 +128,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "product_variants",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -153,7 +153,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                     table.ForeignKey(
                         name: "fk_product_variants_products_product_id",
                         column: x => x.product_id,
-                        principalSchema: "catalog",
+                        principalSchema: "oreel_catalog",
                         principalTable: "products",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Cascade);
@@ -161,7 +161,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "stock_reservations",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -178,7 +178,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                     table.ForeignKey(
                         name: "fk_stock_reservations_product_variants_variant_id",
                         column: x => x.variant_id,
-                        principalSchema: "catalog",
+                        principalSchema: "oreel_catalog",
                         principalTable: "product_variants",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Restrict);
@@ -186,86 +186,86 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "ix_brands_slug",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "brands",
                 column: "slug",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_categories_department_id",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "categories",
                 column: "department_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_categories_slug",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "categories",
                 column: "slug",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_departments_slug",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "departments",
                 column: "slug",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_product_variants_product_id_color_name_size",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "product_variants",
                 columns: new[] { "product_id", "color_name", "size" },
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_product_variants_sku",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "product_variants",
                 column: "sku",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_products_brand_id",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "products",
                 column: "brand_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_products_category_id",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "products",
                 column: "category_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_products_from_price_cents",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "products",
                 column: "from_price_cents");
 
             migrationBuilder.CreateIndex(
                 name: "ix_products_slug",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "products",
                 column: "slug",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_products_status_category_id",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "products",
                 columns: new[] { "status", "category_id" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_stock_reservations_order_id_variant_id",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "stock_reservations",
                 columns: new[] { "order_id", "variant_id" },
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_stock_reservations_variant_id",
-                schema: "catalog",
+                schema: "oreel_catalog",
                 table: "stock_reservations",
                 column: "variant_id");
         }
@@ -275,27 +275,27 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "stock_reservations",
-                schema: "catalog");
+                schema: "oreel_catalog");
 
             migrationBuilder.DropTable(
                 name: "product_variants",
-                schema: "catalog");
+                schema: "oreel_catalog");
 
             migrationBuilder.DropTable(
                 name: "products",
-                schema: "catalog");
+                schema: "oreel_catalog");
 
             migrationBuilder.DropTable(
                 name: "brands",
-                schema: "catalog");
+                schema: "oreel_catalog");
 
             migrationBuilder.DropTable(
                 name: "categories",
-                schema: "catalog");
+                schema: "oreel_catalog");
 
             migrationBuilder.DropTable(
                 name: "departments",
-                schema: "catalog");
+                schema: "oreel_catalog");
         }
     }
 }

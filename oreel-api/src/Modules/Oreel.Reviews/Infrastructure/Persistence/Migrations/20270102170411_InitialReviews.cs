@@ -12,11 +12,11 @@ namespace Oreel.Reviews.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "reviews");
+                name: "oreel_reviews");
 
             migrationBuilder.CreateTable(
                 name: "reviews",
-                schema: "reviews",
+                schema: "oreel_reviews",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -38,13 +38,13 @@ namespace Oreel.Reviews.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "ix_reviews_product_id_created_at",
-                schema: "reviews",
+                schema: "oreel_reviews",
                 table: "reviews",
                 columns: new[] { "product_id", "created_at" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_reviews_product_id_user_id",
-                schema: "reviews",
+                schema: "oreel_reviews",
                 table: "reviews",
                 columns: new[] { "product_id", "user_id" },
                 unique: true);
@@ -55,7 +55,7 @@ namespace Oreel.Reviews.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "reviews",
-                schema: "reviews");
+                schema: "oreel_reviews");
         }
     }
 }

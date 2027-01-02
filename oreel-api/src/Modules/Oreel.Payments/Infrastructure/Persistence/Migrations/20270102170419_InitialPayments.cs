@@ -12,11 +12,11 @@ namespace Oreel.Payments.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "payments");
+                name: "oreel_payments");
 
             migrationBuilder.CreateTable(
                 name: "payments",
-                schema: "payments",
+                schema: "oreel_payments",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -43,7 +43,7 @@ namespace Oreel.Payments.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "processed_webhooks",
-                schema: "payments",
+                schema: "oreel_payments",
                 columns: table => new
                 {
                     provider = table.Column<string>(type: "character varying(32)", maxLength: 32, nullable: false),
@@ -57,13 +57,13 @@ namespace Oreel.Payments.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "ix_payments_order_id",
-                schema: "payments",
+                schema: "oreel_payments",
                 table: "payments",
                 column: "order_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_payments_provider_provider_reference",
-                schema: "payments",
+                schema: "oreel_payments",
                 table: "payments",
                 columns: new[] { "provider", "provider_reference" },
                 unique: true);
@@ -74,11 +74,11 @@ namespace Oreel.Payments.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "payments",
-                schema: "payments");
+                schema: "oreel_payments");
 
             migrationBuilder.DropTable(
                 name: "processed_webhooks",
-                schema: "payments");
+                schema: "oreel_payments");
         }
     }
 }

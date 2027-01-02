@@ -13,7 +13,7 @@ using Oreel.Identity.Infrastructure;
 namespace Oreel.Identity.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(AccountsDbContext))]
-    [Migration("20261212171837_InitialIdentity")]
+    [Migration("20270102170321_InitialIdentity")]
     partial class InitialIdentity
     {
         /// <inheritdoc />
@@ -21,7 +21,7 @@ namespace Oreel.Identity.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("identity")
+                .HasDefaultSchema("oreel_identity")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -80,7 +80,7 @@ namespace Oreel.Identity.Infrastructure.Persistence.Migrations
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_refresh_tokens_user_id");
 
-                    b.ToTable("refresh_tokens", "identity");
+                    b.ToTable("refresh_tokens", "oreel_identity");
                 });
 
             modelBuilder.Entity("Oreel.Identity.Domain.User", b =>
@@ -143,7 +143,7 @@ namespace Oreel.Identity.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_users_handle");
 
-                    b.ToTable("users", "identity");
+                    b.ToTable("users", "oreel_identity");
                 });
 
             modelBuilder.Entity("Oreel.Identity.Domain.RefreshToken", b =>

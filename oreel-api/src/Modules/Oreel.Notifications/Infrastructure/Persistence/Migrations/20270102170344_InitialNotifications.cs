@@ -12,11 +12,11 @@ namespace Oreel.Notifications.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "notifications");
+                name: "oreel_notifications");
 
             migrationBuilder.CreateTable(
                 name: "notifications",
-                schema: "notifications",
+                schema: "oreel_notifications",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -43,14 +43,14 @@ namespace Oreel.Notifications.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "ix_notifications_next_attempt_at",
-                schema: "notifications",
+                schema: "oreel_notifications",
                 table: "notifications",
                 column: "next_attempt_at",
                 filter: "next_attempt_at IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "ix_notifications_user_id_created_at",
-                schema: "notifications",
+                schema: "oreel_notifications",
                 table: "notifications",
                 columns: new[] { "user_id", "created_at" });
         }
@@ -60,7 +60,7 @@ namespace Oreel.Notifications.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "notifications",
-                schema: "notifications");
+                schema: "oreel_notifications");
         }
     }
 }

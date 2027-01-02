@@ -18,7 +18,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("catalog")
+                .HasDefaultSchema("oreel_catalog")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -57,7 +57,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_brands_slug");
 
-                    b.ToTable("brands", "catalog");
+                    b.ToTable("brands", "oreel_catalog");
                 });
 
             modelBuilder.Entity("Oreel.Catalog.Domain.Category", b =>
@@ -116,7 +116,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_categories_slug");
 
-                    b.ToTable("categories", "catalog");
+                    b.ToTable("categories", "oreel_catalog");
                 });
 
             modelBuilder.Entity("Oreel.Catalog.Domain.Department", b =>
@@ -212,7 +212,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_departments_slug");
 
-                    b.ToTable("departments", "catalog");
+                    b.ToTable("departments", "oreel_catalog");
                 });
 
             modelBuilder.Entity("Oreel.Catalog.Domain.Product", b =>
@@ -317,7 +317,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                     b.HasIndex("Status", "CategoryId")
                         .HasDatabaseName("ix_products_status_category_id");
 
-                    b.ToTable("products", "catalog");
+                    b.ToTable("products", "oreel_catalog");
                 });
 
             modelBuilder.Entity("Oreel.Catalog.Domain.ProductVariant", b =>
@@ -393,7 +393,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_product_variants_product_id_color_name_size");
 
-                    b.ToTable("product_variants", "catalog", t =>
+                    b.ToTable("product_variants", "oreel_catalog", t =>
                         {
                             t.HasCheckConstraint("ck_product_variants_price", "price_cents > 0");
 
@@ -443,7 +443,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_stock_reservations_order_id_variant_id");
 
-                    b.ToTable("stock_reservations", "catalog");
+                    b.ToTable("stock_reservations", "oreel_catalog");
                 });
 
             modelBuilder.Entity("Oreel.Catalog.Domain.Category", b =>
@@ -489,7 +489,7 @@ namespace Oreel.Catalog.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("ProductId", "__synthesizedOrdinal");
 
-                            b1.ToTable("products", "catalog");
+                            b1.ToTable("products", "oreel_catalog");
 
                             b1
                                 .ToJson("colors")

@@ -71,7 +71,7 @@ internal sealed class EfInventory(CatalogDbContext db) : IInventory
         db.ChangeTracker.Clear();
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         var held = await db.Reservations
-            .FromSql($"SELECT * FROM catalog.stock_reservations WHERE order_id = {orderId} AND status = 'Held' FOR UPDATE")
+            .FromSql($"SELECT * FROM oreel_catalog.stock_reservations WHERE order_id = {orderId} AND status = 'Held' FOR UPDATE")
             .ToListAsync(cancellationToken);
         if (held.Count == 0)
         {
@@ -90,6 +90,6 @@ internal sealed class EfInventory(CatalogDbContext db) : IInventory
 
     private async Task<Dictionary<Guid, ProductVariant>> LockVariantsAsync(Guid[] ids, CancellationToken cancellationToken) =>
         await db.Variants
-            .FromSql($"SELECT *, xmin FROM catalog.product_variants WHERE id = ANY({ids}) ORDER BY id FOR UPDATE")
+            .FromSql($"SELECT *, xmin FROM oreel_catalog.product_variants WHERE id = ANY({ids}) ORDER BY id FOR UPDATE")
             .ToDictionaryAsync(v => v.Id, cancellationToken);
 }

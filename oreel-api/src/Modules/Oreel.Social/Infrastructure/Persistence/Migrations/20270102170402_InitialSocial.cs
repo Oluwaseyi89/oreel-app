@@ -13,11 +13,11 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "social");
+                name: "oreel_social");
 
             migrationBuilder.CreateTable(
                 name: "picks",
-                schema: "social",
+                schema: "oreel_social",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -40,7 +40,7 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "wishlist_items",
-                schema: "social",
+                schema: "oreel_social",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -56,7 +56,7 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "pick_saves",
-                schema: "social",
+                schema: "oreel_social",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -71,7 +71,7 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
                     table.ForeignKey(
                         name: "fk_pick_saves_picks_pick_id",
                         column: x => x.pick_id,
-                        principalSchema: "social",
+                        principalSchema: "oreel_social",
                         principalTable: "picks",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Cascade);
@@ -79,33 +79,33 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "ix_pick_saves_pick_id_user_id",
-                schema: "social",
+                schema: "oreel_social",
                 table: "pick_saves",
                 columns: new[] { "pick_id", "user_id" },
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_pick_saves_user_id",
-                schema: "social",
+                schema: "oreel_social",
                 table: "pick_saves",
                 column: "user_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_picks_save_count_created_at",
-                schema: "social",
+                schema: "oreel_social",
                 table: "picks",
                 columns: new[] { "save_count", "created_at" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_picks_slug",
-                schema: "social",
+                schema: "oreel_social",
                 table: "picks",
                 column: "slug",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_wishlist_items_user_id_product_id",
-                schema: "social",
+                schema: "oreel_social",
                 table: "wishlist_items",
                 columns: new[] { "user_id", "product_id" },
                 unique: true);
@@ -116,15 +116,15 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "pick_saves",
-                schema: "social");
+                schema: "oreel_social");
 
             migrationBuilder.DropTable(
                 name: "wishlist_items",
-                schema: "social");
+                schema: "oreel_social");
 
             migrationBuilder.DropTable(
                 name: "picks",
-                schema: "social");
+                schema: "oreel_social");
         }
     }
 }

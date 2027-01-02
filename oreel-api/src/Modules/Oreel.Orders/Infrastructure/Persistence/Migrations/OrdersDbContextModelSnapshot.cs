@@ -18,7 +18,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("orders")
+                .HasDefaultSchema("oreel_orders")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -56,7 +56,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_carts_owner_id")
                         .HasFilter("owner_id IS NOT NULL");
 
-                    b.ToTable("carts", "orders");
+                    b.ToTable("carts", "oreel_orders");
                 });
 
             modelBuilder.Entity("Oreel.Orders.Domain.Order", b =>
@@ -223,7 +223,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
                     b.HasIndex("UserId", "PlacedAt")
                         .HasDatabaseName("ix_orders_user_id_placed_at");
 
-                    b.ToTable("orders", "orders");
+                    b.ToTable("orders", "oreel_orders");
                 });
 
             modelBuilder.Entity("Oreel.Orders.Infrastructure.FxRateRecord", b =>
@@ -245,7 +245,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
                     b.HasKey("Currency")
                         .HasName("pk_fx_rates");
 
-                    b.ToTable("fx_rates", "orders");
+                    b.ToTable("fx_rates", "oreel_orders");
                 });
 
             modelBuilder.Entity("Oreel.Orders.Domain.Cart", b =>
@@ -263,7 +263,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("CartId", "__synthesizedOrdinal");
 
-                            b1.ToTable("carts", "orders");
+                            b1.ToTable("carts", "oreel_orders");
 
                             b1
                                 .ToJson("lines")
@@ -327,7 +327,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("OrderId", "__synthesizedOrdinal");
 
-                            b1.ToTable("orders", "orders");
+                            b1.ToTable("orders", "oreel_orders");
 
                             b1
                                 .ToJson("lines")
@@ -354,7 +354,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("OrderId", "__synthesizedOrdinal");
 
-                            b1.ToTable("orders", "orders");
+                            b1.ToTable("orders", "oreel_orders");
 
                             b1
                                 .ToJson("history")

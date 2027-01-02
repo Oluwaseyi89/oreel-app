@@ -12,11 +12,11 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "orders");
+                name: "oreel_orders");
 
             migrationBuilder.CreateTable(
                 name: "carts",
-                schema: "orders",
+                schema: "oreel_orders",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -33,7 +33,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "fx_rates",
-                schema: "orders",
+                schema: "oreel_orders",
                 columns: table => new
                 {
                     currency = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
@@ -47,7 +47,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "orders",
-                schema: "orders",
+                schema: "oreel_orders",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -89,7 +89,7 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "ix_carts_owner_id",
-                schema: "orders",
+                schema: "oreel_orders",
                 table: "carts",
                 column: "owner_id",
                 unique: true,
@@ -97,20 +97,20 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "ix_orders_number",
-                schema: "orders",
+                schema: "oreel_orders",
                 table: "orders",
                 column: "number",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_orders_status_placed_at",
-                schema: "orders",
+                schema: "oreel_orders",
                 table: "orders",
                 columns: new[] { "status", "placed_at" });
 
             migrationBuilder.CreateIndex(
                 name: "ix_orders_user_id_placed_at",
-                schema: "orders",
+                schema: "oreel_orders",
                 table: "orders",
                 columns: new[] { "user_id", "placed_at" });
         }
@@ -120,15 +120,15 @@ namespace Oreel.Orders.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "carts",
-                schema: "orders");
+                schema: "oreel_orders");
 
             migrationBuilder.DropTable(
                 name: "fx_rates",
-                schema: "orders");
+                schema: "oreel_orders");
 
             migrationBuilder.DropTable(
                 name: "orders",
-                schema: "orders");
+                schema: "oreel_orders");
         }
     }
 }

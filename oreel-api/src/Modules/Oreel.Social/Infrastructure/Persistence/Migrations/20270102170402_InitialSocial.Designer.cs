@@ -13,7 +13,7 @@ using Oreel.Social.Infrastructure;
 namespace Oreel.Social.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(SocialDbContext))]
-    [Migration("20261212172924_InitialSocial")]
+    [Migration("20270102170402_InitialSocial")]
     partial class InitialSocial
     {
         /// <inheritdoc />
@@ -21,7 +21,7 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("social")
+                .HasDefaultSchema("oreel_social")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -105,7 +105,7 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
                     b.HasIndex("SaveCount", "CreatedAt")
                         .HasDatabaseName("ix_picks_save_count_created_at");
 
-                    b.ToTable("picks", "social");
+                    b.ToTable("picks", "oreel_social");
                 });
 
             modelBuilder.Entity("Oreel.Social.Domain.PickSave", b =>
@@ -140,7 +140,7 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_pick_saves_pick_id_user_id");
 
-                    b.ToTable("pick_saves", "social");
+                    b.ToTable("pick_saves", "oreel_social");
                 });
 
             modelBuilder.Entity("Oreel.Social.Domain.WishlistItem", b =>
@@ -172,7 +172,7 @@ namespace Oreel.Social.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_wishlist_items_user_id_product_id");
 
-                    b.ToTable("wishlist_items", "social");
+                    b.ToTable("wishlist_items", "oreel_social");
                 });
 
             modelBuilder.Entity("Oreel.Social.Domain.PickSave", b =>

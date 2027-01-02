@@ -13,11 +13,11 @@ namespace Oreel.Identity.Infrastructure.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "identity");
+                name: "oreel_identity");
 
             migrationBuilder.CreateTable(
                 name: "users",
-                schema: "identity",
+                schema: "oreel_identity",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -37,7 +37,7 @@ namespace Oreel.Identity.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "refresh_tokens",
-                schema: "identity",
+                schema: "oreel_identity",
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -56,7 +56,7 @@ namespace Oreel.Identity.Infrastructure.Persistence.Migrations
                     table.ForeignKey(
                         name: "fk_refresh_tokens_users_user_id",
                         column: x => x.user_id,
-                        principalSchema: "identity",
+                        principalSchema: "oreel_identity",
                         principalTable: "users",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Cascade);
@@ -64,33 +64,33 @@ namespace Oreel.Identity.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "ix_refresh_tokens_family_id",
-                schema: "identity",
+                schema: "oreel_identity",
                 table: "refresh_tokens",
                 column: "family_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_refresh_tokens_token_hash",
-                schema: "identity",
+                schema: "oreel_identity",
                 table: "refresh_tokens",
                 column: "token_hash",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_refresh_tokens_user_id",
-                schema: "identity",
+                schema: "oreel_identity",
                 table: "refresh_tokens",
                 column: "user_id");
 
             migrationBuilder.CreateIndex(
                 name: "ix_users_email",
-                schema: "identity",
+                schema: "oreel_identity",
                 table: "users",
                 column: "email",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "ix_users_handle",
-                schema: "identity",
+                schema: "oreel_identity",
                 table: "users",
                 column: "handle",
                 unique: true);
@@ -101,11 +101,11 @@ namespace Oreel.Identity.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "refresh_tokens",
-                schema: "identity");
+                schema: "oreel_identity");
 
             migrationBuilder.DropTable(
                 name: "users",
-                schema: "identity");
+                schema: "oreel_identity");
         }
     }
 }
