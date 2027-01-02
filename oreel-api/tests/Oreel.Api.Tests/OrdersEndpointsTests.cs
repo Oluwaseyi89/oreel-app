@@ -25,22 +25,22 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
         var admin = await factory.AdminAsync();
         var (slug, variants) = await admin.CreateProductAsync(category, ("One size", 12000, stock));
         var shopper = await factory.SignedInAsync();
-        var cart = await (await shopper.PostAsync("/api/carts", null, Ct)).ReadJsonAsync();
+        var cart = await (await shopper.PostAsync("/api/v1/carts", null, Ct)).ReadJsonAsync();
         var cartId = cart.GetProperty("id").GetGuid();
-        (await shopper.PutAsJsonAsync($"/api/carts/{cartId}/lines/{variants["One size"]}", new { quantity }, Ct)).EnsureSuccessStatusCode();
+        (await shopper.PutAsJsonAsync($"/api/v1/carts/{cartId}/lines/{variants["One size"]}", new { quantity }, Ct)).EnsureSuccessStatusCode();
         return (shopper, cartId, slug, variants["One size"]);
     }
 
     private static async Task<JsonElement> CheckoutAsync(HttpClient shopper, Guid cartId, string currency = "NGN", string country = "NG")
     {
-        var response = await shopper.PostAsJsonAsync("/api/checkout", new { cartId, shippingAddress = Address(country), currency, paymentMethod = "card" }, Ct);
+        var response = await shopper.PostAsJsonAsync("/api/v1/checkout", new { cartId, shippingAddress = Address(country), currency, paymentMethod = "card" }, Ct);
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         return await response.ReadJsonAsync();
     }
 
     private static async Task<bool> InStockAsync(HttpClient client, string slug)
     {
-        var product = await (await client.GetAsync($"/api/catalog/products/{slug}", Ct)).ReadJsonAsync();
+        var product = await (await client.GetAsync($"/api/v1/catalog/products/{slug}", Ct)).ReadJsonAsync();
         return product.GetProperty("variants")[0].GetProperty("inStock").GetBoolean();
     }
 
@@ -50,26 +50,26 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
         var admin = await factory.AdminAsync();
         var (_, variants) = await admin.CreateProductAsync("makeup", ("One size", 12000, 5));
         var guest = factory.CreateClient();
-        var cart = await (await guest.PostAsync("/api/carts", null, Ct)).ReadJsonAsync();
+        var cart = await (await guest.PostAsync("/api/v1/carts", null, Ct)).ReadJsonAsync();
         var cartId = cart.GetProperty("id").GetGuid();
 
-        var priced = await (await guest.PutAsJsonAsync($"/api/carts/{cartId}/lines/{variants["One size"]}", new { quantity = 2 }, Ct)).ReadJsonAsync();
+        var priced = await (await guest.PutAsJsonAsync($"/api/v1/carts/{cartId}/lines/{variants["One size"]}", new { quantity = 2 }, Ct)).ReadJsonAsync();
         Assert.Equal(24000, priced.GetProperty("subtotalCents").GetInt64());
         Assert.Equal(1500, priced.GetProperty("shippingCents").GetInt64());
 
         var shopper = await factory.SignedInAsync();
-        var claimed = await (await shopper.PostAsync($"/api/carts/{cartId}/claim", null, Ct)).ReadJsonAsync();
+        var claimed = await (await shopper.PostAsync($"/api/v1/carts/{cartId}/claim", null, Ct)).ReadJsonAsync();
         Assert.Equal(2, claimed.GetProperty("itemCount").GetInt32());
 
-        var mine = await (await shopper.GetAsync("/api/me/cart", Ct)).ReadJsonAsync();
+        var mine = await (await shopper.GetAsync("/api/v1/me/cart", Ct)).ReadJsonAsync();
         Assert.Equal(cartId, mine.GetProperty("id").GetGuid());
-        Assert.Equal(HttpStatusCode.NotFound, (await guest.GetAsync($"/api/carts/{cartId}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await guest.GetAsync($"/api/v1/carts/{cartId}", Ct)).StatusCode);
     }
 
     [Fact]
     public async Task Checkout_requires_sign_in()
     {
-        var response = await factory.CreateClient().PostAsJsonAsync("/api/checkout",
+        var response = await factory.CreateClient().PostAsJsonAsync("/api/v1/checkout",
             new { cartId = Guid.NewGuid(), shippingAddress = Address(), currency = "NGN", paymentMethod = "card" }, Ct);
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
@@ -87,24 +87,24 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
         Assert.Equal((24000 + 1500) * 1550L, order.GetProperty("chargeTotalMinor").GetInt64());
         Assert.Equal("sandbox", checkout.GetProperty("payment").GetProperty("provider").GetString());
         Assert.False(await InStockAsync(shopper, slug));
-        Assert.Equal(0, (await (await shopper.GetAsync("/api/me/cart", Ct)).ReadJsonAsync()).GetProperty("itemCount").GetInt32());
+        Assert.Equal(0, (await (await shopper.GetAsync("/api/v1/me/cart", Ct)).ReadJsonAsync()).GetProperty("itemCount").GetInt32());
 
         var reference = checkout.GetProperty("payment").GetProperty("reference").GetString();
-        (await shopper.PostAsync($"/api/payments/sandbox/{reference}/Succeeded", null, Ct)).EnsureSuccessStatusCode();
-        Assert.Equal("Paid", (await (await shopper.GetAsync($"/api/orders/{number}", Ct)).ReadJsonAsync()).GetProperty("status").GetString());
+        (await shopper.PostAsync($"/api/v1/payments/sandbox/{reference}/Succeeded", null, Ct)).EnsureSuccessStatusCode();
+        Assert.Equal("Paid", (await (await shopper.GetAsync($"/api/v1/orders/{number}", Ct)).ReadJsonAsync()).GetProperty("status").GetString());
 
         var admin = await factory.AdminAsync();
-        (await admin.PostAsync($"/api/admin/orders/{number}/fulfil", null, Ct)).EnsureSuccessStatusCode();
-        (await admin.PostAsJsonAsync($"/api/admin/orders/{number}/ship", new { carrier = "GIG", trackingNumber = "GIG123" }, Ct)).EnsureSuccessStatusCode();
-        (await admin.PostAsync($"/api/admin/orders/{number}/deliver", null, Ct)).EnsureSuccessStatusCode();
+        (await admin.PostAsync($"/api/v1/admin/orders/{number}/fulfil", null, Ct)).EnsureSuccessStatusCode();
+        (await admin.PostAsJsonAsync($"/api/v1/admin/orders/{number}/ship", new { carrier = "GIG", trackingNumber = "GIG123" }, Ct)).EnsureSuccessStatusCode();
+        (await admin.PostAsync($"/api/v1/admin/orders/{number}/deliver", null, Ct)).EnsureSuccessStatusCode();
 
-        var delivered = await (await shopper.GetAsync($"/api/orders/{number}", Ct)).ReadJsonAsync();
+        var delivered = await (await shopper.GetAsync($"/api/v1/orders/{number}", Ct)).ReadJsonAsync();
         Assert.Equal("Delivered", delivered.GetProperty("status").GetString());
         Assert.Equal("GIG123", delivered.GetProperty("trackingNumber").GetString());
         Assert.Equal(JsonValueKind.String, delivered.GetProperty("lines")[0].GetProperty("returnableUntil").ValueKind);
         Assert.False(await InStockAsync(shopper, slug));
 
-        var list = await (await shopper.GetAsync("/api/orders", Ct)).ReadJsonAsync();
+        var list = await (await shopper.GetAsync("/api/v1/orders", Ct)).ReadJsonAsync();
         Assert.Equal(1, list.GetProperty("totalCount").GetInt32());
     }
 
@@ -117,9 +117,9 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
         var number = checkout.GetProperty("order").GetProperty("number").GetString();
         var reference = checkout.GetProperty("payment").GetProperty("reference").GetString();
 
-        (await shopper.PostAsync($"/api/payments/sandbox/{reference}/Failed", null, Ct)).EnsureSuccessStatusCode();
+        (await shopper.PostAsync($"/api/v1/payments/sandbox/{reference}/Failed", null, Ct)).EnsureSuccessStatusCode();
 
-        Assert.Equal("Cancelled", (await (await shopper.GetAsync($"/api/orders/{number}", Ct)).ReadJsonAsync()).GetProperty("status").GetString());
+        Assert.Equal("Cancelled", (await (await shopper.GetAsync($"/api/v1/orders/{number}", Ct)).ReadJsonAsync()).GetProperty("status").GetString());
         Assert.True(await InStockAsync(shopper, slug));
     }
 
@@ -130,7 +130,7 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
         var number = (await CheckoutAsync(shopper, cartId)).GetProperty("order").GetProperty("number").GetString();
         Assert.False(await InStockAsync(shopper, slug));
 
-        var cancelled = await (await shopper.PostAsync($"/api/orders/{number}/cancel", null, Ct)).ReadJsonAsync();
+        var cancelled = await (await shopper.PostAsync($"/api/v1/orders/{number}/cancel", null, Ct)).ReadJsonAsync();
 
         Assert.Equal("Cancelled", cancelled.GetProperty("status").GetString());
         Assert.True(await InStockAsync(shopper, slug));
@@ -141,7 +141,7 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
     {
         var (shopper, cartId, _, _) = await BagWithAsync(quantity: 3, stock: 2);
 
-        var response = await shopper.PostAsJsonAsync("/api/checkout", new { cartId, shippingAddress = Address(), currency = "NGN", paymentMethod = "card" }, Ct);
+        var response = await shopper.PostAsJsonAsync("/api/v1/checkout", new { cartId, shippingAddress = Address(), currency = "NGN", paymentMethod = "card" }, Ct);
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
@@ -151,7 +151,7 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
     {
         var (shopper, cartId, _, _) = await BagWithAsync(quantity: 1, category: "perfume");
 
-        var response = await shopper.PostAsJsonAsync("/api/checkout", new { cartId, shippingAddress = Address("US"), currency = "USD", paymentMethod = "card" }, Ct);
+        var response = await shopper.PostAsJsonAsync("/api/v1/checkout", new { cartId, shippingAddress = Address("US"), currency = "USD", paymentMethod = "card" }, Ct);
 
         Assert.Equal("orders.shipping.hazmat_restricted", (await response.ReadJsonAsync()).ProblemCode());
     }
@@ -163,9 +163,9 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
         var number = (await CheckoutAsync(shopper, cartId)).GetProperty("order").GetProperty("number").GetString();
         var stranger = await factory.SignedInAsync();
 
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.GetAsync($"/api/orders/{number}", Ct)).StatusCode);
-        Assert.Equal(HttpStatusCode.NotFound, (await stranger.GetAsync($"/api/carts/{cartId}", Ct)).StatusCode);
-        Assert.Equal(HttpStatusCode.Forbidden, (await shopper.GetAsync("/api/admin/orders", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.GetAsync($"/api/v1/orders/{number}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await stranger.GetAsync($"/api/v1/carts/{cartId}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await shopper.GetAsync("/api/v1/admin/orders", Ct)).StatusCode);
     }
 
     [Fact]
@@ -178,7 +178,7 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
         var signature = Convert.ToHexStringLower(HMACSHA256.HashData(Encoding.UTF8.GetBytes(OreelApiFactory.SandboxSecret), Encoding.UTF8.GetBytes(payload)));
         var anonymous = factory.CreateClient();
 
-        HttpRequestMessage Webhook(string sig) => new(HttpMethod.Post, "/api/payments/webhooks/sandbox")
+        HttpRequestMessage Webhook(string sig) => new(HttpMethod.Post, "/api/v1/payments/webhooks/sandbox")
         {
             Content = new StringContent(payload, Encoding.UTF8, "application/json"),
             Headers = { { "X-Sandbox-Signature", sig } },
@@ -187,13 +187,13 @@ public class OrdersEndpointsTests(OreelApiFactory factory)
         Assert.Equal(HttpStatusCode.Unauthorized, (await anonymous.SendAsync(Webhook("00" + signature[2..]), Ct)).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await anonymous.SendAsync(Webhook(signature), Ct)).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await anonymous.SendAsync(Webhook(signature), Ct)).StatusCode);
-        Assert.Equal("Paid", (await (await shopper.GetAsync($"/api/orders/{number}", Ct)).ReadJsonAsync()).GetProperty("status").GetString());
+        Assert.Equal("Paid", (await (await shopper.GetAsync($"/api/v1/orders/{number}", Ct)).ReadJsonAsync()).GetProperty("status").GetString());
     }
 
     [Fact]
     public async Task Fx_rates_are_seeded()
     {
-        var rates = await (await factory.CreateClient().GetAsync("/api/fx-rates", Ct)).ReadJsonAsync();
+        var rates = await (await factory.CreateClient().GetAsync("/api/v1/fx-rates", Ct)).ReadJsonAsync();
 
         Assert.Contains(rates.EnumerateArray(), r => r.GetProperty("currency").GetString() == "NGN" && r.GetProperty("ratePerUsd").GetDecimal() > 0);
     }
