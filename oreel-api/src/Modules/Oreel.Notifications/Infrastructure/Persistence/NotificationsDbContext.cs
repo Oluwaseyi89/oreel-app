@@ -5,7 +5,7 @@ namespace Oreel.Notifications.Infrastructure;
 
 public sealed class NotificationsDbContext(DbContextOptions<NotificationsDbContext> options) : DbContext(options)
 {
-    public const string Schema = "notifications";
+    public const string Schema = "oreel_notifications";
 
     public DbSet<Notification> Notifications => Set<Notification>();
 
