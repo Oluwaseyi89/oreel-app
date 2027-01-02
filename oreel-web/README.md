@@ -68,11 +68,14 @@ talks to the Vercel domain, oreel-api's HttpOnly, SameSite=Strict session cookie
 
    | Variable | Value |
    | --- | --- |
-   | `OREEL_API_URL` | oreel-api's URL, e.g. `https://oreel-api.onrender.com` (no trailing slash) |
+   | `OREEL_API_URL` | **Required.** oreel-api's origin, e.g. `https://oreel-app.onrender.com`. The server refuses to start on Vercel without it, and rejects values with a path such as `…/api` |
    | `NG_ALLOWED_HOSTS` | Only for a custom domain, e.g. `oreel.com,www.oreel.com`. `*.vercel.app` and `localhost` are already allowed in `angular.json` |
 
 4. On oreel-api, point payment redirects at the Vercel domain, e.g.
    `Payments__Sandbox__CheckoutBaseUrl=https://<your-app>.vercel.app/checkout/sandbox`.
+
+`.env.example` lists these variables. The app calls oreel-api's versioned endpoints (`/api/v1/...`);
+`src/app/core/api/api-paths.ts` holds the version, so moving to a new API version is a one-line change.
 
 Check the function against a production build before deploying:
 
