@@ -28,7 +28,7 @@ in the repository root, `render.yaml`, declares both services.
 
    ```sql
    insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-   values ('media', 'media', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+   values ('oreel-bucket', 'oreel-bucket', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
    on conflict (id) do nothing;
    ```
 
@@ -37,8 +37,11 @@ in the repository root, `render.yaml`, declares both services.
 4. **Secret key.** Under **Project Settings → API Keys**, create a secret key (`sb_secret_…`). A
    legacy `service_role` key also works. Never put it in the frontend.
 
-The API creates its own schemas (`identity`, `catalog`, `orders` and so on) through EF migrations.
-None of them are in `public`, so Supabase's Data API does not expose them.
+The API creates its own schemas through EF migrations, all prefixed `oreel_` (`oreel_identity`,
+`oreel_catalog`, `oreel_orders`, `oreel_payments`, `oreel_social`, `oreel_reviews`,
+`oreel_notifications`) so they can share a database with other apps. Each keeps its own
+`__ef_migrations_history` table. None of them are in `public`, so Supabase's Data API does not
+expose them.
 
 ## 2. Create the Render services
 
