@@ -5,7 +5,7 @@ namespace Oreel.Payments.Infrastructure;
 
 public sealed class PaymentsDbContext(DbContextOptions<PaymentsDbContext> options) : DbContext(options)
 {
-    public const string Schema = "payments";
+    public const string Schema = "oreel_payments";
 
     public DbSet<Payment> Payments => Set<Payment>();
     internal DbSet<ProcessedWebhook> ProcessedWebhooks => Set<ProcessedWebhook>();
