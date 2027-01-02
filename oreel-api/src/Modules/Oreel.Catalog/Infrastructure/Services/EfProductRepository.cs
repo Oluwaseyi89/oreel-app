@@ -35,7 +35,7 @@ internal sealed class EfProductRepository(CatalogDbContext db) : IProductReposit
         }
 
         await db.Database.ExecuteSqlAsync(
-            $"INSERT INTO catalog.brands (id, name, slug, created_at) VALUES ({candidate.Id}, {candidate.Name}, {candidate.Slug}, {candidate.CreatedAt}) ON CONFLICT (slug) DO NOTHING",
+            $"INSERT INTO oreel_catalog.brands (id, name, slug, created_at) VALUES ({candidate.Id}, {candidate.Name}, {candidate.Slug}, {candidate.CreatedAt}) ON CONFLICT (slug) DO NOTHING",
             cancellationToken);
         return await db.Brands.FirstAsync(b => b.Slug == candidate.Slug, cancellationToken);
     }
