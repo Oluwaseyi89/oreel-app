@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
+using Asp.Versioning;
 using Microsoft.AspNetCore.HttpOverrides;
+using Oreel.Common.Http;
 using Oreel.Common.Security;
 using Oreel.EventBus;
 using Oreel.Persistence;
@@ -25,6 +27,15 @@ public static class ApiHosting
         services.AddExceptionHandler<ConcurrencyConflictExceptionHandler>();
         services.AddOpenApi();
         services.AddHealthChecks();
+
+        // Versions are part of the URL (/api/v1/...), which keeps them visible to proxies, caches and
+        // cookie paths. Responses report the supported versions in api-supported-versions.
+        services.AddApiVersioning(options =>
+        {
+            options.DefaultApiVersion = new ApiVersion(OreelApiRoutes.CurrentMajorVersion, 0);
+            options.ApiVersionReader = new UrlSegmentApiVersionReader();
+            options.ReportApiVersions = true;
+        });
 
         if (BehindProxies(configuration))
         {
