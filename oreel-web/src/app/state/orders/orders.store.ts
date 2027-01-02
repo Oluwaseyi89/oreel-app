@@ -3,6 +3,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { OrderDto, PagedResult } from '../../core/api/api.models';
 import { Order, OrderStatus, PaymentMethod, Silhouette } from '../../core/models/catalog.models';
+import { apiPath } from '../../core/api/api-paths';
 
 /** API order → view model. */
 export function toOrder(dto: OrderDto): Order {
@@ -49,14 +50,14 @@ export class OrdersStore {
   }
 
   async load(): Promise<void> {
-    const page = await firstValueFrom(this.http.get<PagedResult<OrderDto>>('/api/orders', { params: { page: 1, pageSize: 50 } }));
+    const page = await firstValueFrom(this.http.get<PagedResult<OrderDto>>(apiPath('orders'), { params: { page: 1, pageSize: 50 } }));
     this.list.set(page.items.map(toOrder));
     this.fetched.set(true);
   }
 
   /** Cancels an order that hasn't been paid yet; its items go back on sale. */
   async cancel(number: string): Promise<void> {
-    const updated = toOrder(await firstValueFrom(this.http.post<OrderDto>(`/api/orders/${number}/cancel`, null)));
+    const updated = toOrder(await firstValueFrom(this.http.post<OrderDto>(apiPath(`orders/${number}/cancel`), null)));
     this.list.update((list) => list.map((o) => (o.id === number ? updated : o)));
   }
 }
