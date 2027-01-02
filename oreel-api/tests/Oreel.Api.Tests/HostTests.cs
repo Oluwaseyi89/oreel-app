@@ -71,11 +71,12 @@ public class HostTests(OreelApiFactory factory)
     }
 
     [Fact]
-    public async Task Unsupported_api_versions_are_refused_with_problem_details()
+    public async Task Unsupported_api_versions_are_not_found()
     {
+        // The version is part of the URL, so an unknown version is an unknown resource.
         var response = await factory.CreateClient().GetAsync("/api/v2/catalog/departments", TestContext.Current.CancellationToken);
 
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
     }
 
