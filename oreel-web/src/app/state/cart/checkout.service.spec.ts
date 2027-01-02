@@ -31,7 +31,7 @@ describe('CheckoutService', () => {
   it('places the order for the current bag in the display currency, then refreshes the bag', async () => {
     const placed = checkout.placeOrder(address, 'card');
 
-    const req = backend.expectOne({ method: 'POST', url: '/api/checkout' });
+    const req = backend.expectOne({ method: 'POST', url: '/api/v1/checkout' });
     expect(req.request.body).toEqual({ cartId: 'cart-1', shippingAddress: address, currency: 'NGN', paymentMethod: 'card' });
     req.flush({ order: { number: 'OR1' }, payment: { paymentId: 'p', provider: 'sandbox', reference: 'sbx_1', redirectUrl: null } });
 
@@ -41,11 +41,11 @@ describe('CheckoutService', () => {
 
   it('completes sandbox payments the way the provider would', async () => {
     const approved = checkout.completeSandboxPayment('sbx_1', true);
-    backend.expectOne({ method: 'POST', url: '/api/payments/sandbox/sbx_1/Succeeded' }).flush(null);
+    backend.expectOne({ method: 'POST', url: '/api/v1/payments/sandbox/sbx_1/Succeeded' }).flush(null);
     await approved;
 
     const declined = checkout.completeSandboxPayment('sbx_1', false);
-    backend.expectOne({ method: 'POST', url: '/api/payments/sandbox/sbx_1/Failed' }).flush(null);
+    backend.expectOne({ method: 'POST', url: '/api/v1/payments/sandbox/sbx_1/Failed' }).flush(null);
     await declined;
   });
 });
