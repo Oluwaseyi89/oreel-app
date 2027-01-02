@@ -5,6 +5,7 @@ import { DepartmentDto, PagedResult, PickDto, ProductDto } from '../api/api.mode
 import { Category, Department, Pick, Product } from '../models/catalog.models';
 import { toCatalogTaxonomy, toPick, toProduct } from './catalog.mapper';
 import type { PickRepository, ProductRepository } from './repositories';
+import { apiPath } from '../api/api-paths';
 
 const PAGE_SIZE = 100;
 
@@ -44,8 +45,8 @@ export class HttpProductRepository implements ProductRepository {
 
   async load(): Promise<void> {
     const [departments, products] = await Promise.all([
-      firstValueFrom(this.http.get<DepartmentDto[]>('/api/catalog/departments')),
-      loadAllPages<ProductDto>(this.http, '/api/catalog/products'),
+      firstValueFrom(this.http.get<DepartmentDto[]>(apiPath('catalog/departments'))),
+      loadAllPages<ProductDto>(this.http, apiPath('catalog/products')),
     ]);
     this.taxonomy.set(toCatalogTaxonomy(departments));
     this.products.set(products.map(toProduct));
@@ -67,6 +68,6 @@ export class HttpPickRepository implements PickRepository {
   }
 
   async load(): Promise<void> {
-    this.picks.set((await loadAllPages<PickDto>(this.http, '/api/picks')).map(toPick));
+    this.picks.set((await loadAllPages<PickDto>(this.http, apiPath('picks'))).map(toPick));
   }
 }
