@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { FxRateDto } from '../api/api.models';
 import { AuthService } from '../auth/auth.service';
 import { persistedSignal } from '../storage/persisted-signal';
+import { apiPath } from '../api/api-paths';
 
 export type CurrencyCode = 'USD' | 'NGN' | 'EUR' | 'GBP';
 
@@ -55,7 +56,7 @@ export class CurrencyService {
   /** Fetches live rates; the built-in fallbacks stay if the API is unreachable. */
   async loadRates(): Promise<void> {
     try {
-      const live = await firstValueFrom(this.http.get<FxRateDto[]>('/api/fx-rates'));
+      const live = await firstValueFrom(this.http.get<FxRateDto[]>(apiPath('fx-rates')));
       this.rates.update((current) => ({ ...current, ...Object.fromEntries(live.map((r) => [r.currency, r.ratePerUsd])) }));
     } catch {
       /* keep fallback rates */
