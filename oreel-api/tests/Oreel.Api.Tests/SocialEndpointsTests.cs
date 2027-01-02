@@ -15,7 +15,7 @@ public class SocialEndpointsTests(OreelApiFactory factory)
         var (heels, _) = await admin.CreateProductAsync("shoes", ("38", 41000, 2));
         var curator = await factory.SignedInAsync(displayName: "Zainab Glam");
 
-        var created = await curator.PostAsJsonAsync("/api/picks",
+        var created = await curator.PostAsJsonAsync("/api/v1/picks",
             new { title = "Owambe ready", mood = "Golden hour", productSlugs = new[] { dress, heels } }, Ct);
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         var pick = await created.ReadJsonAsync();
@@ -24,19 +24,19 @@ public class SocialEndpointsTests(OreelApiFactory factory)
         Assert.Equal([dress, heels], pick.GetProperty("products").EnumerateArray().Select(p => p.GetProperty("slug").GetString()));
 
         var fan = await factory.SignedInAsync();
-        Assert.Equal(HttpStatusCode.NoContent, (await fan.PutAsync($"/api/picks/{slug}/save", null, Ct)).StatusCode);
-        var seen = await (await fan.GetAsync($"/api/picks/{slug}", Ct)).ReadJsonAsync();
+        Assert.Equal(HttpStatusCode.NoContent, (await fan.PutAsync($"/api/v1/picks/{slug}/save", null, Ct)).StatusCode);
+        var seen = await (await fan.GetAsync($"/api/v1/picks/{slug}", Ct)).ReadJsonAsync();
         Assert.Equal(1, seen.GetProperty("saves").GetInt32());
         Assert.True(seen.GetProperty("savedByMe").GetBoolean());
 
-        var feed = await (await factory.CreateClient().GetAsync("/api/picks?pageSize=50", Ct)).ReadJsonAsync();
+        var feed = await (await factory.CreateClient().GetAsync("/api/v1/picks?pageSize=50", Ct)).ReadJsonAsync();
         Assert.Contains(feed.GetProperty("items").EnumerateArray(), p => p.GetProperty("slug").GetString() == slug);
     }
 
     [Fact]
     public async Task Creating_a_pick_requires_sign_in()
     {
-        var response = await factory.CreateClient().PostAsJsonAsync("/api/picks", new { title = "x", mood = "m", productSlugs = new[] { "a" } }, Ct);
+        var response = await factory.CreateClient().PostAsJsonAsync("/api/v1/picks", new { title = "x", mood = "m", productSlugs = new[] { "a" } }, Ct);
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
@@ -48,11 +48,11 @@ public class SocialEndpointsTests(OreelApiFactory factory)
         var (slug, _) = await admin.CreateProductAsync("skincare", ("50 ml", 6500, 4));
         var shopper = await factory.SignedInAsync();
 
-        Assert.Equal(HttpStatusCode.NoContent, (await shopper.PutAsync($"/api/me/wishlist/{slug}", null, Ct)).StatusCode);
-        var list = await (await shopper.GetAsync("/api/me/wishlist", Ct)).ReadJsonAsync();
+        Assert.Equal(HttpStatusCode.NoContent, (await shopper.PutAsync($"/api/v1/me/wishlist/{slug}", null, Ct)).StatusCode);
+        var list = await (await shopper.GetAsync("/api/v1/me/wishlist", Ct)).ReadJsonAsync();
         Assert.Equal(slug, Assert.Single(list.EnumerateArray()).GetProperty("slug").GetString());
 
-        Assert.Equal(HttpStatusCode.NoContent, (await shopper.DeleteAsync($"/api/me/wishlist/{slug}", Ct)).StatusCode);
-        Assert.Equal(0, (await (await shopper.GetAsync("/api/me/wishlist", Ct)).ReadJsonAsync()).GetArrayLength());
+        Assert.Equal(HttpStatusCode.NoContent, (await shopper.DeleteAsync($"/api/v1/me/wishlist/{slug}", Ct)).StatusCode);
+        Assert.Equal(0, (await (await shopper.GetAsync("/api/v1/me/wishlist", Ct)).ReadJsonAsync()).GetArrayLength());
     }
 }
