@@ -15,7 +15,7 @@ envVarGroups:
       - key: Storage__Supabase__SecretKey
         sync: false # sb_secret_… key (server-side only)
       - key: Storage__Supabase__Bucket
-        value: media
+        value: oreel-bucket
       # Sandbox payments let anyone complete a checkout without paying: fine for a demo, not for
       # real sales. Configure Paystack and set this to "false" before taking real orders.
       - key: Payments__Sandbox__Enabled
